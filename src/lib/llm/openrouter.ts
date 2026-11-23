@@ -76,7 +76,6 @@ export function createOpenRouterClient(options: ClientOptions) {
   const headers = {
     Authorization: `Bearer ${options.apiKey}`,
     "Content-Type": "application/json",
-    "X-Title": "Rehearse",
   };
 
   async function chat(request: ChatRequest): Promise<ChatResult> {

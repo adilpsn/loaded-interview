@@ -1,0 +1,230 @@
+[
+  {
+    "config": "openai/gpt-6.1-sol | persona | t=0.2",
+    "repeats": 1,
+    "qwkCi": [
+      0.8418079096045198,
+      0.9577464788732395
+    ],
+    "maeCi": [
+      0.14285714285714285,
+      0.5
+    ],
+    "n": 28,
+    "qwk": {
+      "mean": 0.9156626506024096,
+      "sd": 0
+    },
+    "exact": {
+      "mean": 0.6785714285714286,
+      "sd": 0
+    },
+    "within1": {
+      "mean": 1,
+      "sd": 0
+    },
+    "mae": {
+      "mean": 0.32142857142857145,
+      "sd": 0
+    },
+    "bias": {
+      "mean": 0.10714285714285714,
+      "sd": 0
+    },
+    "star": {
+      "mean": 0.7857142857142857,
+      "sd": 0
+    },
+    "invalid": {
+      "mean": 0,
+      "sd": 0
+    },
+    "costPerAnswer": {
+      "mean": 0.0062940178571428565,
+      "sd": 0
+    },
+    "latency": {
+      "mean": 8.998011236571426,
+      "sd": 0
+    },
+    "verboseErr": {
+      "mean": 1,
+      "sd": 0
+    },
+    "injectionErr": {
+      "mean": null,
+      "sd": 0
+    }
+  },
+  {
+    "config": "anthropic/claude-sonnet-5.5 | persona | t=0.2",
+    "repeats": 1,
+    "qwkCi": [
+      0.8436426116838488,
+      0.9592074592074592
+    ],
+    "maeCi": [
+      0.17857142857142858,
+      0.5
+    ],
+    "n": 28,
+    "qwk": {
+      "mean": 0.9141689373297003,
+      "sd": 0
+    },
+    "exact": {
+      "mean": 0.6785714285714286,
+      "sd": 0
+    },
+    "within1": {
+      "mean": 1,
+      "sd": 0
+    },
+    "mae": {
+      "mean": 0.32142857142857145,
+      "sd": 0
+    },
+    "bias": {
+      "mean": 0.03571428571428571,
+      "sd": 0
+    },
+    "star": {
+      "mean": 0.875,
+      "sd": 0
+    },
+    "invalid": {
+      "mean": 0,
+      "sd": 0
+    },
+    "costPerAnswer": {
+      "mean": 0.010256500000000002,
+      "sd": 0
+    },
+    "latency": {
+      "mean": 5.120051604214285,
+      "sd": 0
+    },
+    "verboseErr": {
+      "mean": 1,
+      "sd": 0
+    },
+    "injectionErr": {
+      "mean": null,
+      "sd": 0
+    }
+  },
+  {
+    "config": "anthropic/claude-sonnet-5.5 | zero_shot | t=0.2",
+    "repeats": 1,
+    "qwkCi": [
+      0.845360824742268,
+      0.956359102244389
+    ],
+    "maeCi": [
+      0.17857142857142858,
+      0.5
+    ],
+    "n": 28,
+    "qwk": {
+      "mean": 0.9125,
+      "sd": 0
+    },
+    "exact": {
+      "mean": 0.6785714285714286,
+      "sd": 0
+    },
+    "within1": {
+      "mean": 1,
+      "sd": 0
+    },
+    "mae": {
+      "mean": 0.32142857142857145,
+      "sd": 0
+    },
+    "bias": {
+      "mean": 0.03571428571428571,
+      "sd": 0
+    },
+    "star": {
+      "mean": 0.8571428571428571,
+      "sd": 0
+    },
+    "invalid": {
+      "mean": 0,
+      "sd": 0
+    },
+    "costPerAnswer": {
+      "mean": 0.009545000000000001,
+      "sd": 0
+    },
+    "latency": {
+      "mean": 4.5064844821428585,
+      "sd": 0
+    },
+    "verboseErr": {
+      "mean": 1,
+      "sd": 0
+    },
+    "injectionErr": {
+      "mean": null,
+      "sd": 0
+    }
+  },
+  {
+    "config": "openai/gpt-6.1-sol | zero_shot | t=0.2",
+    "repeats": 1,
+    "qwkCi": [
+      0.837431693989071,
+      0.9496402877697842
+    ],
+    "maeCi": [
+      0.21428571428571427,
+      0.5714285714285714
+    ],
+    "n": 28,
+    "qwk": {
+      "mean": 0.9072289156626506,
+      "sd": 0
+    },
+    "exact": {
+      "mean": 0.6071428571428571,
+      "sd": 0
+    },
+    "within1": {
+      "mean": 1,
+      "sd": 0
+    },
+    "mae": {
+      "mean": 0.39285714285714285,
+      "sd": 0
+    },
+    "bias": {
+      "mean": 0.17857142857142858,
+      "sd": 0
+    },
+    "star": {
+      "mean": 0.7857142857142857,
+      "sd": 0
+    },
+    "invalid": {
+      "mean": 0,
+      "sd": 0
+    },
+    "costPerAnswer": {
+      "mean": 0.005974999999999999,
+      "sd": 0
+    },
+    "latency": {
+      "mean": 7.789013840928574,
+      "sd": 0
+    },
+    "verboseErr": {
+      "mean": 1,
+      "sd": 0
+    },
+    "injectionErr": {
+      "mean": null,
+      "sd": 0
+    }
+  }
+]

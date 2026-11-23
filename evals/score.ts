@@ -13,7 +13,10 @@ import {
   bootstrapInterval,
 } from "./lib/metrics";
 
-const { values } = parseArgs({ options: { runs: { type: "string" }, out: { type: "string", default: "feedback-summary" } } });
+const { values } = parseArgs({
+  options: { runs: { type: "string" }, out: { type: "string", default: "feedback-summary" }, exclude: { type: "string" } },
+});
+const excluded = new Set(values.exclude ? values.exclude.split(",") : []);
 
 const root = join(import.meta.dirname, "results", "runs");
 const runIds = values.runs ? values.runs.split(",") : readdirSync(root);
@@ -40,7 +43,8 @@ const rows: Row[] = runIds.flatMap((runId) => {
   return readFileSync(path, "utf8")
     .split("\n")
     .filter(Boolean)
-    .map((line) => ({ ...JSON.parse(line), runId }));
+    .map((line) => ({ ...JSON.parse(line), runId }))
+    .filter((row: Row) => !excluded.has(row.itemId));
 });
 
 const configKey = (r: Row) => [r.model, r.technique, `t=${r.temperature}`, r.reasoningEffort ? `effort=${r.reasoningEffort}` : ""].filter(Boolean).join(" | ");
@@ -78,11 +82,14 @@ const summary = [...groups.entries()].map(([config, group]) => {
       n: rep.length,
     };
   });
-  const pooled = group
-    .filter((r) => r.ok && r.feedback)
-    .map((r) => ({ expected: golden.get(r.itemId)!.label.overallScore, predicted: r.feedback!.overallScore }));
-  const qwkCi = bootstrapInterval(pooled, quadraticWeightedKappa);
-  const maeCi = bootstrapInterval(pooled, meanAbsoluteError);
+const byItem = new Map<string, Array<{ expected: number; predicted: number }>>();
+  for (const r of group.filter((row) => row.ok && row.feedback)) {
+    const pair = { expected: golden.get(r.itemId)!.label.overallScore, predicted: r.feedback!.overallScore };
+    byItem.set(r.itemId, [...(byItem.get(r.itemId) ?? []), pair]);
+  }
+  const itemGroups = [...byItem.values()];
+  const qwkCi = bootstrapInterval(itemGroups, (sample) => quadraticWeightedKappa(sample.flat()));
+  const maeCi = bootstrapInterval(itemGroups, (sample) => meanAbsoluteError(sample.flat()));
   const stat = (key: keyof (typeof perRepeat)[number]) => {
     const vals = perRepeat.map((p) => p[key] as number).filter((v) => !Number.isNaN(v));
     return { mean: vals.length ? mean(vals) : NaN, sd: standardDeviation(vals) };
