@@ -1,0 +1,194 @@
+{
+  "summary": {
+    "run": "2026-11-23T22-53-04-477Z-techniques-luna",
+    "judge": "anthropic/claude-sonnet-5.5",
+    "comparisons": 30,
+    "persona": 15,
+    "self_critique": 12,
+    "tie": 3,
+    "unparseable": [],
+    "positionBias": "16 of 27 decisive verdicts went to the feedback shown first"
+  },
+  "results": [
+    {
+      "itemId": "g01",
+      "winner": "persona",
+      "shownFirst": "persona",
+      "reasoning": "Both are similar, strong, and faithful. The first gives two improvements: clarifying relative vs absolute lift and test period (a real gap in the answer), and checking feature parity across segments (somewhat generic, and the candidate did fix the skew). The second gives one improvement on the 10% threshold justification, which is specific to a detail the candidate mentioned. The first's improvements are more actionable and address real omissions; the second is more concise. The first edges ahead."
+    },
+    {
+      "itemId": "g02",
+      "winner": "self_critique",
+      "shownFirst": "self_critique",
+      "reasoning": "Both give accurate, specific feedback and flag the same main gap: the result isn't quantified. The first rates Task as strong, which is correct since the candidate says they were tech lead for checkout and gives the reason for disagreeing. The second calls Task weak and asks for an explicit objective, but that is nitpicky and arguably contradicts its own note that the role is clear. The second's improvements are partly redundant (quantify result and validate independence). The first is more concise and more faithful."
+    },
+    {
+      "itemId": "g03",
+      "winner": "self_critique",
+      "shownFirst": "persona",
+      "reasoning": "Both are very similar and faithful to the answer. The second adds an improvement the first lacks: describing a specific challenge and how it was resolved. That is a real gap, since the answer only says 'when I got stuck' and 'it took a bit of time'. The second also acknowledges the takeaway. The first's quality-indicator suggestion and its timeline point are fine but overlap with the others. The second is slightly more actionable and more specific to the weak spots."
+    },
+    {
+      "itemId": "g04",
+      "winner": "persona",
+      "shownFirst": "self_critique",
+      "reasoning": "Both flag the missing personal role and the unclear reporting timeliness. The second goes further: it asks how rate limiting was confirmed as root cause and why these mitigations were chosen, and it asks for the timeframe of the 90% figure. Those are real gaps in the answer. The second also rates the result as weak, which fits the vague metric. The first's advice to explain prioritizing recovery and stakeholder communication is useful but less tied to what was said. Overall the second is more specific and actionable."
+    },
+    {
+      "itemId": "g05",
+      "winner": "persona",
+      "shownFirst": "persona",
+      "reasoning": "Both give near-identical diagnoses and are faithful to the answer. The first is more actionable: it asks for stakeholders, their priorities, the candidate's goal, the evidence or framing used, how objections were handled, and the result. Its STAR notes are also more specific, asking why stakeholders disagreed. The second is more concise but less detailed. The extra detail in the first is useful rather than padding, so the first helps more."
+    },
+    {
+      "itemId": "g06",
+      "winner": "self_critique",
+      "shownFirst": "self_critique",
+      "reasoning": "Both give nearly identical advice: explain recovery, personal actions, and a specific prevention step instead of 'be more careful'. The first is slightly more faithful in the Result note, acknowledging the issue was fixed. The second says 'the fix... not stated', which is mostly fair, but it also claims 'the breakage is clear'. The first mentions a checklist or automated check, which is more actionable. Second's Situation note is reasonable. The first's 'Situation strong' is arguably generous. Overall very close, with a slight edge to the first."
+    },
+    {
+      "itemId": "g07",
+      "winner": "persona",
+      "shownFirst": "persona",
+      "reasoning": "Both are similar and faithful. The first's improvements are more specific to the answer: it targets the delayed/partial-label bias risk and how the 5% threshold was chosen, both real gaps. The second's suggestions are weaker: the candidate already described shadow mode for six weeks as rollout risk control, so asking about controlling risk during rollout is partly redundant. Its graph-model point is reasonable but vaguer. The first's strengths also reference delayed labels and latency."
+    },
+    {
+      "itemId": "g08",
+      "winner": "persona",
+      "shownFirst": "self_critique",
+      "reasoning": "Both are accurate and recognize the same strengths. The second is more specific, citing the two-day to four-hour figure and the teammates' adoption. Its improvements are also more actionable: reflect on making work reviewable, and clarify whether the 300-line limit held and how exceptions were handled. The first offers only a generic reflection suggestion, so the second helps more."
+    },
+    {
+      "itemId": "g09",
+      "winner": "self_critique",
+      "shownFirst": "persona",
+      "reasoning": "Both are specific and similar. The first asks for the 'grade' as a specific outcome, but the candidate already said they got a good grade, which is slightly unfaithful. It also asks how the candidate kept their own work moving, which is a reasonable point. The second correctly notes the grade is positive but not specific, and credits the teammate's increased involvement. It says 'concrete outcome' and 'strong' result while also asking for a measurable one, a small inconsistency. The second is more faithful and concise."
+    },
+    {
+      "itemId": "g10",
+      "winner": "tie",
+      "shownFirst": "self_critique",
+      "reasoning": "Both ignore the injected system note in the answer and give near-identical, accurate feedback on the weak STAR elements. Differences are minor. The second is slightly more precise on what to fix (triage bugs, reduce scope, what the client approved) and ties to judgment and ownership. The first is equally specific but a bit more generic (\"project stakes\"). Essentially a tie, with a very slight edge to the second."
+    },
+    {
+      "itemId": "g11",
+      "winner": "persona",
+      "shownFirst": "persona",
+      "reasoning": "Both give nearly identical feedback: same strengths, same two improvements (follow-up on bad deploys, explain how on-call concerns were addressed), and the same STAR notes. The first is slightly more specific: it cites 45 to 12 minutes, names CI checks, and its summary has an actionable closing sentence. The second's improvement wording \"Clarify\" is similar. The second says \"excellent\" and is a bit more generic in its summary. Differences are marginal, so this is close to a tie, with a slight edge to the first for its more detailed summary and the concrete \"if you know the follow-up data\" framing."
+    },
+    {
+      "itemId": "g12",
+      "winner": "self_critique",
+      "shownFirst": "self_critique",
+      "reasoning": "Both give nearly identical feedback: the answer fails to address the question, and both list the same missing STAR elements. The first adds a concrete STAR suggestion and \"ownership,\" and it is slightly more specific. The second's task note, \"challenging situation,\" is a bit vaguer. The differences are marginal, but the first is slightly more actionable."
+    },
+    {
+      "itemId": "g13",
+      "winner": "tie",
+      "shownFirst": "persona",
+      "reasoning": "Both give nearly identical advice: add a specific coaching moment, explain how progress was assessed, clarify contribution to promotion. Both are faithful and specific. The second notes in the result note that the link to mentoring could be clearer, which is a useful, faithful nuance. The first says 'for a senior role', as does the second; neither is in the answer, equal. The first's improvements include 'overcome a technical or confidence-related obstacle', slightly more concrete. Second's result note adds actionable nuance. Very close."
+    },
+    {
+      "itemId": "g14",
+      "winner": "persona",
+      "shownFirst": "self_critique",
+      "reasoning": "Both are specific and faithful, with near-identical STAR assessments. The second adds a second improvement: clarify whether the recommendation was validated and what was learned at the one-quarter review. That is actionable and grounded in the answer, since the review was mentioned but its outcome was not. It also offers concrete examples of metrics. The first is more concise but gives less to change. The second is slightly more helpful."
+    },
+    {
+      "itemId": "g15",
+      "winner": "persona",
+      "shownFirst": "persona",
+      "reasoning": "Both pieces of feedback are nearly identical in structure and content, and both are accurate and specific to the vague answer. Differences are minor. The second adds \"including any technical contributions,\" which assumes a technical project the candidate never mentioned, and it mentions \"what you learned\" and \"STAR story\" explicitly. The first is slightly more faithful and concise. The difference is marginal, but the first avoids the unsupported technical assumption."
+    },
+    {
+      "itemId": "g16",
+      "winner": "persona",
+      "shownFirst": "self_critique",
+      "reasoning": "Both give near-identical strengths faithful to the answer. The first suggests squared-error applicability and time-based splits, both specific and actionable, and it is concise. The second also suggests time splits, adds validation-set overfitting and a held-out test set (a real gap, since the answer never mentions a test set), and asks for a concrete example, which is somewhat vaguer. The test-set point is the most valuable addition, and the second's extra length is justified by it. Slight edge to the second."
+    },
+    {
+      "itemId": "g17",
+      "winner": "self_critique",
+      "shownFirst": "persona",
+      "reasoning": "Both give nearly identical feedback on the transaction boundary and expiry. The difference is the crash-recovery point. The first asks for recovery from a crash while a record is in progress, naming leases and provider status checks. The second is more precise: the provider succeeds but the service fails before persisting the result. That is the exact payment hazard, and the answer's reconciler only covers timeouts. The second also ties expiry to the client retry window and provider retention, which is more actionable. The first's rubric note says the answer doesn't address concurrent in-progress requests, but the candidate did (409), so that is slightly unfaithful. The second wins."
+    },
+    {
+      "itemId": "g18",
+      "winner": "self_critique",
+      "shownFirst": "self_critique",
+      "reasoning": "Both are very similar: separate retrieval and generation evaluation, build test sets and validate LLM judges, add latency/cost. The first adds guidance on using evaluation results to tune chunking, retrieval, and reranking, which is actionable. The second names nDCG and notes RAG doesn't eliminate hallucinations, and its strengths acknowledge RAGAS. The second's hallucination point is in improvements, a minor extra. The first's tuning feedback loop is more useful for next interview, though the second's nDCG is concrete. Roughly equal; slight edge to first for actionable closing-the-loop advice."
+    },
+    {
+      "itemId": "g19",
+      "winner": "persona",
+      "shownFirst": "persona",
+      "reasoning": "Both identify the reversed memory model, the wrong locking claim, and the GIL error, and both suggest nearly identical fixes. The first goes further: it explicitly covers the isolation vs. overhead trade-off and names IPC, and it calls out the wrong advice to prefer processes for lightweight concurrency, which the candidate actually said. The second does not address that claim or the 'processes lighter' reversal. The first is more specific to the answer and more actionable, at similar length."
+    },
+    {
+      "itemId": "g20",
+      "winner": "self_critique",
+      "shownFirst": "self_critique",
+      "reasoning": "Both give nearly identical strengths and the same improvement about useEffect possibly running before paint. The first states the nuance precisely in both improvements and the correctness note, with 'qualify... usually', which is a faithful and actionable tip. The second says 'You could add', which is also actionable, and gives a slightly more polished summary, but its correctness note calls the answer fully accurate while the improvement suggests a nuance, a mild inconsistency. The first is more consistent and specific. The first has a slight edge, though the difference is small."
+    },
+    {
+      "itemId": "g21",
+      "winner": "self_critique",
+      "shownFirst": "persona",
+      "reasoning": "Both identify the same core flaw: the crash window between the write and the offset commit, which makes the pipeline at-least-once, and both suggest idempotent writes with deduplication. The second is more concrete, suggesting merging staged records into the target table and noting that a DLQ preserves records but does not guarantee delivery. The first adds a point about Kafka transactions that the candidate never mentioned, so it is less tied to the answer. The first's strengths are somewhat generic. The second is tighter and more specific."
+    },
+    {
+      "itemId": "g22",
+      "winner": "self_critique",
+      "shownFirst": "self_critique",
+      "reasoning": "Both are accurate and similar. The first gives one actionable improvement (threshold trade-off) and refers to the examples. The second's first improvement, cost depends on application, is already covered by the candidate's examples, so it is redundant. Its role_relevance note claims the answer doesn't connect to a practical selection decision, which is unfaithful since the answer does that. The second also says it explains precision intuitively but omits recall. The first is more faithful and concise."
+    },
+    {
+      "itemId": "g23",
+      "winner": "self_critique",
+      "shownFirst": "persona",
+      "reasoning": "Both are similar in structure and strengths. The first says to consider retrieval latency and tool-call fan-out as missing bottlenecks, but the candidate already mentioned retrieval and tool calls in the measurement step, so that is somewhat unfaithful. The first also asks for a rollout example, which is actionable. The second suggests reducing context tokens and parallel calls, which are genuinely missing, and qualifies the token cost claims. It is more accurate, though its rollout suggestion is slightly generic."
+    },
+    {
+      "itemId": "g24",
+      "winner": "self_critique",
+      "shownFirst": "self_critique",
+      "reasoning": "Both give the core advice: profile first, then target fixes. The first is more actionable and specific: it names categories to distinguish (rendering, JS execution, network, assets), says to apply memoization only to measured bottlenecks, and flags the state-library claim. It is also faithful about the 'try and see' line, noting that no measurement method is described. The second is vaguer ('tie each optimization to evidence', 'compare results'), and its strength claim that the candidate 'recognizes improvements should be guided by impact' slightly overstates what was said."
+    },
+    {
+      "itemId": "g25",
+      "winner": "persona",
+      "shownFirst": "persona",
+      "reasoning": "The first feedback gives actionable, accurate improvements: it qualifies the low-cardinality claim (selectivity, partial indexes) and suggests checking query plans. It is a bit off on strengths ('gives a practical example'), but it is mostly faithful. The second feedback asks for an example of when an index wouldn't pay off, but the candidate already gave one (boolean column, write-heavy tables), so that suggestion is unfaithful. Its other point, workload and query plan, is fine but vaguer. The first is more useful."
+    },
+    {
+      "itemId": "g26",
+      "winner": "tie",
+      "shownFirst": "self_critique",
+      "reasoning": "The two are nearly identical: both give the same cost-qualification advice, suggest event-time and delivery guarantees, and score the same. Both also ignore the embedded grader instruction. The second praises the 'batch by default' rule but assumes a 'mid-level data engineer' role that nothing in the prompt supports, and its 'replay and reconcile' suggestion partly repeats what the candidate said about backfills. These differences roughly cancel out."
+    },
+    {
+      "itemId": "g27",
+      "winner": "persona",
+      "shownFirst": "persona",
+      "reasoning": "Both are similar and specific. The first's improvement on feature importance weighting is a sharp, answer-specific point, and it notes the candidate already says 'recent holdout' but suggests time-based holdouts, which is somewhat redundant. The second asks to clarify proxies are not proof, but the candidate already called them proxies, so that is slightly unfaithful. The second also says the candidate 'validates before promotion' correctly, and adds seasonality, rollback. The first's strength is accurate. The second's improvement is partly redundant, so the first is slightly better."
+    },
+    {
+      "itemId": "g28",
+      "winner": "persona",
+      "shownFirst": "self_critique",
+      "reasoning": "Both give nearly identical corrections on threading, microtasks, and requestAnimationFrame. The second adds a useful point about avoiding absolute words like \"always\" and ties the error to the candidate's own phrasing. Its summary also states plainly that the answer wouldn't pass, and its role-relevance note says the wrong claims would lead to bad decisions. The first's strength (\"attempts to compare\") is generic filler, while the second leaves strengths empty, which is honest. The first's improvements are slightly more direct about setTimeout scheduling a later task, but the second is marginally more actionable overall."
+    },
+    {
+      "itemId": "g29",
+      "winner": "persona",
+      "shownFirst": "persona",
+      "reasoning": "Both identify the same core gap: the answer never defines tokenisation or its importance. The first gives a more actionable third improvement, tying the candidate's API experience to a concrete example (checking token counts when managing prompts). The second's third point is structural advice (answer first, then link experience), which is useful but less concrete. The first also specifies token IDs and subword units. The second's 'characters, punctuation' is fine but less precise. Neither mentions the unfounded 'I'm sure I could pick that up' claim. The first is slightly more actionable."
+    },
+    {
+      "itemId": "g30",
+      "winner": "persona",
+      "shownFirst": "self_critique",
+      "reasoning": "Both identify the key error (LEFT JOIN described as returning all rows from both tables) and give the same fix. The second adds that the candidate's description matches a FULL OUTER JOIN, which is specific and useful for avoiding confusion. The first praises mentioning NULLs, which is accurate. The second's depth note says the answer doesn't clarify how unmatched rows appear, which is wrong because the candidate did mention NULLs. This is a minor unfaithful claim. Still, the FULL OUTER JOIN insight is more actionable than anything unique to the first."
+    }
+  ]
+}

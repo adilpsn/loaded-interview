@@ -38,11 +38,12 @@ Judge only the feedback text, not the numeric scores. Prefer feedback that:
 3. is faithful (claims nothing about the answer that is not in it),
 4. is concise.
 Length alone is not a reason to prefer one. The order in which they are shown means nothing.
-Reason briefly first, then give the winner: "first", "second" or "tie".`;
+Reason in at most 80 words first, then give the winner: "first", "second" or "tie".`;
 
 const client = budgetedClient(`judge:${values.a}-vs-${values.b}`);
 const results: Array<{ itemId: string; winner: string; shownFirst: string; reasoning: string }> = [];
 const ids = [...golden.keys()];
+const failures: string[] = [];
 await Promise.all(
   ids.map(async (itemId, index) => {
     const fa = pick(values.a!, itemId);
@@ -55,7 +56,7 @@ await Promise.all(
     const response = await client.chat({
       model: values.judge as ChatModel,
       temperature: 0,
-      maxTokens: 800,
+      maxTokens: 2000,
       messages: [
         { role: "system", content: SYSTEM },
         {
@@ -65,7 +66,12 @@ await Promise.all(
       ],
       responseFormat: { type: "json_schema", json_schema: { name: "verdict", strict: true, schema: z.toJSONSchema(Verdict, { target: "draft-7" }) as Record<string, unknown> } },
     });
-    const verdict = Verdict.parse(JSON.parse(response.content));
+    const parsed = Verdict.safeParse((() => { try { return JSON.parse(response.content); } catch { return null; } })());
+    if (!parsed.success) {
+      failures.push(itemId);
+      return;
+    }
+    const verdict = parsed.data;
     const winner = verdict.winner === "tie" ? "tie" : (verdict.winner === "first") === aFirst ? values.a! : values.b!;
     results.push({ itemId, winner, shownFirst: aFirst ? values.a! : values.b!, reasoning: verdict.reasoning });
   }),
@@ -80,6 +86,7 @@ const summary = {
   [values.a]: count(values.a),
   [values.b]: count(values.b),
   tie: count("tie"),
+  unparseable: failures,
   positionBias: `${firstWins} of ${results.length - count("tie")} decisive verdicts went to the feedback shown first`,
 };
 writeFileSync(

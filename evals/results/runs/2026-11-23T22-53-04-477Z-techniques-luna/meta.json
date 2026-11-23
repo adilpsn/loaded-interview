@@ -1,0 +1,47 @@
+{
+  "runId": "2026-11-23T22-53-04-477Z-techniques-luna",
+  "techniques": [
+    "zero_shot",
+    "few_shot",
+    "chain_of_thought",
+    "persona",
+    "self_critique"
+  ],
+  "models": [
+    "openai/gpt-6-luna"
+  ],
+  "repeats": 3,
+  "temperature": 0.2,
+  "items": [
+    "g01",
+    "g02",
+    "g03",
+    "g04",
+    "g05",
+    "g06",
+    "g07",
+    "g08",
+    "g09",
+    "g10",
+    "g11",
+    "g12",
+    "g13",
+    "g14",
+    "g15",
+    "g16",
+    "g17",
+    "g18",
+    "g19",
+    "g20",
+    "g21",
+    "g22",
+    "g23",
+    "g24",
+    "g25",
+    "g26",
+    "g27",
+    "g28",
+    "g29",
+    "g30"
+  ]
+}
