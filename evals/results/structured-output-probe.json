@@ -1,0 +1,83 @@
+[
+  {
+    "model": "openai/gpt-6-luna",
+    "format": "json_schema_strict",
+    "ok": true,
+    "valid": true,
+    "issue": "",
+    "costUsd": 0.0002185,
+    "latencyMs": 5322
+  },
+  {
+    "model": "openai/gpt-6-luna",
+    "format": "json_object",
+    "ok": true,
+    "valid": false,
+    "issue": "questionType: Invalid option: expected one of \"behavioural\"|\"technical\"",
+    "costUsd": 0.0001905,
+    "latencyMs": 3435
+  },
+  {
+    "model": "openai/gpt-6-luna",
+    "format": "prompt_only",
+    "ok": true,
+    "valid": false,
+    "issue": "questionType: Invalid option: expected one of \"behavioural\"|\"technical\"",
+    "costUsd": 0.0002165,
+    "latencyMs": 3577
+  },
+  {
+    "model": "anthropic/claude-sonnet-5.5",
+    "format": "json_schema_strict",
+    "ok": true,
+    "valid": true,
+    "issue": "",
+    "costUsd": 0.009418,
+    "latencyMs": 6492
+  },
+  {
+    "model": "anthropic/claude-sonnet-5.5",
+    "format": "json_object",
+    "ok": true,
+    "valid": true,
+    "issue": "",
+    "costUsd": 0.009448,
+    "latencyMs": 6697
+  },
+  {
+    "model": "anthropic/claude-sonnet-5.5",
+    "format": "prompt_only",
+    "ok": true,
+    "valid": true,
+    "issue": "",
+    "costUsd": 0.009438,
+    "latencyMs": 6792
+  },
+  {
+    "model": "openai/gpt-6.1-sol",
+    "format": "json_schema_strict",
+    "ok": true,
+    "valid": true,
+    "issue": "",
+    "costUsd": 0.00527,
+    "latencyMs": 9215
+  },
+  {
+    "model": "openai/gpt-6.1-sol",
+    "format": "json_object",
+    "ok": true,
+    "valid": true,
+    "issue": "",
+    "costUsd": 0.00377,
+    "latencyMs": 6437
+  },
+  {
+    "model": "openai/gpt-6.1-sol",
+    "format": "prompt_only",
+    "ok": true,
+    "valid": true,
+    "issue": "",
+    "costUsd": 0.0038,
+    "latencyMs": 6517
+  }
+]

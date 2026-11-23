@@ -2,3 +2,8 @@ allowBuilds:
   esbuild: true
   sharp: false
   unrs-resolver: false
+minimumReleaseAgeExclude:
+  - '@a2ui/agent@0.2.1'
+  - '@a2ui/markdown-it@0.2.4'
+  - '@a2ui/react@0.16.1'
+  - '@a2ui/web_core@0.16.1'

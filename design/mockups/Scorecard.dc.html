@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rehearse: Scorecard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Reddit+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff;color:#232323;font-family:"Reddit Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:#0b6b45}a:hover{color:#064a30}
+*{box-sizing:border-box}
+.serif{font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-0.01em;text-wrap:balance}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.label{font-size:13px;font-weight:500;color:#5c5c5c;letter-spacing:0.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;background:#232323;color:#ffffff;font-weight:500;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:hover{background:#000000;color:#ffffff;transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn-ghost{background:transparent;color:#232323;border:1px solid rgba(35,35,35,.18)}
+.btn-ghost:hover{background:#f3f3f3;color:#232323}
+.card{background:#ffffff;border:1px solid rgba(35,35,35,.10);border-radius:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;background:#f3f3f3;font-size:14px}
+.seg{display:inline-flex;padding:4px;gap:4px;background:#f3f3f3;border-radius:12px}
+.seg button{min-height:40px;padding:0 18px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:15px;color:#4a4a4a;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#ffffff;color:#232323;font-weight:500;box-shadow:0 0 0 1px rgba(35,35,35,.10)}
+.field{width:100%;min-height:48px;padding:12px 14px;border:1px solid rgba(35,35,35,.18);border-radius:12px;font:inherit;font-size:16px;color:#232323;background:#ffffff}
+.field:focus{outline:2px solid #0b6b45;outline-offset:1px}
+button:focus-visible,a:focus-visible{outline:2px solid #0b6b45;outline-offset:2px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;font-size:14px}
+.steps span{padding:6px 12px;border-radius:999px;color:#6b6b6b}
+.steps .on{background:#a1ffcb;color:#0f3d27;font-weight:500}
+.steps .done{color:#232323}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion: reduce){.btn{transition:none}}
+</style>
+</helmet>
+<div style="width:100%;min-height:1300px;background:#ffffff">
+<header style="border-bottom:1px solid rgba(35,35,35,.08)">
+<div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:72px">
+<div style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:28px;height:28px;border-radius:8px;background:#a1ffcb;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0f3d27" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h2l2-5 2 10 2-5h2"></path></svg></span><span class="serif" style="font-size:22px;font-weight:500">Rehearse</span></div>
+<nav aria-label="Steps" class="steps"><span class="done">1. Setup</span><span class="done">2. Prep Brief</span><span class="done">3. Interview</span><span class="on">4. Scorecard</span></nav>
+</div>
+</header>
+<main class="wrap" style="padding-block:56px 96px;display:flex;flex-direction:column;gap:32px">
+<section style="display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:680px;min-width:0">
+<p class="label" style="margin:0">Scorecard, AI Engineer at Northwind Labs, medium</p>
+<h1 class="serif" style="margin:0;font-size:clamp(36px,4.4vw,52px);line-height:1.08">Strong on design, thin on results</h1>
+<p style="margin:0;color:#4a4a4a;font-size:18px">Your technical answers were correct and well structured. Both stories lost points for the same reason: no measurable result.</p>
+</div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+<span class="mono" style="font-size:64px;font-weight:500;line-height:1">3.6<span style="font-size:28px;color:#8a8a8a"> / 5</span></span>
+<span style="font-size:14px;color:#6b6b6b">Average of 5 answers</span>
+</div>
+</section>
+
+<section class="card" style="padding:28px 32px" aria-labelledby="q-h">
+<h2 id="q-h" class="serif" style="margin:0 0 8px;font-size:28px">Answers</h2>
+<ol style="list-style:none;margin:0;padding:0">
+<li style="display:grid;grid-template-columns:28px minmax(0,1fr) 120px 160px 52px;gap:16px;align-items:center;padding:16px 0;border-top:1px solid rgba(35,35,35,.08)">
+<span class="mono" style="color:#8a8a8a">1</span><span style="min-width:0">Design retrieval for 50,000 help articles</span><span class="chip" style="justify-self:start;font-size:13px">Technical</span><span style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#ececec"></span></span><span class="mono" style="text-align:right">4 / 5</span>
+</li>
+<li style="display:grid;grid-template-columns:28px minmax(0,1fr) 120px 160px 52px;gap:16px;align-items:center;padding:16px 0;border-top:1px solid rgba(35,35,35,.08)">
+<span class="mono" style="color:#8a8a8a">2</span><span style="min-width:0">Something you shipped that did not work</span><span class="chip" style="justify-self:start;font-size:13px">Behavioural</span><span style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#ececec"></span><span style="flex:1;height:8px;border-radius:3px;background:#ececec"></span></span><span class="mono" style="text-align:right">3 / 5</span>
+</li>
+<li style="display:grid;grid-template-columns:28px minmax(0,1fr) 120px 160px 52px;gap:16px;align-items:center;padding:16px 0;border-top:1px solid rgba(35,35,35,.08)">
+<span class="mono" style="color:#8a8a8a">3</span><span style="min-width:0">Fixing an assistant that quotes an outdated policy</span><span class="chip" style="justify-self:start;font-size:13px">Technical</span><span style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#ececec"></span></span><span class="mono" style="text-align:right">4 / 5</span>
+</li>
+<li style="display:grid;grid-template-columns:28px minmax(0,1fr) 120px 160px 52px;gap:16px;align-items:center;padding:16px 0;border-top:1px solid rgba(35,35,35,.08)">
+<span class="mono" style="color:#8a8a8a">4</span><span style="min-width:0">Disagreeing with a product manager</span><span class="chip" style="justify-self:start;font-size:13px">Behavioural</span><span style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#ececec"></span><span style="flex:1;height:8px;border-radius:3px;background:#ececec"></span></span><span class="mono" style="text-align:right">3 / 5</span>
+</li>
+<li style="display:grid;grid-template-columns:28px minmax(0,1fr) 120px 160px 52px;gap:16px;align-items:center;padding:16px 0;border-top:1px solid rgba(35,35,35,.08)">
+<span class="mono" style="color:#8a8a8a">5</span><span style="min-width:0">Choosing between two models for production</span><span class="chip" style="justify-self:start;font-size:13px">Technical</span><span style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#0b6b45"></span><span style="flex:1;height:8px;border-radius:3px;background:#ececec"></span></span><span class="mono" style="text-align:right">4 / 5</span>
+</li>
+</ol>
+</section>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px">
+<section class="card" style="padding:28px;display:flex;flex-direction:column;gap:16px" aria-labelledby="t-h">
+<h2 id="t-h" class="serif" style="margin:0;font-size:24px">Technical rubric</h2>
+<div style="display:grid;grid-template-columns:120px 1fr 44px;gap:14px;align-items:center"><span style="color:#4a4a4a">Correctness</span><span style="height:8px;border-radius:999px;background:#ececec;overflow:hidden"><span style="display:block;height:100%;width:86%;background:#232323"></span></span><span class="mono" style="text-align:right">4.3</span></div><div style="display:grid;grid-template-columns:120px 1fr 44px;gap:14px;align-items:center"><span style="color:#4a4a4a">Depth</span><span style="height:8px;border-radius:999px;background:#ececec;overflow:hidden"><span style="display:block;height:100%;width:74%;background:#232323"></span></span><span class="mono" style="text-align:right">3.7</span></div><div style="display:grid;grid-template-columns:120px 1fr 44px;gap:14px;align-items:center"><span style="color:#4a4a4a">Clarity</span><span style="height:8px;border-radius:999px;background:#ececec;overflow:hidden"><span style="display:block;height:100%;width:94%;background:#232323"></span></span><span class="mono" style="text-align:right">4.7</span></div><div style="display:grid;grid-template-columns:120px 1fr 44px;gap:14px;align-items:center"><span style="color:#4a4a4a">Role fit</span><span style="height:8px;border-radius:999px;background:#ececec;overflow:hidden"><span style="display:block;height:100%;width:74%;background:#232323"></span></span><span class="mono" style="text-align:right">3.7</span></div>
+</section>
+<section class="card" style="padding:28px;display:flex;flex-direction:column;gap:14px" aria-labelledby="s-h">
+<h2 id="s-h" class="serif" style="margin:0;font-size:24px">STAR in your stories</h2>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center">
+<div style="padding:14px 6px;border-radius:12px;background:#a1ffcb;color:#0f3d27"><div class="serif" style="font-size:26px">S</div><div style="font-size:13px">2 strong</div></div>
+<div style="padding:14px 6px;border-radius:12px;background:#fff1c7;color:#5c4400"><div class="serif" style="font-size:26px">T</div><div style="font-size:13px">2 weak</div></div>
+<div style="padding:14px 6px;border-radius:12px;background:#fff1c7;color:#5c4400"><div class="serif" style="font-size:26px">A</div><div style="font-size:13px">1 weak, 1 strong</div></div>
+<div style="padding:14px 6px;border-radius:12px;background:#ffffff;color:#8a2f1f;box-shadow:inset 0 0 0 1px rgba(138,47,31,.35)"><div class="serif" style="font-size:26px">R</div><div style="font-size:13px">2 missing</div></div>
+</div>
+<span style="color:#4a4a4a;font-size:15px">Results are missing from both stories. One number per story would lift each a full point.</span>
+</section>
+<section class="card" style="padding:28px;display:flex;flex-direction:column;gap:14px" aria-labelledby="p-h">
+<h2 id="p-h" class="serif" style="margin:0;font-size:24px">Practise these three</h2>
+<ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px">
+<li>End every story with a before and after number.</li>
+<li>Say "I" for your own steps, "we" only for the team's.</li>
+<li>Name the latency or cost budget when you design a system.</li>
+</ol>
+</section>
+</div>
+
+<section style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:8px">
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+<a class="btn" href="Interview.dc.html">Practise again with new questions</a>
+<a href="Main.dc.html" style="min-height:48px;display:inline-flex;align-items:center;padding:0 8px;font-weight:500">Change the role</a>
+</div>
+<span style="font-size:14px;color:#6b6b6b">This session cost <span class="mono">$0.0068</span> in model calls</span>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -2,13 +2,22 @@
   "name": "rehearse",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval:feedback": "tsx --env-file=.env.local evals/run-feedback.ts",
+    "eval:score": "tsx evals/score.ts",
+    "golden:validate": "tsx evals/golden/validate.ts"
   },
   "dependencies": {
+    "@a2ui/agent": "0.2.1",
+    "@a2ui/react": "0.16.1",
+    "@a2ui/web_core": "0.16.1",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",

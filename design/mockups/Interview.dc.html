@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rehearse: Mock Interview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Reddit+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff;color:#232323;font-family:"Reddit Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:#0b6b45}a:hover{color:#064a30}
+*{box-sizing:border-box}
+.serif{font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-0.01em;text-wrap:balance}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.label{font-size:13px;font-weight:500;color:#5c5c5c;letter-spacing:0.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;background:#232323;color:#ffffff;font-weight:500;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:hover{background:#000000;color:#ffffff;transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn-ghost{background:transparent;color:#232323;border:1px solid rgba(35,35,35,.18)}
+.btn-ghost:hover{background:#f3f3f3;color:#232323}
+.card{background:#ffffff;border:1px solid rgba(35,35,35,.10);border-radius:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;background:#f3f3f3;font-size:14px}
+.seg{display:inline-flex;padding:4px;gap:4px;background:#f3f3f3;border-radius:12px}
+.seg button{min-height:40px;padding:0 18px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:15px;color:#4a4a4a;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#ffffff;color:#232323;font-weight:500;box-shadow:0 0 0 1px rgba(35,35,35,.10)}
+.field{width:100%;min-height:48px;padding:12px 14px;border:1px solid rgba(35,35,35,.18);border-radius:12px;font:inherit;font-size:16px;color:#232323;background:#ffffff}
+.field:focus{outline:2px solid #0b6b45;outline-offset:1px}
+button:focus-visible,a:focus-visible{outline:2px solid #0b6b45;outline-offset:2px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;font-size:14px}
+.steps span{padding:6px 12px;border-radius:999px;color:#6b6b6b}
+.steps .on{background:#a1ffcb;color:#0f3d27;font-weight:500}
+.steps .done{color:#232323}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion: reduce){.btn{transition:none}}
+</style>
+</helmet>
+<div style="width:100%;min-height:1500px;background:#ffffff">
+<header style="border-bottom:1px solid rgba(35,35,35,.08)">
+<div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:72px">
+<div style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:28px;height:28px;border-radius:8px;background:#a1ffcb;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0f3d27" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h2l2-5 2 10 2-5h2"></path></svg></span><span class="serif" style="font-size:22px;font-weight:500">Rehearse</span></div>
+<nav aria-label="Steps" class="steps"><span class="done">1. Setup</span><span class="done">2. Prep Brief</span><span class="on">3. Interview</span><span class="">4. Scorecard</span></nav>
+</div>
+</header>
+<main class="wrap" style="padding-block:48px 96px;display:flex;flex-wrap:wrap;gap:40px;align-items:start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px">
+
+<div style="display:flex;gap:14px;align-items:start">
+<span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:#232323;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500">T</span>
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="label">Question 1 of 5, technical</span><p class="serif" style="margin:0;font-size:22px;line-height:1.35">Our support assistant answers from 50,000 help articles. How would you design retrieval for it?</p></div>
+</div>
+<div style="margin-left:50px;padding:16px 18px;border-radius:14px;background:#f3f3f3;color:#3a3a3a"><span class="label" style="display:block;margin-bottom:4px">Your answer</span>Chunk articles by heading, embed them, hybrid search with BM25 plus vectors, then rerank the top 50 and pass the best 5 to the model with their titles...</div>
+<div style="display:flex;gap:14px;align-items:start">
+<span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:#232323;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500">T</span>
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="label">Follow-up</span><p class="serif" style="margin:0;font-size:22px;line-height:1.35">How would you know the reranker actually helped?</p></div>
+</div>
+<div style="margin-left:50px;padding:16px 18px;border-radius:14px;background:#f3f3f3;color:#3a3a3a"><span class="label" style="display:block;margin-bottom:4px">Your answer</span>Build a labelled set of real support questions with the right article, then compare recall at 5 with and without reranking...</div>
+<div class="card" style="margin-left:50px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+<span style="display:flex;align-items:baseline;gap:12px"><span class="mono" style="font-size:22px;font-weight:500">4<span style="color:#8a8a8a;font-size:16px"> / 5</span></span><span style="color:#4a4a4a">Correct and well structured. Mention latency budget.</span></span>
+<span style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px"><span class="chip mono">Correctness 4</span><span class="chip mono">Depth 4</span><span class="chip mono">Clarity 5</span><span class="chip mono">Role fit 4</span></span>
+</div>
+
+<div style="display:flex;gap:14px;align-items:start">
+<span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:#232323;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500">T</span>
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="label">Question 2 of 5, behavioural</span><p class="serif" style="margin:0;font-size:22px;line-height:1.35">Tell me about a time something you shipped did not work as expected. What did you do?</p></div>
+</div>
+<div style="margin-left:50px;padding:16px 18px;border-radius:14px;background:#f3f3f3;color:#3a3a3a"><span class="label" style="display:block;margin-bottom:4px">Your answer</span>We launched a classifier to route tickets and accuracy dropped after a week. We looked at the data and found new ticket types, so we retrained it and it got better.</div>
+
+<section class="card" style="margin-left:50px;padding:28px;display:flex;flex-direction:column;gap:22px;position:relative" aria-labelledby="fb-h">
+<div style="display:flex;justify-content:space-between;align-items:start;gap:16px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;align-items:center;gap:8px">
+<h2 id="fb-h" class="serif" style="margin:0;font-size:26px">Feedback on your answer</h2>
+<span style="position:relative;display:inline-flex">
+<button aria-label="How STAR scoring works" aria-expanded="{{ tipOpen }}" onClick="{{ toggleTip }}" onMouseEnter="{{ showTip }}" onMouseLeave="{{ hideTip }}" style="width:28px;height:28px;border-radius:50%;border:1px solid rgba(35,35,35,.25);background:#ffffff;font:inherit;font-size:14px;font-weight:600;color:#232323;cursor:pointer;display:inline-flex;align-items:center;justify-content:center">?</button>
+<sc-if value="{{ tipOpen }}" hint-placeholder-val="{{ true }}">
+<div role="tooltip" style="position:absolute;top:38px;left:-12px;z-index:5;width:min(340px,80vw);padding:18px;border-radius:14px;background:#232323;color:#ffffff;font-size:14px;line-height:1.5;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 32px rgba(0,0,0,.18)">
+<span style="font-weight:600">STAR: how a story answer is scored</span>
+<span><b>S</b>ituation: the context, briefly.<br><b>T</b>ask: what you were responsible for.<br><b>A</b>ction: what you did, in the first person.<br><b>R</b>esult: what changed, with a number if you have one.</span>
+<span style="color:#cfcfcf">Each part is rated missing, weak or strong. Interviewers use it because it separates what you did from what the team did.</span>
+</div>
+</sc-if>
+</span>
+</span>
+<span style="color:#4a4a4a">A clear story, but the result and your own part are thin.</span>
+</div>
+<span class="mono" style="font-size:40px;font-weight:500;line-height:1">3<span style="color:#8a8a8a;font-size:20px"> / 5</span></span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+<div style="display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:12px;background:#f7f7f7;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="display:flex;align-items:baseline;gap:8px"><span class="serif" style="font-size:24px;line-height:1">S</span><span style="font-size:14px;color:#4a4a4a">Situation</span></span><span style="font-size:13px;font-weight:500;padding:2px 10px;border-radius:999px;background:#a1ffcb;color:#0f3d27">Strong</span></div>
+<span style="font-size:14px;color:#3a3a3a">Ticket routing classifier, accuracy fell a week after launch.</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:12px;background:#f7f7f7;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="display:flex;align-items:baseline;gap:8px"><span class="serif" style="font-size:24px;line-height:1">T</span><span style="font-size:14px;color:#4a4a4a">Task</span></span><span style="font-size:13px;font-weight:500;padding:2px 10px;border-radius:999px;background:#fff1c7;color:#5c4400">Weak</span></div>
+<span style="font-size:14px;color:#3a3a3a">Unclear what you owned versus the team.</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:12px;background:#f7f7f7;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="display:flex;align-items:baseline;gap:8px"><span class="serif" style="font-size:24px;line-height:1">A</span><span style="font-size:14px;color:#4a4a4a">Action</span></span><span style="font-size:13px;font-weight:500;padding:2px 10px;border-radius:999px;background:#fff1c7;color:#5c4400">Weak</span></div>
+<span style="font-size:14px;color:#3a3a3a">"We looked at the data": say what you checked and how.</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:12px;background:#f7f7f7;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="display:flex;align-items:baseline;gap:8px"><span class="serif" style="font-size:24px;line-height:1">R</span><span style="font-size:14px;color:#4a4a4a">Result</span></span><span style="font-size:13px;font-weight:500;padding:2px 10px;border-radius:999px;background:#ffffff;color:#8a2f1f;box-shadow:inset 0 0 0 1px rgba(138,47,31,.35)">Missing</span></div>
+<span style="font-size:14px;color:#3a3a3a">"It got better" has no number or timeframe.</span>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+<div><span class="label">What worked</span><ul style="margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px"><li>You picked a real failure, not a disguised success.</li><li>The cause, new ticket types, is specific.</li></ul></div>
+<div><span class="label">Do next time</span><ul style="margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px"><li>Say "I" for the steps you took yourself.</li><li>End with the accuracy before and after, for example 71% to 88%.</li></ul></div>
+</div>
+</section>
+
+<div style="display:flex;gap:14px;align-items:start">
+<span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:#232323;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500">T</span>
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="label">Question 3 of 5, technical</span><p class="serif" style="margin:0;font-size:22px;line-height:1.35">A user asks about a refund policy that changed last week, and the assistant quotes the old one. Which fix would you try first?</p></div>
+</div>
+<section class="card" style="margin-left:50px;padding:28px;display:flex;flex-direction:column;gap:18px" aria-label="Your answer to question 3">
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+<legend class="label" style="margin-bottom:10px">Pick one</legend>
+<sc-for list="{{ options }}" as="o" hint-placeholder-count="4">
+<button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="{{ o.style }}">
+<span class="mono" style="font-size:13px;color:#6b6b6b">{{ o.key }}</span><span>{{ o.text }}</span>
+</button>
+</sc-for>
+</fieldset>
+<div style="display:flex;flex-direction:column;gap:8px">
+<label class="label" for="why">Why this one first?</label>
+<textarea id="why" class="field" rows="3" style="resize:vertical" placeholder="Two or three sentences is enough"></textarea>
+</div>
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+<span style="font-size:14px;color:#6b6b6b">Answers are private to this browser</span>
+<button class="btn">Send answer</button>
+</div>
+</section>
+</div>
+
+<aside style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:16px" aria-label="Session">
+<div class="card" style="padding:24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="display:flex;justify-content:space-between"><span class="label">Progress</span><span class="mono" style="font-size:14px">3 of 5</span></span>
+<span style="height:6px;border-radius:999px;background:#f3f3f3;overflow:hidden"><span style="display:block;width:60%;height:100%;background:#0b6b45"></span></span>
+</div>
+<dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:15px">
+<dt style="color:#6b6b6b">Interviewer</dt><dd style="margin:0">Technical</dd>
+<dt style="color:#6b6b6b">Difficulty</dt><dd style="margin:0">Medium</dd>
+<dt style="color:#6b6b6b">Role</dt><dd style="margin:0">AI Engineer, Northwind Labs</dd>
+<dt style="color:#6b6b6b">Cost so far</dt><dd class="mono" style="margin:0">$0.0041</dd>
+</dl>
+<a class="btn btn-ghost" href="Scorecard.dc.html">End and see scorecard</a>
+</div>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tip: false, pinned: false, choice: "A" }; }
+  renderVals() {
+    const s = this.state;
+    const base = "display:flex;gap:14px;align-items:baseline;text-align:left;min-height:52px;padding:14px 16px;border-radius:12px;font:inherit;font-size:16px;color:#232323;cursor:pointer;";
+    const opts = [
+      ["A", "Re-index articles on every edit and filter out superseded versions"],
+      ["B", "Switch to a larger model"],
+      ["C", "Tell the model in the system prompt to always use the newest policy"],
+      ["D", "Lower the temperature to zero"]
+    ];
+    return {
+      tipOpen: s.tip || s.pinned,
+      toggleTip: () => this.setState({ pinned: !s.pinned }),
+      showTip: () => this.setState({ tip: true }),
+      hideTip: () => this.setState({ tip: false }),
+      options: opts.map(([key, text]) => ({
+        key, text, on: s.choice === key,
+        style: base + (s.choice === key ? "background:#effff6;border:1px solid #0b6b45" : "background:#ffffff;border:1px solid rgba(35,35,35,.14)"),
+        pick: () => this.setState({ choice: key })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>
