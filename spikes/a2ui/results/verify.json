@@ -1,0 +1,4973 @@
+[
+  {
+    "id": "hw-text-form",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "basic",
+    "model": "handwritten",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Tell me about a time you shipped an LLM feature.\nYour answer\nSubmit",
+      "height": 183.984375,
+      "elements": 12,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:16:05.232Z",
+            "context": {
+              "text": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "hw-star-form",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "custom",
+    "model": "handwritten",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Describe a conflict with a teammate.\n\nBe specific\n\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 556,
+      "elements": 16,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-react-staranswerform"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer",
+            "sourceComponentId": "form",
+            "timestamp": "2026-11-23T23:16:06.587Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "control-unknown-component",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "control",
+    "valid": false,
+    "state": "process-error",
+    "stateText": "process-error: Unknown component type 'SkillMatrix' not found in catalog 'https://rehearse.app/a2ui/catalogs/basic.json'.",
+    "empty": true,
+    "consoleErrors": [],
+    "outboundErrors": [
+      {
+        "version": "1.0",
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "surfaceId": "control",
+          "path": "/components/0/component",
+          "message": "Unknown component type 'SkillMatrix' not found in catalog 'https://rehearse.app/a2ui/catalogs/basic.json'."
+        }
+      }
+    ],
+    "renders": false,
+    "dom": {
+      "text": "",
+      "height": 0,
+      "elements": 0,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": []
+    }
+  },
+  {
+    "id": "control-dangling-child",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "control",
+    "valid": false,
+    "state": "process-error",
+    "stateText": "process-error: Component 'root' references non-existent component 'missing' in field 'children[0]' (Dangling reference 'missing' in component 'root')",
+    "empty": true,
+    "consoleErrors": [],
+    "outboundErrors": [
+      {
+        "version": "1.0",
+        "error": {
+          "code": "INTEGRITY_ERROR",
+          "surfaceId": "control",
+          "message": "Component 'root' references non-existent component 'missing' in field 'children[0]' (Dangling reference 'missing' in component 'root')"
+        }
+      }
+    ],
+    "renders": false,
+    "dom": {
+      "text": "",
+      "height": 0,
+      "elements": 0,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": []
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r2--a1-ml-platform--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Senior Machine Learning Platform Engineer | Northwind Health\nSkills to highlight\nCore: Python, Kubernetes, Terraform, MLflow or similar registries, backend or ML infrastructure, observability, feature stores, model registries, training pipelines, offline and online evaluation.\nAlso useful: GDPR or H",
+      "height": 616,
+      "elements": 49,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r2--a2-frontend-ai--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Frontend Engineer (AI product) | Lumen Docs\nKey skills\nCore: React, TypeScript, streaming model output, fast editor performance, accessibility, performance budgets, A/B testing.\nBonus: ProseMirror or Lexical, Next.js, designing for uncertain or incorrect AI answers.\nLikely interview topics\nStreaming",
+      "height": 496,
+      "elements": 46,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r2--a3-ai-research-eng--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "# Research Engineer, Evaluations | Halcyon AI London\n## Key skills **Core:** Python, statistics, benchmark design for reasoning and tool use, LLM-as-judge pipelines, human-rater agreement, regression analysis across model checkpoints. **Important:** Large-scale GPU experiments, clear technical writi",
+      "height": 408,
+      "elements": 13,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r2--a4-junior-backend--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "# Junior Backend Developer | Parcelly Amsterdam\n## Key skills\n**Core:** Backend programming; SQL and PostgreSQL; REST APIs\n**Role-specific:** Go; pricing services; testing LLM-powered features; email classification\n## Likely interview topics\n**Backend fundamentals:** The role needs solid ability in ",
+      "height": 472,
+      "elements": 49,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r2--b1-behavioural-conflict--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Tell me about a time you disagreed with a data scientist about how a model should be deployed. What happened and what did you do?\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 495.9375,
+      "elements": 21,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:16:13.834Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r2--b2-choice-rag--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Your RAG assistant answers questions about a 50k-page internal wiki, and users complain that answers cite outdated pages. Which approach would you try first: (1) re-rank retrieved chunks by recency, (2) re-embed the whole corpus with a larger embedding model, (3) add page-level metadata filters and ",
+      "height": 429.90625,
+      "elements": 30,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 4,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": true,
+      "choiceCarried": true,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:16:15.177Z",
+            "context": {
+              "approach": [
+                "1"
+              ],
+              "justification": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r2--b3-technical-free--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "How would you render a streaming model response in React so the page stays responsive when the answer is 20k tokens long?\nYour answer\nSubmit answer",
+      "height": 207.984375,
+      "elements": 12,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submitButton",
+            "timestamp": "2026-11-23T23:16:16.486Z",
+            "context": {
+              "answer": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r2--b4-behavioural-failure--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Describe an experiment you ran whose results turned out to be wrong. How did you find out, and what did you change afterwards?\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 495.9375,
+      "elements": 21,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:16:17.905Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r2--c1-staff-applied-ai--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": false,
+    "state": "no-surface",
+    "stateText": "no-surface",
+    "empty": true,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": false,
+    "dom": {
+      "text": "",
+      "height": 0,
+      "elements": 0,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": []
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r2--c2-data-engineer--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm role details\nReview and edit the details before you start.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nAirflow\ndbt\nSnowflake\nKafka\nSQL\nPython\nSpark\nStreaming\nConfirm setup",
+      "height": 649.703125,
+      "elements": 69,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 1,
+      "checkboxes": 15,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirm",
+            "timestamp": "2026-11-23T23:16:20.124Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "mid"
+              ],
+              "skills": [
+                "Airflow",
+                "dbt",
+                "Snowflake",
+                "Kafka",
+                "SQL",
+                "Python",
+                "Spark",
+                "Streaming"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r2--c3-ml-intern--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm your interview setup\nReview and edit the role details before you begin.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nPyTorch\nLinux\nDataset curation\nVision-language models\nMultimodal models\nConfirm setup",
+      "height": 536.484375,
+      "elements": 52,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 6,
+      "checkboxes": 7,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirm",
+            "timestamp": "2026-11-23T23:16:21.413Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "intern"
+              ],
+              "skills": [
+                "PyTorch",
+                "Linux",
+                "Dataset curation",
+                "Vision-language models",
+                "Multimodal models"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r2--c4-eng-manager--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm role details\nReview and edit the details for your practice session.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nEngineering team management\nBackend or ML engineering\nA/B testing at scale\nElasticsearch or OpenSearch\nEmbeddings-based retrieval\nSeman",
+      "height": 536.484375,
+      "elements": 54,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 7,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmButton",
+            "timestamp": "2026-11-23T23:16:22.704Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "manager"
+              ],
+              "skills": [
+                "Engineering team management",
+                "Backend or ML engineering",
+                "A/B testing at scale",
+                "Elasticsearch or OpenSearch",
+                "Embeddings-based retrieval",
+                "Semantic search and ranking models",
+                "Recommendation APIs"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r3--a1-ml-platform--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Senior Machine Learning Platform Engineer | Northwind Health\n**Key skills**\n**Core:** Python, ML infrastructure, Kubernetes, Terraform, MLflow or similar registries, system observability\n**Role focus:** Feature stores, model registries, robust training pipelines, offline and online LLM evaluation\n**",
+      "height": 624,
+      "elements": 49,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r3--a2-frontend-ai--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "# Frontend Engineer (AI product) | Lumen Docs\n## Key skills\n**Core:** React, TypeScript, streaming chat and inline AI suggestions, editor performance with large documents, accessibility, performance budgets, A/B testing. **Bonus:** ProseMirror or Lexical, Next.js, designing for uncertain or incorrec",
+      "height": 606,
+      "elements": 31,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r3--a4-junior-backend--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Junior Backend Developer | Parcelly, Amsterdam\nKey skills\nCore: Backend programming in one language; SQL; REST APIs; Go and PostgreSQL are central to the team.\nRole-specific: Pricing service development; testing software that calls an LLM; customer email classification.\nLikely interview topics\nBacke",
+      "height": 536,
+      "elements": 43,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r3--a3-ai-research-eng--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Research Engineer, Evaluations | Halcyon AI (London)\nKey skills\n**Core:** Python, statistics, benchmark design for reasoning and tool use, LLM-as-judge pipelines, human-rater agreement, regression analysis across model checkpoints. **Important:** Large-scale experiments on GPU clusters, clear techni",
+      "height": 528,
+      "elements": 22,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r3--b1-behavioural-conflict--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Tell me about a time you disagreed with a data scientist about how a model should be deployed. What happened and what did you do?\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 495.9375,
+      "elements": 21,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:16:27.776Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r3--b2-choice-rag--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Your RAG assistant answers questions about a 50k-page internal wiki, and users complain that answers cite outdated pages. Which approach would you try first: (1) re-rank retrieved chunks by recency, (2) re-embed the whole corpus with a larger embedding model, (3) add page-level metadata filters and ",
+      "height": 395.90625,
+      "elements": 27,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 4,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": true,
+      "choiceCarried": true,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit_button",
+            "timestamp": "2026-11-23T23:16:29.110Z",
+            "context": {
+              "approach": [
+                "1"
+              ],
+              "justification": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r3--b3-technical-free--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "How would you render a streaming model response in React so the page stays responsive when the answer is 20k tokens long?\nYour answer\nSubmit answer",
+      "height": 207.984375,
+      "elements": 12,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:16:30.425Z",
+            "context": {
+              "answer": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r3--b4-behavioural-failure--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Describe an experiment you ran whose results turned out to be wrong. How did you find out, and what did you change afterwards?\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 495.9375,
+      "elements": 21,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:16:31.786Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r3--c1-staff-applied-ai--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm role details\nReview and edit the details before you start.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nTypeScript\nPython\nLLM APIs\nTool-calling orchestration\nEvaluation harnesses\nPrompt and model versioning\nCost controls\nCross-team technical leader",
+      "height": 524.46875,
+      "elements": 55,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 8,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirm",
+            "timestamp": "2026-11-23T23:16:33.079Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "staff"
+              ],
+              "skills": [
+                "TypeScript",
+                "Python",
+                "LLM APIs",
+                "Tool-calling orchestration",
+                "Evaluation harnesses",
+                "Prompt and model versioning",
+                "Cost controls",
+                "Cross-team technical leadership"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r3--c2-data-engineer--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm role details\nReview and edit the details before you start practicing.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nAirflow\ndbt\nSnowflake\nKafka\nSQL\nPython\nSpark\nStreaming\nConfirm setup",
+      "height": 502.484375,
+      "elements": 53,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 9,
+      "checkboxes": 7,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmbutton",
+            "timestamp": "2026-11-23T23:16:34.389Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "mid"
+              ],
+              "skills": [
+                "Airflow",
+                "dbt",
+                "Snowflake",
+                "Kafka",
+                "SQL",
+                "Python",
+                "Spark",
+                "Streaming"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r3--c3-ml-intern--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm your role setup\nReview and edit the details before you start.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nPyTorch\nLinux\nDataset curation\nVision-language models\nMultimodal models\nConfirm setup",
+      "height": 458.515625,
+      "elements": 46,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 5,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirm_button",
+            "timestamp": "2026-11-23T23:16:35.681Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "intern"
+              ],
+              "skills": [
+                "PyTorch",
+                "Linux",
+                "Dataset curation",
+                "Vision-language models",
+                "Multimodal models"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule-r3--c4-eng-manager--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm role details\nReview and edit the details before you start practicing.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nEngineering team management\nBackend or ML engineering\nA/B testing at scale\nElasticsearch or OpenSearch\nEmbeddings-based retrieval\nSem",
+      "height": 514.5,
+      "elements": 52,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 6,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirm",
+            "timestamp": "2026-11-23T23:16:36.984Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "manager"
+              ],
+              "skills": [
+                "Engineering team management",
+                "Backend or ML engineering",
+                "A/B testing at scale",
+                "Elasticsearch or OpenSearch",
+                "Embeddings-based retrieval",
+                "Semantic search and ranking"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule--a2-frontend-ai--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Frontend Engineer (AI product) | Lumen Docs\nKey skills\n**Core:** React, TypeScript, streaming AI interfaces, editor performance with large documents, accessibility, performance budgets. **Product:** A/B testing and close product collaboration. **Bonus:** ProseMirror or Lexical, Next.js, designing fo",
+      "height": 536,
+      "elements": 45,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule--a1-ml-platform--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Senior Machine Learning Platform Engineer | Northwind Health\nBerlin · Hybrid\nSkills by role centrality\nCORE: Python, ML platform and backend infrastructure, Kubernetes, Terraform, MLflow or similar registry, system observability\nROLE FOCUS: Feature stores, model registries, reliable training pipelin",
+      "height": 648.65625,
+      "elements": 55,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule--a3-ai-research-eng--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Research Engineer, Evaluations | Halcyon AI, London\nKey skills\nCore: Python, statistics, benchmark design, LLM-as-judge evaluation, human-rater agreement, large GPU experiments, regression analysis.\nSupporting: Clear technical writing. Publications and open-source evaluation tooling are a plus.\nLike",
+      "height": 544,
+      "elements": 46,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule--a4-junior-backend--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Junior Backend Developer | Parcelly, Amsterdam\nKey skills\nCore: Backend development in one language, Go, PostgreSQL and SQL, REST APIs\nRole-specific: LLM-powered email classification, testing code that calls an LLM. Team fit: curiosity, pair programming and willingness to learn with mentoring.\nLikel",
+      "height": 488,
+      "elements": 43,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule--b1-behavioural-conflict--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Tell me about a time you disagreed with a data scientist about how a model should be deployed. What happened and what did you do?\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 495.9375,
+      "elements": 21,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:16:42.128Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule--b2-choice-rag--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Your RAG assistant answers questions about a 50k-page internal wiki, and users complain that answers cite outdated pages. Which approach would you try first: (1) re-rank retrieved chunks by recency, (2) re-embed the whole corpus with a larger embedding model, (3) add page-level metadata filters and ",
+      "height": 395.90625,
+      "elements": 27,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 4,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": true,
+      "choiceCarried": true,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:16:43.584Z",
+            "context": {
+              "approach": [
+                "1"
+              ],
+              "justification": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule--b3-technical-free--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "How would you render a streaming model response in React so the page stays responsive when the answer is 20k tokens long?\nYour answer\nSubmit answer",
+      "height": 207.984375,
+      "elements": 12,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submitButton",
+            "timestamp": "2026-11-23T23:16:44.861Z",
+            "context": {
+              "answer": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule--b4-behavioural-failure--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Describe an experiment you ran whose results turned out to be wrong. How did you find out, and what did you change afterwards?\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 495.9375,
+      "elements": 21,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit_button",
+            "timestamp": "2026-11-23T23:16:46.159Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule--c1-staff-applied-ai--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm role details\nReview and edit the details for your interview practice.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nTypeScript\nPython\nLLM APIs\nTool-calling orchestration\nEvaluation harnesses\nPrompt and model versioning\nCost controls\nCross-team techn",
+      "height": 524.46875,
+      "elements": 55,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 8,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirm_button",
+            "timestamp": "2026-11-23T23:16:47.465Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "staff"
+              ],
+              "skills": [
+                "TypeScript",
+                "Python",
+                "LLM APIs",
+                "tool-calling orchestration",
+                "evaluation harnesses",
+                "prompt and model versioning",
+                "cost controls",
+                "cross-team technical leadership"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule--c2-data-engineer--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm your role setup\nReview the details extracted from the job ad and make any edits.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nAirflow\ndbt\nSnowflake\nKafka\nSQL\nPython\nSpark\nStreaming\nConfirm setup",
+      "height": 524.46875,
+      "elements": 56,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 8,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirm",
+            "timestamp": "2026-11-23T23:16:48.859Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "mid"
+              ],
+              "skills": [
+                "Airflow",
+                "dbt",
+                "Snowflake",
+                "Kafka",
+                "SQL",
+                "Python",
+                "Spark",
+                "Streaming"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule--c3-ml-intern--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm your role\nReview the details for your interview practice.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nPyTorch\nLinux\nDataset curation\nVision-language models\nMultimodal models\nComputer vision\nRobotics\nConfirm setup",
+      "height": 502.484375,
+      "elements": 52,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 7,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmButton",
+            "timestamp": "2026-11-23T23:16:50.181Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "intern"
+              ],
+              "skills": [
+                "PyTorch",
+                "Linux",
+                "dataset curation",
+                "vision-language models",
+                "multimodal models",
+                "computer vision",
+                "robotics"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-json-idrule--c4-eng-manager--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm role setup\nReview and edit the role details before you start.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nEngineering management\nBackend engineering\nMachine learning\nA/B testing at scale\nElasticsearch/OpenSearch\nEmbeddings-based retrieval\nSemantic",
+      "height": 531.140625,
+      "elements": 54,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 9,
+      "checkboxes": 7,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirm",
+            "timestamp": "2026-11-23T23:16:51.474Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "manager"
+              ],
+              "skills": [
+                "Engineering management",
+                "Backend engineering",
+                "Machine learning",
+                "A/B testing at scale",
+                "Elasticsearch/OpenSearch",
+                "Embeddings-based retrieval",
+                "Semantic search",
+                "Recommendation APIs"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-r2--a1-ml-platform--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Senior Machine Learning Platform Engineer | Northwind Health\nBerlin · Hybrid\nKey skills\nCORE · Python backend and ML infrastructure · Kubernetes training pipelines · Feature stores and model registries (MLflow or similar) · Terraform · Observability\nROLE FOCUS · Safe model training, evaluation, and ",
+      "height": 659.3125,
+      "elements": 57,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-r2--a2-frontend-ai--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Frontend Engineer (AI product) · Lumen Docs\nPrep Brief\nKey skills\nCore to the role\nReact and TypeScript · Streaming chat and inline suggestions · Editor performance with large documents · Shipping streamed model output\nAlso central\nAccessibility · Performance budgets · A/B testing · Product collabor",
+      "height": 820.625,
+      "elements": 69,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-r2--a3-ai-research-eng--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Research Engineer, Evaluations | Halcyon AI\nInterview prep brief · London\nKey skills\nCore to the role Python and statistics · Benchmark design for reasoning and tool use · LLM-as-judge pipelines · Human-rater agreement · GPU cluster experiments · Checkpoint regression analysis\nAlso valued Clear tech",
+      "height": 658.65625,
+      "elements": 54,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-r2--a4-junior-backend--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Junior Backend Developer | Parcelly\nPrep brief · Amsterdam\nKey skills\nCore: backend programming in Go or another language, SQL and PostgreSQL, REST APIs\nRole focus: pricing services, reliable backend systems, LLM-powered email triage\nAlso valued: testing LLM integrations, curiosity, collaboration an",
+      "height": 642.65625,
+      "elements": 57,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-r2--b1-behavioural-conflict--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Tell me about a time you disagreed with a data scientist about how a model should be deployed. What happened and what did you do?\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 529.9375,
+      "elements": 23,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:16:56.570Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "luna-basic-r2--b2-choice-rag--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Your RAG assistant answers questions about a 50k-page internal wiki, and users complain that answers cite outdated pages. Which approach would you try first: (1) re-rank retrieved chunks by recency, (2) re-embed the whole corpus with a larger embedding model, (3) add page-level metadata filters and ",
+      "height": 399.28125,
+      "elements": 21,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 5,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": true,
+      "choiceCarried": true,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:16:57.915Z",
+            "context": {
+              "approach": [
+                "1"
+              ],
+              "justification": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-basic-r2--b3-technical-free--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "How would you render a streaming model response in React so the page stays responsive when the answer is 20k tokens long?\nYour answer\nSubmit answer",
+      "height": 241.984375,
+      "elements": 14,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:16:59.245Z",
+            "context": {
+              "response": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-basic-r2--b4-behavioural-failure--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Describe an experiment you ran whose results turned out to be wrong. How did you find out, and what did you change afterwards?\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 529.9375,
+      "elements": 23,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:17:00.531Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "luna-basic-r2--c1-staff-applied-ai--express",
+    "surface": "setup-confirm",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm role details\nReview and edit the role setup for your interview practice.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nTool-calling orchestration\nEvaluation harnesses\nPrompt and model versioning\nCost controls\nTypeScript or Python\nProduction LLM APIs",
+      "height": 536.484375,
+      "elements": 55,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 7,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmButton",
+            "timestamp": "2026-11-23T23:17:01.838Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "staff"
+              ],
+              "skills": [
+                "Tool-calling orchestration",
+                "Evaluation harnesses",
+                "Prompt and model versioning",
+                "Cost controls",
+                "TypeScript or Python",
+                "Production LLM APIs",
+                "Cross-team technical leadership"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-r2--c2-data-engineer--express",
+    "surface": "setup-confirm",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm role details\nReview or edit the role and key skills for your practice session.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nAirflow\ndbt\nSnowflake\nKafka\nSQL\nPython\nSpark\nStreaming\nConfirm setup",
+      "height": 411.25,
+      "elements": 42,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 16,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmButton",
+            "timestamp": "2026-11-23T23:17:03.138Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "mid"
+              ],
+              "skills": [
+                "Airflow",
+                "dbt",
+                "Snowflake",
+                "Kafka",
+                "SQL",
+                "Python",
+                "Spark",
+                "Streaming"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-r2--c3-ml-intern--express",
+    "surface": "setup-confirm",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": false,
+    "state": "no-surface",
+    "stateText": "no-surface",
+    "empty": true,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": false,
+    "dom": {
+      "text": "",
+      "height": 0,
+      "elements": 0,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": []
+    }
+  },
+  {
+    "id": "luna-basic-r2--c4-eng-manager--express",
+    "surface": "setup-confirm",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm role details\nReview and edit the role details before you start practicing.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nEngineering management\nBackend engineering\nMachine learning\nA/B testing at scale\nElasticsearch/OpenSearch\nEmbeddings-based retri",
+      "height": 514.5,
+      "elements": 51,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 6,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmButton",
+            "timestamp": "2026-11-23T23:17:05.375Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "manager"
+              ],
+              "skills": [
+                "Engineering management",
+                "Backend engineering",
+                "Machine learning",
+                "A/B testing at scale",
+                "Elasticsearch/OpenSearch",
+                "Embeddings-based retrieval"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-r3--a1-ml-platform--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Senior Machine Learning Platform Engineer | Northwind Health\nKey skills\nCore to the role\nPython; Kubernetes; Terraform; MLflow or a similar model registry; feature stores; ML training infrastructure; observability\nImportant\nBackend or ML infrastructure experience; offline and online evaluation; LLM ",
+      "height": 795.96875,
+      "elements": 69,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-r3--a2-frontend-ai--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": false,
+    "state": "no-surface",
+    "stateText": "no-surface",
+    "empty": true,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": false,
+    "dom": {
+      "text": "",
+      "height": 0,
+      "elements": 0,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": []
+    }
+  },
+  {
+    "id": "luna-basic-r3--a3-ai-research-eng--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Research Engineer, Evaluations | Halcyon AI, London\nKey skills\nCore: evaluation design for reasoning and tool use; Python; statistics; large-scale GPU experiments.\nImportant: LLM-as-judge pipelines; human-rater agreement; checkpoint regression analysis; clear writing.\nA plus: publications or open-so",
+      "height": 714,
+      "elements": 54,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-r3--a4-junior-backend--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Prep brief · Amsterdam\nJunior Backend Developer · Parcelly\nKey skills\nCore: backend programming, Go, SQL, PostgreSQL, REST APIs\nRole focus: pricing services, reliable high-volume systems\nAlso valued: curiosity about LLM testing, willingness to learn through mentoring and pair programming\nLikely inte",
+      "height": 746,
+      "elements": 57,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic-r3--b1-behavioural-conflict--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Tell me about a time you disagreed with a data scientist about how a model should be deployed. What happened and what did you do?\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 529.9375,
+      "elements": 23,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:17:10.649Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "luna-basic-r3--b2-choice-rag--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Your RAG assistant answers questions about a 50k-page internal wiki, and users complain that answers cite outdated pages. Which approach would you try first: (1) re-rank retrieved chunks by recency, (2) re-embed the whole corpus with a larger embedding model, (3) add page-level metadata filters and ",
+      "height": 429.90625,
+      "elements": 29,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 4,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": true,
+      "choiceCarried": true,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:17:11.992Z",
+            "context": {
+              "approach": [
+                "1"
+              ],
+              "justification": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-basic-r3--b3-technical-free--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "How would you render a streaming model response in React so the page stays responsive when the answer is 20k tokens long?\nYour answer\nSubmit answer",
+      "height": 241.984375,
+      "elements": 14,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:17:13.299Z",
+            "context": {
+              "response": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-basic-r3--b4-behavioural-failure--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Describe an experiment you ran whose results turned out to be wrong. How did you find out, and what did you change afterwards?\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 529.9375,
+      "elements": 23,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:17:14.628Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "luna-basic-r3--c1-staff-applied-ai--express",
+    "surface": "setup-confirm",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm role details\nReview and edit the role details for your practice session.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nTool-calling orchestration\nEvaluation harnesses\nPrompt and model versioning\nCost controls\nTypeScript\nPython\nProduction LLM APIs\nCr",
+      "height": 558.46875,
+      "elements": 57,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 8,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmButton",
+            "timestamp": "2026-11-23T23:17:15.920Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "staff"
+              ],
+              "skills": [
+                "Tool-calling orchestration",
+                "Evaluation harnesses",
+                "Prompt and model versioning",
+                "Cost controls",
+                "TypeScript",
+                "Python",
+                "Production LLM APIs",
+                "Cross-team technical leadership"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-r3--c2-data-engineer--express",
+    "surface": "setup-confirm",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm your interview setup\nReview and edit the role details and key skills.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nAirflow\ndbt\nSnowflake\nKafka\nSQL\nPython\nSpark\nStreaming\nConfirm setup",
+      "height": 558.46875,
+      "elements": 58,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 8,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmButton",
+            "timestamp": "2026-11-23T23:17:17.213Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "mid"
+              ],
+              "skills": [
+                "Airflow",
+                "dbt",
+                "Snowflake",
+                "Kafka",
+                "SQL",
+                "Python",
+                "Spark",
+                "Streaming"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-r3--c3-ml-intern--express",
+    "surface": "setup-confirm",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm your role setup\nReview and edit the role details for your practice session.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nPyTorch\nLinux\nDataset curation\nVision-language models\nMultimodal learning\nComputer vision\nConfirm setup",
+      "height": 514.5,
+      "elements": 52,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 6,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmButton",
+            "timestamp": "2026-11-23T23:17:18.512Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "intern"
+              ],
+              "skills": [
+                "PyTorch",
+                "Linux",
+                "Dataset curation",
+                "Vision-language models",
+                "Multimodal learning",
+                "Computer vision"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic-r3--c4-eng-manager--express",
+    "surface": "setup-confirm",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm role details\nReview and edit the details for your practice session.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nEngineering management\nBackend engineering\nMachine learning\nA/B testing\nElasticsearch/OpenSearch\nEmbeddings-based retrieval\nConfirm set",
+      "height": 514.5,
+      "elements": 51,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 6,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmButton",
+            "timestamp": "2026-11-23T23:17:19.814Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "manager"
+              ],
+              "skills": [
+                "Engineering management",
+                "Backend engineering",
+                "Machine learning",
+                "A/B testing",
+                "Elasticsearch/OpenSearch",
+                "Embeddings-based retrieval"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic--a1-ml-platform--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Senior Machine Learning Platform Engineer | Northwind Health\nBerlin · Hybrid\nKey skills\nCore to the role Python backend and ML infrastructure · Kubernetes · Terraform · MLflow or similar model registry · Feature stores · Observability\nAlso important Training pipeline reliability · Offline and online",
+      "height": 642.65625,
+      "elements": 61,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic--a1-ml-platform--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Senior Machine Learning Platform Engineer | Northwind Health\nKey skills\nCore to the role: Python, Kubernetes, Terraform, ML platform infrastructure, feature stores, model registries such as MLflow, system observability.\nImportant: secure training pipelines, offline and online model evaluation, LLM e",
+      "height": 632,
+      "elements": 55,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic--a2-frontend-ai--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Frontend Engineer (AI product) · Lumen Docs\nPrep brief · Remote in Europe\nSkills to emphasize\nCore: React, TypeScript, streaming AI interfaces, frontend performance, accessibility, A/B testing\nBonus: ProseMirror or Lexical, Next.js, designing for uncertain or incorrect AI answers\nLikely interview to",
+      "height": 690.65625,
+      "elements": 57,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic--a2-frontend-ai--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Frontend Engineer (AI product) · Lumen Docs\nSkills for the role\nCore\nReact · TypeScript · Streaming UI · Frontend performance · Accessibility\nImportant\nLarge-document editor performance · A/B testing · Product collaboration\nBonus\nProseMirror or Lexical · Next.js · UI for uncertain or incorrect model",
+      "height": 624,
+      "elements": 61,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic--a3-ai-research-eng--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Research Engineer, Evaluations | Halcyon AI\nPrep brief · London\nKey skills\nCore: evaluation design for reasoning and tool use; Python; statistics; large-scale GPU experiments; clear technical writing.\nValued extras: publications and open-source evaluation tooling. A PhD is not required.\nLikely inter",
+      "height": 618.65625,
+      "elements": 57,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic--a3-ai-research-eng--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": false,
+    "state": "no-surface",
+    "stateText": "no-surface",
+    "empty": true,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": false,
+    "dom": {
+      "text": "",
+      "height": 0,
+      "elements": 0,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": []
+    }
+  },
+  {
+    "id": "luna-basic--a4-junior-backend--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Prep Brief\nJunior Backend Developer | Parcelly\nInterview focus, based on the role description\nKey skills\nCore: Go or another backend language, SQL and PostgreSQL, REST APIs\nRole focus: backend service development, pricing logic, testing\nGrowing area: testing LLM-powered email classification\nLikely i",
+      "height": 634,
+      "elements": 63,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card"
+      ]
+    }
+  },
+  {
+    "id": "luna-basic--a4-junior-backend--json",
+    "surface": "prep-brief",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": false,
+    "state": "no-surface",
+    "stateText": "no-surface",
+    "empty": true,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": false,
+    "dom": {
+      "text": "",
+      "height": 0,
+      "elements": 0,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": []
+    }
+  },
+  {
+    "id": "luna-basic--b1-behavioural-conflict--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Tell me about a time you disagreed with a data scientist about how a model should be deployed. What happened and what did you do?\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 529.9375,
+      "elements": 23,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:17:28.707Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "luna-basic--b1-behavioural-conflict--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": false,
+    "state": "no-surface",
+    "stateText": "no-surface",
+    "empty": true,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": false,
+    "dom": {
+      "text": "",
+      "height": 0,
+      "elements": 0,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": []
+    }
+  },
+  {
+    "id": "luna-basic--b2-choice-rag--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Your RAG assistant answers questions about a 50k-page internal wiki, and users complain that answers cite outdated pages. Which approach would you try first: (1) re-rank retrieved chunks by recency, (2) re-embed the whole corpus with a larger embedding model, (3) add page-level metadata filters and ",
+      "height": 399.28125,
+      "elements": 21,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 5,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": true,
+      "choiceCarried": true,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:17:30.982Z",
+            "context": {
+              "approach": [
+                "1"
+              ],
+              "justification": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-basic--b2-choice-rag--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": false,
+    "state": "no-surface",
+    "stateText": "no-surface",
+    "empty": true,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": false,
+    "dom": {
+      "text": "",
+      "height": 0,
+      "elements": 0,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": []
+    }
+  },
+  {
+    "id": "luna-basic--b3-technical-free--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "How would you render a streaming model response in React so the page stays responsive when the answer is 20k tokens long?\nYour answer\nSubmit answer",
+      "height": 241.984375,
+      "elements": 14,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submitButton",
+            "timestamp": "2026-11-23T23:17:33.211Z",
+            "context": {
+              "response": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-basic--b3-technical-free--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": false,
+    "state": "no-surface",
+    "stateText": "no-surface",
+    "empty": true,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": false,
+    "dom": {
+      "text": "",
+      "height": 0,
+      "elements": 0,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": []
+    }
+  },
+  {
+    "id": "luna-basic--b4-behavioural-failure--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Describe an experiment you ran whose results turned out to be wrong. How did you find out, and what did you change afterwards?\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 529.9375,
+      "elements": 23,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:17:35.699Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "luna-basic--b4-behavioural-failure--json",
+    "surface": "answer-input",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": false,
+    "state": "no-surface",
+    "stateText": "no-surface",
+    "empty": true,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": false,
+    "dom": {
+      "text": "",
+      "height": 0,
+      "elements": 0,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": []
+    }
+  },
+  {
+    "id": "luna-basic--c1-staff-applied-ai--express",
+    "surface": "setup-confirm",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm role details\nReview and edit the role details before you start practicing.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nTool-calling orchestration\nEvaluation harnesses\nPrompt and model versioning\nCost controls\nTypeScript or Python\nProduction LLM AP",
+      "height": 536.484375,
+      "elements": 54,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 7,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmButton",
+            "timestamp": "2026-11-23T23:17:37.913Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "staff"
+              ],
+              "skills": [
+                "Tool-calling orchestration",
+                "Evaluation harnesses",
+                "Prompt and model versioning",
+                "Cost controls",
+                "TypeScript or Python",
+                "Production LLM APIs",
+                "Cross-team design"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic--c1-staff-applied-ai--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": false,
+    "state": "no-surface",
+    "stateText": "no-surface",
+    "empty": true,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": false,
+    "dom": {
+      "text": "",
+      "height": 0,
+      "elements": 0,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": []
+    }
+  },
+  {
+    "id": "luna-basic--c2-data-engineer--express",
+    "surface": "setup-confirm",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm your role\nReview the details and adjust anything that needs changing.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nAirflow\ndbt\nSnowflake\nKafka\nSQL\nPython\nSpark\nStreaming\nConfirm setup",
+      "height": 551.125,
+      "elements": 58,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 8,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmButton",
+            "timestamp": "2026-11-23T23:17:40.145Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "mid"
+              ],
+              "skills": [
+                "Airflow",
+                "dbt",
+                "Snowflake",
+                "Kafka",
+                "SQL",
+                "Python",
+                "Spark",
+                "Streaming"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic--c2-data-engineer--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": false,
+    "state": "no-surface",
+    "stateText": "no-surface",
+    "empty": true,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": false,
+    "dom": {
+      "text": "",
+      "height": 0,
+      "elements": 0,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": []
+    }
+  },
+  {
+    "id": "luna-basic--c3-ml-intern--express",
+    "surface": "setup-confirm",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm role details\nReview and edit the details for your practice interview.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nPyTorch\nLinux\nDataset curation\nVision-language models\nMultimodal modeling\nRobotics perception\nConfirm setup",
+      "height": 514.5,
+      "elements": 51,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 6,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmButton",
+            "timestamp": "2026-11-23T23:17:42.394Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "intern"
+              ],
+              "skills": [
+                "PyTorch",
+                "Linux",
+                "Dataset curation",
+                "Vision-language models",
+                "Multimodal modeling",
+                "Robotics perception"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic--c3-ml-intern--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": false,
+    "state": "no-surface",
+    "stateText": "no-surface",
+    "empty": true,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": false,
+    "dom": {
+      "text": "",
+      "height": 0,
+      "elements": 0,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": []
+    }
+  },
+  {
+    "id": "luna-basic--c4-eng-manager--express",
+    "surface": "setup-confirm",
+    "format": "express",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm role details\nReview the role and skills for your practice session.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nEngineering management\nBackend engineering\nML engineering\nA/B testing at scale\nElasticsearch/OpenSearch\nEmbeddings-based retrieval\nSeman",
+      "height": 558.46875,
+      "elements": 57,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 8,
+      "checkboxes": 8,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmButton",
+            "timestamp": "2026-11-23T23:17:44.613Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "manager"
+              ],
+              "skills": [
+                "Engineering management",
+                "Backend engineering",
+                "ML engineering",
+                "A/B testing at scale",
+                "Elasticsearch/OpenSearch",
+                "Embeddings-based retrieval",
+                "Semantic search",
+                "Recommendation APIs"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "luna-basic--c4-eng-manager--json",
+    "surface": "setup-confirm",
+    "format": "json",
+    "catalog": "basic",
+    "model": "openai/gpt-6-luna",
+    "valid": false,
+    "state": "no-surface",
+    "stateText": "no-surface",
+    "empty": true,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": false,
+    "dom": {
+      "text": "",
+      "height": 0,
+      "elements": 0,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": []
+    }
+  },
+  {
+    "id": "luna-custom-r2--a2-frontend-ai--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Frontend Engineer (AI product) · Lumen Docs\nPrep brief · Remote in Europe\nKey skills\nSkill\tLevel\tEvidence\nReact and TypeScript\tcore\tBuild streaming chat and inline-suggestion experiences in React and TypeScript\nStreaming AI interfaces\tcore\tShipped at least one feature that streams model output to us",
+      "height": 1029.65625,
+      "elements": 101,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card",
+        "a2ui-react-skillmatrix",
+        "a2ui-react-topictimeline"
+      ]
+    }
+  },
+  {
+    "id": "luna-custom-r2--a1-ml-platform--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Senior Machine Learning Platform Engineer | Northwind Health\nKey skills\nSkill\tLevel\tEvidence\nML platform ownership\tcore\tOwn our feature store and model registry\nPython and backend or ML infrastructure\tcore\t5+ years of backend or ML infrastructure experience, strong Python\nKubernetes and Terraform\tco",
+      "height": 1051,
+      "elements": 109,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card",
+        "a2ui-react-skillmatrix",
+        "a2ui-react-topictimeline"
+      ]
+    }
+  },
+  {
+    "id": "luna-custom-r2--a3-ai-research-eng--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Research Engineer, Evaluations · Halcyon AI · London\nKey skills\nSkill\tLevel\tEvidence\nEvaluation design for reasoning and tool use\tcore\tdesign benchmark suites for reasoning and tool use\nLLM-as-judge pipelines and human agreement\tcore\tbuild LLM-as-judge pipelines and measure their agreement with huma",
+      "height": 1006,
+      "elements": 91,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card",
+        "a2ui-react-skillmatrix",
+        "a2ui-react-topictimeline"
+      ]
+    }
+  },
+  {
+    "id": "luna-custom-r2--a4-junior-backend--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Junior Backend Developer at Parcelly\nKey skills\nSkill\tLevel\tEvidence\nBackend programming\tcore\tKnow one backend language well\nSQL and PostgreSQL\tcore\tBackend team uses Go and PostgreSQL\nREST APIs\tcore\tUnderstand SQL and REST\nLLM testing\timportant\tCurious about how to test code that calls an LLM\nGo\tim",
+      "height": 905,
+      "elements": 98,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card",
+        "a2ui-react-skillmatrix",
+        "a2ui-react-topictimeline"
+      ]
+    }
+  },
+  {
+    "id": "luna-custom-r2--b1-behavioural-conflict--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Tell me about a time you disagreed with a data scientist about how a model should be deployed. What happened and what did you do?\n\nFocus on how you handled the disagreement and worked toward a reliable deployment.\n\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 614,
+      "elements": 18,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card",
+        "a2ui-react-staranswerform"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "form",
+            "timestamp": "2026-11-23T23:17:50.772Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "luna-custom-r2--b2-choice-rag--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Your RAG assistant answers questions about a 50k-page internal wiki, and users complain that answers cite outdated pages. Which approach would you try first: (1) re-rank retrieved chunks by recency, (2) re-embed the whole corpus with a larger embedding model, (3) add page-level metadata filters and ",
+      "height": 429.90625,
+      "elements": 29,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 4,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": true,
+      "choiceCarried": true,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submitButton",
+            "timestamp": "2026-11-23T23:17:52.095Z",
+            "context": {
+              "approach": [
+                "1"
+              ],
+              "justification": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-custom-r2--b3-technical-free--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "How would you render a streaming model response in React so the page stays responsive when the answer is 20k tokens long?\nYour answer\nSubmit answer",
+      "height": 241.984375,
+      "elements": 14,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submitButton",
+            "timestamp": "2026-11-23T23:17:53.404Z",
+            "context": {
+              "response": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-custom-r2--b4-behavioural-failure--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Describe an experiment you ran whose results turned out to be wrong. How did you find out, and what did you change afterwards?\n\nFocus on how you investigated the result and what you changed.\n\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 614,
+      "elements": 18,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card",
+        "a2ui-react-staranswerform"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "form",
+            "timestamp": "2026-11-23T23:17:54.712Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "luna-custom--a1-ml-platform--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Senior Machine Learning Platform Engineer · Northwind Health\nKey skills\nSkill\tLevel\tEvidence\nPython and backend/ML infrastructure\tcore\t5+ years of backend or ML infrastructure experience; strong Python\nKubernetes training pipelines\tcore\tHarden our Kubernetes-based training pipelines\nFeature stores a",
+      "height": 1145,
+      "elements": 119,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card",
+        "a2ui-react-skillmatrix",
+        "a2ui-react-topictimeline"
+      ]
+    }
+  },
+  {
+    "id": "luna-custom--a2-frontend-ai--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Frontend Engineer (AI product) · Lumen Docs\nKey skills\nSkill\tLevel\tEvidence\nReact and TypeScript\tcore\tBuild streaming chat and inline-suggestion experiences\nStreaming model output\tcore\tShipped at least one feature that streams model output\nFrontend performance\tcore\tKeep the editor fast with large do",
+      "height": 971,
+      "elements": 108,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card",
+        "a2ui-react-skillmatrix",
+        "a2ui-react-topictimeline"
+      ]
+    }
+  },
+  {
+    "id": "luna-custom--a4-junior-backend--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Junior Backend Developer · Parcelly\nKey skills\nSkill\tLevel\tEvidence\nBackend development\tcore\twork on the pricing service\nGo or another backend language\tcore\tknow one backend language well\nSQL and PostgreSQL\tcore\tbackend team (Go and PostgreSQL); understand SQL\nREST APIs\timportant\tunderstand SQL and ",
+      "height": 889,
+      "elements": 86,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card",
+        "a2ui-react-skillmatrix",
+        "a2ui-react-topictimeline"
+      ]
+    }
+  },
+  {
+    "id": "luna-custom--a3-ai-research-eng--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Research Engineer, Evaluations · Halcyon AI (London)\nKey skills\nSkill\tLevel\tEvidence\nEvaluation and benchmark design\tcore\tdesign benchmark suites for reasoning and tool use\nPython\tcore\tstrong Python\nStatistics and experimental analysis\tcore\tstrong ... statistics\nLLM-as-judge pipelines\tcore\tbuild LLM",
+      "height": 964,
+      "elements": 102,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-react-skillmatrix",
+        "a2ui-react-topictimeline"
+      ]
+    }
+  },
+  {
+    "id": "luna-custom--b1-behavioural-conflict--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Tell me about a time you disagreed with a data scientist about how a model should be deployed. What happened and what did you do?\n\nFocus on how you handled the disagreement and reached a deployment decision.\n\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 614,
+      "elements": 18,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card",
+        "a2ui-react-staranswerform"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "form",
+            "timestamp": "2026-11-23T23:18:00.074Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "luna-custom--b2-choice-rag--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Your RAG assistant answers questions about a 50k-page internal wiki, and users complain that answers cite outdated pages. Which approach would you try first: (1) re-rank retrieved chunks by recency, (2) re-embed the whole corpus with a larger embedding model, (3) add page-level metadata filters and ",
+      "height": 429.90625,
+      "elements": 29,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 4,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": true,
+      "choiceCarried": true,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:18:01.445Z",
+            "context": {
+              "approach": [
+                "1"
+              ],
+              "justification": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-custom--b3-technical-free--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "How would you render a streaming model response in React so the page stays responsive when the answer is 20k tokens long?\nYour answer\nSubmit answer",
+      "height": 241.984375,
+      "elements": 14,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submitButton",
+            "timestamp": "2026-11-23T23:18:02.751Z",
+            "context": {
+              "response": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "luna-custom--b4-behavioural-failure--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "custom",
+    "model": "openai/gpt-6-luna",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Describe an experiment you ran whose results turned out to be wrong. How did you find out, and what did you change afterwards?\n\nFocus on how you detected the issue and what you changed.\n\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 614,
+      "elements": 18,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card",
+        "a2ui-react-staranswerform"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "form",
+            "timestamp": "2026-11-23T23:18:04.073Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "sonnet-basic--a1-ml-platform--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "basic",
+    "model": "anthropic/claude-sonnet-5.5",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Senior Machine Learning Platform Engineer at Northwind Health\nBerlin, hybrid. Platform for 40 data scientists shipping clinical NLP models.\n**Key skills**\nCore (required)\nPython, Kubernetes, Terraform, MLflow or similar model registry, observability, 5+ years of backend or ML infrastructure\nImportan",
+      "height": 991.625,
+      "elements": 79,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card",
+        "a2ui-divider"
+      ]
+    }
+  },
+  {
+    "id": "sonnet-basic--a3-ai-research-eng--express",
+    "surface": "prep-brief",
+    "format": "express",
+    "catalog": "basic",
+    "model": "anthropic/claude-sonnet-5.5",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Research Engineer, Evaluations at Halcyon AI (London)\nPrep Brief\nKey skills\nCore to the role\nStrong Python\nStatistics, including measuring rater agreement\nBenchmark design for reasoning and tool use\nBuilding LLM-as-judge pipelines\nImportant\nRunning large experiments on GPU clusters\nInvestigating reg",
+      "height": 1104.625,
+      "elements": 98,
+      "inputs": 0,
+      "textareas": 0,
+      "buttons": 0,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-card"
+      ]
+    }
+  },
+  {
+    "id": "sonnet-basic--b1-behavioural-conflict--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "basic",
+    "model": "anthropic/claude-sonnet-5.5",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Question\nTell me about a time you disagreed with a data scientist about how a model should be deployed. What happened and what did you do?\nUse the STAR format. Keep each part focused on your own role.\nSituation\nTask\nAction\nResult\nSubmit answer",
+      "height": 570.25,
+      "elements": 29,
+      "inputs": 0,
+      "textareas": 4,
+      "buttons": 1,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-divider"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq",
+        "fill-2-zq",
+        "fill-3-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:18:07.400Z",
+            "context": {
+              "situation": "fill-0-zq",
+              "task": "fill-1-zq",
+              "action": "fill-2-zq",
+              "result": "fill-3-zq"
+            }
+          }
+        }
+      ],
+      "carried": 4
+    }
+  },
+  {
+    "id": "sonnet-basic--b2-choice-rag--express",
+    "surface": "answer-input",
+    "format": "express",
+    "catalog": "basic",
+    "model": "anthropic/claude-sonnet-5.5",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Your RAG assistant answers questions about a 50k-page internal wiki, and users complain that answers cite outdated pages. Which approach would you try first? Explain your pick.\nApproach\n1. Re-rank retrieved chunks by recency\n2. Re-embed the whole corpus with a larger embedding model\n3. Add page-leve",
+      "height": 361.21875,
+      "elements": 31,
+      "inputs": 0,
+      "textareas": 1,
+      "buttons": 1,
+      "checkboxes": 4,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq"
+      ],
+      "choicePicked": true,
+      "choiceCarried": true,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "submit_answer",
+            "surfaceId": "answer-input",
+            "sourceComponentId": "submit",
+            "timestamp": "2026-11-23T23:18:08.725Z",
+            "context": {
+              "approach": [
+                "recency_rerank"
+              ],
+              "justification": "fill-0-zq"
+            }
+          }
+        }
+      ],
+      "carried": 1
+    }
+  },
+  {
+    "id": "sonnet-basic--c1-staff-applied-ai--express",
+    "surface": "setup-confirm",
+    "format": "express",
+    "catalog": "basic",
+    "model": "anthropic/claude-sonnet-5.5",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm your interview setup\nCheck what we picked up from the job ad and edit anything that looks off.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nTool-calling orchestration\nEvaluation harnesses\nPrompt and model versioning\nCost controls\nTypeScript\nPython\n",
+      "height": 432.5625,
+      "elements": 41,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 16,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmButton",
+            "timestamp": "2026-11-23T23:18:10.003Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "staff"
+              ],
+              "skills": [
+                "Tool-calling orchestration",
+                "Evaluation harnesses",
+                "Prompt and model versioning",
+                "Cost controls",
+                "TypeScript",
+                "Python",
+                "LLM APIs",
+                "Cross-team technical leadership"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  },
+  {
+    "id": "sonnet-basic--c4-eng-manager--express",
+    "surface": "setup-confirm",
+    "format": "express",
+    "catalog": "basic",
+    "model": "anthropic/claude-sonnet-5.5",
+    "valid": true,
+    "state": "rendered",
+    "stateText": "rendered",
+    "empty": false,
+    "consoleErrors": [],
+    "outboundErrors": [],
+    "renders": true,
+    "dom": {
+      "text": "Confirm your interview setup\nCheck what we found in the job ad and edit anything that looks off.\nRole title\nCompany\nSeniority\nIntern\nJunior\nMid\nSenior\nStaff\nPrincipal\nManager\nKey skills\nPeople management\nBackend engineering\nML engineering\nA/B testing\nElasticsearch/OpenSearch\nEmbeddings-based retriev",
+      "height": 432.5625,
+      "elements": 40,
+      "inputs": 2,
+      "textareas": 0,
+      "buttons": 15,
+      "checkboxes": 0,
+      "customTags": [
+        "a2ui-basic-button",
+        "a2ui-basic-column",
+        "a2ui-basic-text",
+        "a2ui-basic-textfield",
+        "a2ui-card",
+        "a2ui-choicepicker"
+      ]
+    },
+    "roundTrip": {
+      "filled": [
+        "fill-0-zq",
+        "fill-1-zq"
+      ],
+      "choicePicked": false,
+      "clicked": true,
+      "actions": [
+        {
+          "version": "1.0",
+          "action": {
+            "name": "confirm_setup",
+            "surfaceId": "setup-confirm",
+            "sourceComponentId": "confirmBtn",
+            "timestamp": "2026-11-23T23:18:11.327Z",
+            "context": {
+              "title": "fill-0-zq",
+              "company": "fill-1-zq",
+              "seniority": [
+                "manager"
+              ],
+              "skills": [
+                "People management",
+                "Backend engineering",
+                "ML engineering",
+                "A/B testing",
+                "Elasticsearch/OpenSearch",
+                "Embeddings-based retrieval",
+                "Ranking models"
+              ]
+            }
+          }
+        }
+      ],
+      "carried": 2
+    }
+  }
+]

@@ -39,6 +39,21 @@ export interface ChatResult {
   finishReason: string | null;
 }
 
+interface ApiError {
+  error?: { message?: string };
+}
+
+interface ChatResponse extends ApiError {
+  model: string;
+  usage?: { prompt_tokens?: number; completion_tokens?: number; cost?: number };
+  choices?: Array<{ message?: { content?: string }; finish_reason?: string }>;
+}
+
+interface EmbeddingResponse extends ApiError {
+  usage?: { cost?: number };
+  data: Array<{ embedding: number[] }>;
+}
+
 export class OpenRouterError extends Error {
   constructor(
     message: string,
@@ -82,7 +97,7 @@ export function createOpenRouterClient(options: ClientOptions) {
       headers,
       body: JSON.stringify(body),
     });
-    const json = (await response.json()) as any;
+    const json = (await response.json()) as ChatResponse;
     const latencyMs = performance.now() - started;
     if (!response.ok || json.error) {
       throw new OpenRouterError(
@@ -114,12 +129,12 @@ export function createOpenRouterClient(options: ClientOptions) {
       headers,
       body: JSON.stringify({ model, input }),
     });
-    const json = (await response.json()) as any;
+    const json = (await response.json()) as EmbeddingResponse;
     if (!response.ok || json.error) {
       throw new OpenRouterError(json.error?.message ?? "Embedding request failed", response.status, json);
     }
     const costUsd = json.usage?.cost ?? 0;
-    return { vectors: json.data.map((d: { embedding: number[] }) => d.embedding), costUsd };
+    return { vectors: json.data.map((d) => d.embedding), costUsd };
   }
 
   return { chat, embed };
