@@ -1,0 +1,3 @@
+# A2UI only where the layout depends on the content
+
+The model generates A2UI for the Prep Brief, the Answer Input of each question and the Setup confirmation, because the right sections or input controls differ by role and question. Answer Feedback and the Scorecard have a fixed shape, so they use typed JSON rendered by our own components, which is cheaper and has fewer failure points. The A2UI catalog is the basic catalog plus a few custom components of our own design, so the model composes polished high-level pieces instead of low-level ones. Each A2UI surface must pass a spike measuring its rate of valid, renderable output, or it falls back to typed JSON.
