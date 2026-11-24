@@ -1,0 +1,3 @@
+# A2UI in Express format with a custom catalog, for the Answer Input only
+
+This narrows ADR 0006. The spike (`docs/decisions/a2ui-spike.md`) found Express output from gpt-6-luna valid 34 of 36 times against 2 of 12 for direct JSON before a prompt fix, and the custom catalog valid 16 of 16. Only the Answer Input gains from a generated layout: a behavioural question gets STAR fields, a design question a choice picker, and the form round trip returned all 58 values. The Prep Brief and the Setup confirmation have a stable shape, so they use typed JSON and our own components, which is simpler to test and cannot fail validation at render time. The renderer runs with strict validation, because its default validation fails silently, and renders Markdown itself.

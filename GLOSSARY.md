@@ -1,6 +1,6 @@
-# Rehearse
+# loaded
 
-Rehearse is a guided interview practice tool that takes a candidate from a target role to a rehearsed mock interview with scored feedback.
+loaded is a guided interview practice tool that takes a candidate from a target role to a rehearsed mock interview with scored feedback.
 
 ## Journey
 
@@ -50,7 +50,7 @@ _Avoid_: Probe, clarification
 The form a Candidate answers a question with, shaped to the question (free text, choices, a STAR-guided form).
 
 **Interviewer Persona**:
-Who the Interviewer is: HR or Technical.
+Who the Interviewer is: HR, who asks behavioural and motivation questions, or Technical, who asks mostly technical questions plus one behavioural one.
 _Avoid_: Mode, character
 
 **Candidate**:

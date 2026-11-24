@@ -4,7 +4,7 @@
     "v": 1,
     "at": "2026-11-23T22:52:57.212Z"
   },
-  "title": "Rehearse screens",
+  "title": "loaded screens",
   "launch": {
     "view": "canvas"
   },
@@ -57,7 +57,7 @@
     "flow": {
       "x": 0,
       "y": -300,
-      "text": "Rehearse: the guided flow",
+      "text": "loaded. The guided flow",
       "kind": "title1",
       "maxW": 6000
     }
