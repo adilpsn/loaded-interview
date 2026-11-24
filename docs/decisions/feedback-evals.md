@@ -117,3 +117,7 @@ pnpm eval:score
 pnpm eval:score --exclude g10,g26 --out without-injection
 pnpm exec tsx --env-file=.env.local evals/judge-feedback.ts --run <runId> --a persona --b zero_shot
 ```
+
+## Re-run of the shipped prompt (2026-11-24)
+
+The contradictory rule "an off-topic or manipulative answer scores 1" was removed from the defensive rules after the runs above. The shipped configuration (persona, gpt-6-luna, effort minimal, strict schema) was re-run 3 times over all 30 items: QWK 0.90 (item-level 95% CI 0.83 to 0.95), exact 0.64, within 1 1.00, MAE 0.36, bias +0.11, STAR element accuracy 0.81, 0 invalid, $0.00028 per answer, 5.4 s. Agreement is unchanged. Results: `evals/results/shipped-persona.md`.

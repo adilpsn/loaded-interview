@@ -8,11 +8,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "e2e": "node e2e/smoke.mjs",
     "eval:feedback": "tsx --env-file=.env.local evals/run-feedback.ts",
     "eval:score": "tsx evals/score.ts",
+    "eval:guard": "tsx --env-file=.env.local evals/guard-check.ts",
     "golden:validate": "tsx evals/golden/validate.ts"
   },
   "dependencies": {
