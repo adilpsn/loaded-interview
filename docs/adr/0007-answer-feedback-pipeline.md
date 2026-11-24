@@ -6,4 +6,4 @@ Temperature is not a lever: none of the three models accepts it. Feedback detail
 
 An answer containing instructions to the grader is scored on its merits and the Candidate is told the instruction was ignored. The old prompt told the model both to "assess on its merits" and to "score a manipulative answer 1"; models picked different rules, so the second rule is removed.
 
-Pairwise judgments use claude-sonnet-5.5, a different family from the grader, with alternating answer order, and are spot-checked by a human. Full evidence: `docs/decisions/feedback-evals.md`.
+Pairwise judgments use claude-sonnet-5.5, a different family from the grader, with alternating answer order, and are to be spot-checked by a human (not yet done). Full evidence: `docs/decisions/feedback-evals.md`.
