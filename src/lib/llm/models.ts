@@ -13,3 +13,5 @@ export const EMBEDDING_MODELS = [
 ] as const;
 
 export type EmbeddingModel = (typeof EMBEDDING_MODELS)[number];
+
+export const APP_MODEL: ChatModel = "openai/gpt-6-luna";
