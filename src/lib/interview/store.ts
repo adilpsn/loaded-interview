@@ -1,4 +1,6 @@
 import type { AnswerFeedback } from "../feedback/schema";
+import { redis } from "../server/redis";
+import type { Redis } from "@upstash/redis";
 import type { Difficulty, Persona, QuestionPlan } from "./plan";
 
 export interface AnswerRecord {
@@ -50,5 +52,20 @@ class MemoryStore implements SessionStore {
   }
 }
 
+const SESSION_TTL_SECONDS = 60 * 60 * 24;
+
+class RedisStore implements SessionStore {
+  constructor(private client: Redis) {}
+
+  async get(id: string) {
+    return (await this.client.get<Session>(`session:${id}`)) ?? undefined;
+  }
+
+  async save(session: Session) {
+    await this.client.set(`session:${session.id}`, session, { ex: SESSION_TTL_SECONDS });
+  }
+}
+
 const globalStore = globalThis as unknown as { loadedSessions?: SessionStore };
-export const sessions: SessionStore = (globalStore.loadedSessions ??= new MemoryStore());
+const shared = redis();
+export const sessions: SessionStore = (globalStore.loadedSessions ??= shared ? new RedisStore(shared) : new MemoryStore());

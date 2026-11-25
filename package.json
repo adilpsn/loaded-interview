@@ -21,6 +21,7 @@
     "@a2ui/agent": "0.2.1",
     "@a2ui/react": "0.16.1",
     "@a2ui/web_core": "0.16.1",
+    "@upstash/redis": "^1.41.1",
     "next": "16.4.6",
     "node-html-parser": "^9.0.7",
     "react": "19.3.0",
