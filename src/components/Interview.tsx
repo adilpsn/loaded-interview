@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { ApiError, api, usd, type Session } from "./api";
+import { FollowUp, StrongerAnswer, TryAgain } from "./AnswerExtras";
 import { FeedbackCard } from "./FeedbackCard";
+import { MicButton, appendText } from "./MicButton";
 import { loadInterviewUi, saveInterviewUi } from "./storage";
 
 const ENDED_CODES = new Set(["not_found", "session_cap", "attempt_cap"]);
@@ -135,6 +137,7 @@ export function Interview({
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ kind: "notice" | "error"; text: string; ended?: boolean } | null>(null);
   const [announcement, setAnnouncement] = useState("");
+  const [retrying, setRetrying] = useState<number | null>(null);
 
   useEffect(() => {
     saveInterviewUi(session.id, { viewing, reached, skipped, drafts });
@@ -161,6 +164,7 @@ export function Interview({
       return;
     }
     setMessage(null);
+    setRetrying(null);
     setViewing(i);
     setReached((r) => Math.max(r, i));
     window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -178,11 +182,12 @@ export function Interview({
     setBusy(true);
     setMessage(null);
     try {
-      const result = await api.answer(session.id, viewing, draft);
+      const result = await api.answer(session.id, viewing, draft, retrying === viewing);
       onUpdate(result.session);
       if (result.status === "declined") setMessage({ kind: "notice", text: result.message });
       else {
         const score = result.session.answers[viewing]?.feedback.overallScore;
+        setRetrying(null);
         setSkipped((s) => s.filter((i) => i !== viewing));
         setDrafts((d) => {
           const next = { ...d };
@@ -225,7 +230,7 @@ export function Interview({
         </nav>
         <div key={viewing} className="fade-in" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <QuestionRow session={session} index={viewing} />
-          {record ? (
+          {record && retrying !== viewing ? (
             <>
               <div className="bubble">
                 <span className="label" style={{ display: "block", marginBottom: 4 }}>
@@ -234,7 +239,9 @@ export function Interview({
                 {record.answer}
               </div>
               <FeedbackCard record={record} index={viewing} />
-              <div className="indent" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <FollowUp session={session} index={viewing} onUpdate={onUpdate} />
+              <StrongerAnswer session={session} index={viewing} onUpdate={onUpdate} />
+              <div className="indent" style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
                 <button className="btn" type="button" onClick={() => go(next)}>
                   {next === null ? "See your scorecard" : next === viewing + 1 ? "Next question" : `Go to question ${next + 1}`}
                 </button>
@@ -243,6 +250,15 @@ export function Interview({
                     Answer skipped question {firstSkipped + 1}
                   </button>
                 )}
+                <TryAgain
+                  session={session}
+                  index={viewing}
+                  onRetry={() => {
+                    setDrafts({ ...drafts, [viewing]: record.answer });
+                    setMessage(null);
+                    setRetrying(viewing);
+                  }}
+                />
               </div>
             </>
           ) : (
@@ -252,6 +268,14 @@ export function Interview({
               style={{ padding: 28, display: "flex", flexDirection: "column", gap: 18 }}
               aria-label={`Your answer to question ${viewing + 1}`}
             >
+              {retrying === viewing && (
+                <p className="faint" style={{ margin: 0, fontSize: 15 }}>
+                  Try again: your last answer is in the box to edit. The new score replaces the old one.{" "}
+                  <button type="button" className="link-btn" onClick={() => setRetrying(null)} disabled={busy}>
+                    Cancel
+                  </button>
+                </p>
+              )}
               {skipped.includes(viewing) && (
                 <p className="faint" style={{ margin: 0, fontSize: 15 }}>
                   You skipped this one. Answer it now, or pick another question.
@@ -290,9 +314,14 @@ export function Interview({
                 </div>
               )}
               <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-                <button type="button" className="link-btn" onClick={skip} disabled={busy} style={{ paddingLeft: 0 }}>
-                  Skip this question
-                </button>
+                <span style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", minWidth: 0 }}>
+                  {retrying !== viewing && (
+                    <button type="button" className="link-btn" onClick={skip} disabled={busy} style={{ paddingLeft: 0 }}>
+                      Skip this question
+                    </button>
+                  )}
+                  <MicButton onText={(text) => setDrafts((d) => ({ ...d, [viewing]: appendText(d[viewing] ?? "", text) }))} disabled={busy} />
+                </span>
                 <span style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" }}>
                   <span id="answer-hint" className="faint shortcut">
                     {busy ? "About ten seconds" : <><kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>Enter</kbd> to send</>}

@@ -61,7 +61,7 @@ const STRONGER_PROMPT = `You are an interview coach. Rewrite the candidate's ans
 - If the original answer is already strong, keep it close to the original: tighten the wording and structure, and add no placeholders unless an essential part is missing.
 - If the answer has almost no content (for example "I don't know"), write the outline of a strong answer made mostly of placeholders for the candidate's own experience.
 - Behavioural questions: first person, in STAR order (situation, task, action, result), with the actions as the longest part. Technical questions: correct and structured, naming at least one trade-off.
-- Write it the way the candidate would say it aloud in an interview: plain spoken sentences, 120 to 200 words, no headings or bullet points.
+- Write it the way the candidate would say it aloud in an interview: plain spoken sentences, 120 to 200 words, no headings, bullet points or dashes used as punctuation.
 - In "changes", list two or three short sentences explaining the most important differences from the original, addressed to the candidate.
 - Use the coach's feedback below as guidance on what to fix.
 
@@ -79,5 +79,7 @@ export async function writeStrongerAnswer(client: OpenRouterClient, input: Coach
     ],
     responseFormat: { type: "json_schema", json_schema: { name: "stronger_answer", strict: true, schema: strongerSchema } },
   });
-  return { ...StrongerAnswer.parse(JSON.parse(result.content)), costUsd: result.usage.costUsd };
+  const parsed = StrongerAnswer.parse(JSON.parse(result.content));
+  const plain = (text: string) => text.replace(/\s*\u2014\s*/g, ", ");
+  return { answer: plain(parsed.answer), changes: parsed.changes.map(plain), costUsd: result.usage.costUsd };
 }
