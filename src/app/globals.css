@@ -73,11 +73,17 @@ fieldset.plain:disabled .seg button { cursor: not-allowed; }
 .field:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 textarea.field { resize: vertical; line-height: 1.5; }
 
-.header-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; min-height: 72px; padding: 12px 16px 12px 20px; background: var(--bar); border: 1px solid var(--line); border-radius: 18px; }
-.logo { display: flex; align-items: center; gap: 12px; color: #1f1f1f; text-decoration: none; border: 0; background: transparent; padding: 0; cursor: pointer; }
-.logo:hover { color: #1f1f1f; }
-.logo-tile { width: 36px; height: 36px; border-radius: 10px; background: var(--mint); display: inline-flex; align-items: center; justify-content: center; }
-.logo-word { font-size: 28px; font-weight: 500; letter-spacing: -0.025em; line-height: 1; }
+.header-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; min-height: 84px; padding: 12px 16px 12px 18px; background: #1b1b1b; border: 1px solid #1b1b1b; border-radius: 18px; box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.6); }
+.logo { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; border: 0; background: transparent; padding: 0; cursor: pointer; }
+.logo:hover { color: #fff; }
+.logo-tile { width: 48px; height: 48px; border-radius: 13px; background: var(--mint); display: inline-flex; align-items: center; justify-content: center; }
+.logo-word { font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: #fff; }
+.header-bar .steps button:not([aria-current]) { color: rgba(255, 255, 255, 0.85); }
+.header-bar .steps button:disabled { color: rgba(255, 255, 255, 0.5); }
+.header-bar .steps button:hover:not(:disabled):not([aria-current]) { background: rgba(255, 255, 255, 0.08); }
+.header-bar .about-link { color: rgba(255, 255, 255, 0.85); }
+.header-bar .about-link:hover { color: #fff; }
+.header-bar .steps button:not([aria-current]) .step-num { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
 .dot { color: var(--dot); }
 .steps { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .steps button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font-size: 15px; cursor: pointer; transition: background 0.15s ease; }
@@ -95,31 +101,31 @@ textarea.field { resize: vertical; line-height: 1.5; }
 .resume-bar .muted { color: var(--mint-ink); opacity: 0.85; }
 .btn-small { min-height: 40px; padding: 0 16px; font-size: 15px; border-radius: 10px; }
 
-.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-.how-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 10px 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
-.how-art { height: 104px; border-radius: 10px; background: var(--soft); padding: 12px; display: flex; flex-direction: column; overflow: hidden; }
-.how-caption { display: flex; flex-direction: column; gap: 2px; padding: 0 4px; }
-.how-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; line-height: 1.3; }
-.how-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--mint); color: var(--mint-ink); font-size: 11px; }
-.how-body { font-size: 13px; line-height: 1.4; color: var(--faint); }
-.how-bar { display: inline-block; height: 6px; border-radius: 999px; background: rgba(35, 35, 35, 0.12); }
+.how { position: relative; height: 178px; margin: 0; padding: 0; list-style: none; }
+.how-sheet { position: absolute; width: 42%; height: 140px; display: flex; flex-direction: column; gap: 9px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 30px -18px rgba(35, 35, 35, 0.35); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); animation: how-deal 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.how-sheet-ad { left: 6px; top: 22px; transform: rotate(-5deg); background: var(--bar); }
+.how-sheet-q { left: 29%; top: 4px; transform: rotate(1deg); z-index: 2; animation-delay: 0.12s; }
+.how-sheet-score { right: 6px; top: 28px; align-items: flex-end; text-align: right; transform: rotate(5deg); z-index: 1; background: #fbfffc; border-color: rgba(15, 61, 39, 0.16); animation-delay: 0.24s; }
+.how:hover .how-sheet-ad { transform: rotate(-7deg) translate(-10px, 4px); }
+.how:hover .how-sheet-q { transform: rotate(0deg) translateY(-6px); }
+.how:hover .how-sheet-score { transform: rotate(7deg) translate(10px, 4px); }
+.how-tag { font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
+.how-sheet-title { font-size: 21px; line-height: 1.1; white-space: nowrap; }
+.how-sheet-q-text { font-size: 16px; line-height: 1.2; text-wrap: pretty; }
+.how-lines { display: flex; flex-direction: column; gap: 7px; }
+.how-line { display: flex; align-items: center; gap: 5px; }
+.how-bar { display: inline-block; flex: none; height: 6px; border-radius: 999px; background: rgba(35, 35, 35, 0.12); }
 .how-bar-dark { background: rgba(35, 35, 35, 0.2); }
-.how-ad { gap: 7px; }
-.how-ad-title { font-size: 17px; line-height: 1.1; white-space: nowrap; overflow: hidden; }
-.how-ad-line { display: flex; align-items: center; gap: 5px; }
-.how-hl { padding: 0 6px; border-radius: 5px; background: var(--mint); color: var(--mint-ink); font-size: 11px; font-weight: 500; line-height: 16px; }
-.how-q { gap: 9px; }
-.how-q-row { display: flex; gap: 7px; align-items: start; }
-.how-avatar { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 10px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; }
-.how-q-text { font-size: 14px; line-height: 1.2; text-wrap: pretty; }
-.how-answer { display: flex; flex-direction: column; gap: 6px; padding: 8px 9px; border-radius: 8px; background: var(--tint); margin-left: 27px; }
-.how-answer-end { display: flex; align-items: center; }
+.how-hl { flex: none; padding: 0 6px; border-radius: 5px; background: var(--mint); color: var(--mint-ink); font-size: 11px; font-weight: 500; line-height: 16px; }
+.how-reply { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding: 8px 10px; border-radius: 8px; background: var(--tint); }
 .how-caret { height: 11px; width: 2px; margin-left: 3px; }
-.how-score { align-items: flex-start; justify-content: space-between; }
-.how-score-num { font-size: 30px; font-weight: 500; line-height: 1; }
-.how-score-of { font-size: 14px; margin-left: 4px; }
-.how-star { display: flex; gap: 5px; }
-.how-star-cell { min-width: 24px; text-align: center; padding: 1px 0; }
+.how-score-num { margin-top: 2px; font-size: 34px; font-weight: 500; line-height: 1; }
+.how-score-of { font-size: 15px; margin-left: 3px; }
+.how-star { display: flex; gap: 5px; margin-top: auto; }
+.how-star-cell { min-width: 26px; text-align: center; padding: 1px 0; }
+.how-cap { display: none; }
+.how-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--mint); color: var(--mint-ink); font-size: 10px; }
+@keyframes how-deal { from { opacity: 0; translate: 0 18px; } }
 
 .typed { font-style: italic; color: var(--accent); }
 .caret { display: inline-block; width: 3px; height: 0.82em; margin-left: 4px; background: var(--dot); border-radius: 2px; vertical-align: -0.06em; animation: caret 1.05s steps(1) infinite; }
@@ -189,7 +195,7 @@ textarea.field { resize: vertical; line-height: 1.5; }
 @media (max-width: 640px) {
   .indent, .bubble { margin-left: 0; }
   .card { padding: 20px !important; }
-  .logo-word { font-size: 24px; }
+  .logo-word { font-size: 34px; }
   .question-title { font-size: 22px; }
   .tip-anchor { position: static; }
   .tip { top: 76px; left: 12px; right: 12px; width: auto; }
@@ -203,29 +209,23 @@ textarea.field { resize: vertical; line-height: 1.5; }
   .steps li { flex: 1; }
   .steps button { width: 100%; justify-content: center; padding: 0 8px; gap: 6px; font-size: 14px; }
   .header-bar { padding: 12px; }
-  .how { gap: 8px; }
-  .how-card { padding: 6px 6px 10px; gap: 8px; }
-  .how-art { height: 74px; padding: 8px; }
-  .how-body { display: none; }
-  .how-title { font-size: 13px; gap: 5px; white-space: nowrap; }
-  .how-num { width: 16px; height: 16px; font-size: 10px; }
-  .how-answer { display: none; }
   .setup-grid { padding-top: 28px; gap: 36px; }
   .hero-title { font-size: min(10.5vw, 40px); }
-  .how-ad-title { font-size: 14px; }
-  .how-q-text { font-size: 11.5px; }
-  .how-answer { margin-left: 0; padding: 6px; }
-  .how-score-num { font-size: 24px; }
+  .how .how-tag { display: none; }
+  .how-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 500; }
+  .how-cap > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .how-sheet { width: 42%; height: 112px; padding: 10px 12px; gap: 7px; }
+  .how-sheet-q { left: 29%; }
+  .how-sheet-title { font-size: 13.5px; }
+  .how-sheet-q-text { font-size: 13.5px; }
+  .how-reply { padding: 6px 8px; gap: 5px; }
+  .how-score-num { font-size: 28px; }
   .how-star { gap: 3px; }
-  .how-star-cell { min-width: 0; flex: 1; padding: 1px 4px; font-size: 11px; }
+  .how-star-cell { min-width: 0; flex: 1; padding: 1px 5px; font-size: 11px; }
 }
 @media (max-width: 380px) {
   .steps .step-num { display: none; }
   .steps button { padding: 0 4px; }
-  .how-title { font-size: 12px; }
-  .how-num, .how-avatar { display: none; }
-  .how-star { gap: 2px; }
-  .how-star-cell { padding: 1px 0; font-size: 10px; }
 }
 @media (pointer: coarse) {
   .seg button, .btn-small { min-height: 44px; }
@@ -235,6 +235,7 @@ html[data-restoring] main, html[data-restoring] .steps-nav { visibility: hidden;
 @keyframes reveal { to { visibility: visible; } }
 @media (prefers-reduced-motion: reduce) {
   .btn, .progress > span { transition: none; }
-  .caret, .spinner, .fade-in { animation: none; }
+  .caret, .spinner, .fade-in, .how-sheet { animation: none; }
+  .how-sheet { transition: none; }
   .steps button, .qnav-item { transition: none; }
 }
