@@ -34,6 +34,8 @@
   .steps-nav { order: 2; }
 }
 .is-disabled { opacity: 0.5; pointer-events: none; }
+.example-hint { display: flex; align-items: center; flex-wrap: wrap; font-size: 14px; }
+.example-hint .link-btn { min-height: 32px; padding: 0 6px; font-size: 14px; }
 .spinner-dark { border-color: rgba(35, 35, 35, 0.2); border-top-color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {

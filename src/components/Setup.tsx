@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Session, SetupRequest } from "./api";
 import { HowItWorks } from "./HowItWorks";
+import { EXAMPLE_JOB } from "./exampleJob";
 import { CvField, JobUrlImport } from "./SetupExtras";
 import { TypedRole } from "./TypedRole";
 
@@ -68,9 +69,6 @@ export function Setup({
     <main className="wrap setup-grid">
       <section style={{ display: "flex", flexDirection: "column", gap: 20, minWidth: 0 }}>
         <HowItWorks />
-        <p className="label" style={{ margin: "12px 0 0" }}>
-          Interview practice for one specific job
-        </p>
         <h1
           className="serif hero-title"
           aria-label="Walk into your next interview loaded."
@@ -87,7 +85,7 @@ export function Setup({
         </h1>
         <p className="muted" style={{ margin: 0, maxWidth: "46ch", fontSize: 18 }}>
           Paste the job ad. loaded reads the role, plans the questions an interviewer for it would ask, and scores each
-          answer with STAR or a technical rubric.
+          answer against proven frameworks like STAR or a technical rubric.
         </p>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 8 }}>
           <span className="chip">
@@ -146,11 +144,18 @@ export function Setup({
                 onChange={(e) => setJobDescription(e.target.value)}
                 placeholder="Paste the whole ad: title, responsibilities, requirements."
               />
-              <span className="faint" style={{ fontSize: 14 }}>
-                {jobDescription.trim().length < 40
-                  ? "A few lines at least, so the questions fit the job."
-                  : `${jobDescription.length.toLocaleString()} of 12,000 characters`}
-              </span>
+              {jobDescription.trim().length < 40 ? (
+                <span className="faint example-hint">
+                  No ad to hand?
+                  <button type="button" className="link-btn" onClick={() => setJobDescription(EXAMPLE_JOB)}>
+                    Try an example
+                  </button>
+                </span>
+              ) : (
+                <span className="faint" style={{ fontSize: 14 }}>
+                  {jobDescription.length.toLocaleString()} of 12,000 characters
+                </span>
+              )}
               <JobUrlImport onText={setJobDescription} />
             </div>
           ) : (

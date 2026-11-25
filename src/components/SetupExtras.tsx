@@ -42,7 +42,7 @@ export function JobUrlImport({ onText, disabled }: { onText: (text: string) => v
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
       <label className="label" htmlFor={id}>
-        Or read it from a link
+        Or read it from a link:
       </label>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
         <input
@@ -67,13 +67,9 @@ export function JobUrlImport({ onText, disabled }: { onText: (text: string) => v
           {busy ? "Reading" : "Read the ad"}
         </button>
       </div>
-      {error ? (
+      {error && (
         <p className="error" role="alert" style={{ margin: 0 }}>
           {error}
-        </p>
-      ) : (
-        <p className="faint" style={{ margin: 0, fontSize: 14 }}>
-          Works for most company career pages. The text lands in the box above, so you can check it.
         </p>
       )}
     </div>
@@ -103,7 +99,7 @@ export function CvField({ value, onChange, disabled }: { value: string; onChange
 
   if (!open) {
     return (
-      <button type="button" className="link-btn" onClick={() => setOpen(true)} disabled={disabled} style={{ alignSelf: "flex-start", paddingLeft: 0 }}>
+      <button type="button" className="link-btn" onClick={() => setOpen(true)} disabled={disabled} style={{ alignSelf: "flex-start", paddingLeft: 0, textAlign: "left" }}>
         + Add your CV (optional): questions then match your experience to the job
       </button>
     );
