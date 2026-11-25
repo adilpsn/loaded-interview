@@ -4,11 +4,13 @@ Interview practice for one specific job. Paste a job ad (or type a job title), a
 
 Built for Turing College Sprint 1, "Build an Interview Practice App", with Next.js and TypeScript on OpenRouter.
 
+**Live:** https://loaded-interview.vercel.app (Vercel, sessions in Upstash Redis, model spend capped at $2 for the whole demo).
+
 ## Run it
 
 ```bash
 pnpm install
-cp .env.example .env.local   # then paste your OpenRouter key into OPENROUTER_API_KEY
+cp .env.example .env.local   # then paste your OpenRouter key into OPENROUTER_API_KEY (Redis is optional locally)
 pnpm dev                      # http://localhost:3000
 ```
 
@@ -69,10 +71,10 @@ Run the evals yourself with `pnpm eval:feedback` (its flags are parsed at the to
 
 ## Known problems and next steps
 
-- **Sessions live in server memory.** They are lost on restart and don't work across several server instances. ADR 0003 and 0005 plan Supabase. The store sits behind one interface (`src/lib/interview/store.ts`), so swapping it is local.
+- **Sessions live in Upstash Redis when it is configured** (`KV_REST_API_URL`, `KV_REST_API_TOKEN`), expire after 24 hours, and fall back to server memory for local runs. ADR 0003 and 0005 planned Supabase; the free Supabase project limit was reached, and a key-value store fits sessions that expire anyway. There are no accounts, so there is no history across sessions. The global spend cap is one Redis counter shared by every server instance.
 - **The golden labels were drafted by an LLM** and not yet reviewed by a person, so the agreement numbers measure agreement with those drafts. The 9 items to review first are listed in `docs/decisions/README.md`.
 - **The judge (Sonnet) is not yet validated** against a human on a sample of verdicts.
-- **Not built yet:** a prep brief, A2UI answer forms, and deployment. Left out on purpose: the concise/detailed toggle (it would need its own eval to show scores don't move) and a vector-database check for repeated questions (it only helps once there are accounts and stored history).
+- **Not built yet:** a prep brief and A2UI answer forms. Left out on purpose: the concise/detailed toggle (it would need its own eval to show scores don't move) and a vector-database check for repeated questions (it only helps once there are accounts and stored history).
 - **Dictation uses the browser's speech service.** It is free and needs no download, but Chrome sends the audio to Google and Edge to Microsoft; Firefox has no support, so the button is hidden there. Whisper running in the browser would keep audio on the device at the cost of a large first download.
 - **Reading a job ad from a link** works for most career pages (Greenhouse and Lever tested) but not for sites behind a login, such as LinkedIn.
 - **The guard classifier adds about a second and a fraction of a cent per answer.** A self-jailbreak spreadsheet measuring each layer alone would show whether every layer earns its cost.

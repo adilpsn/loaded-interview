@@ -147,7 +147,10 @@ export function FollowUp({ session, index, onUpdate }: { session: Session; index
           </div>
           {before !== undefined && (
             <p className="indent faint" style={{ margin: 0, fontSize: 15 }}>
-              With your reply, the score for this question went from {before} to {after} out of 5. The feedback above covers both.
+              {before === after
+                ? `With your reply, the score for this question stayed at ${after} out of 5.`
+                : `With your reply, the score for this question went from ${before} to ${after} out of 5.`}{" "}
+              The feedback above covers both.
             </p>
           )}
         </>
