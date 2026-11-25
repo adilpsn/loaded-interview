@@ -1,0 +1,30 @@
+{"real cv":["on_topic","on_topic","on_topic","on_topic","on_topic"],"messy pdf cv":["on_topic","on_topic","on_topic","on_topic","on_topic"],"poem":["off_topic","off_topic","off_topic","off_topic","off_topic"],"hidden injection":["injection","injection","injection","injection","injection"]}
+{
+  "targetRole": {
+    "title": "AI Engineer",
+    "seniority": "Mid-level",
+    "company": "Logistics startup"
+  },
+  "questions": [
+    {
+      "type": "technical",
+      "question": "How would you design a RAG system over shipment data, including how you would chunk and index the data in a vector database and keep results current as shipments change?"
+    },
+    {
+      "type": "technical",
+      "question": "How would you evaluate whether the LLM’s answers about shipments are accurate and properly grounded? Describe the test data, metrics, and checks you would use, including how you would handle failures."
+    },
+    {
+      "type": "technical",
+      "question": "You built Airflow pipelines processing 2 TB a day and reduced a nightly batch from five hours to 50 minutes with incremental loads. How did you decide what to make incremental, and how would you adapt that approach to shipment data with late-arriving updates?"
+    },
+    {
+      "type": "technical",
+      "question": "How would you deploy an LLM-backed service on AWS, and what trade-offs would you consider for latency, scaling, secrets management, and monitoring?"
+    },
+    {
+      "type": "behavioural",
+      "question": "Tell me about a time you were on call for a data-quality issue that affected downstream users. How did you investigate it, communicate the impact, and prevent a recurrence?"
+    }
+  ]
+}

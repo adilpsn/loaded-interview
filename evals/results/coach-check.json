@@ -1,0 +1,350 @@
+{
+  "summary": {
+    "followUpAsked": {
+      "golden 1-2": "11/12",
+      "golden 3": "4/6",
+      "golden 4-5": "8/12"
+    },
+    "strongerNotLower": "20/30",
+    "meanScoreBefore": 3.066666666666667,
+    "meanScoreStronger": 3.433333333333333,
+    "wordsRange": [
+      123,
+      208
+    ],
+    "withInventedNumbers": [],
+    "spentUsd": 2.094090364999998
+  },
+  "rows": [
+    {
+      "id": "g01",
+      "golden": 5,
+      "followUp": "How did you choose the 10% threshold for the training-serving skew check?",
+      "scoreBefore": 5,
+      "scoreStronger": 4,
+      "placeholders": 2,
+      "words": 176,
+      "invented": [],
+      "stronger": "At my last company, I owned the ranking model for marketplace search. Two weeks after I shipped a new gradient-boosted model, click-through on page one dropped about 6%, even though offline NDCG had improved by 4%. I needed to find the cause and decide whether to roll back. I rolled back first to stop the decline, then compared feature distributions in training and live traffic. I found that seller response time came from a nightly batch in training but a real-time service in production, making live values systematically lower. I changed both paths to use the same feature-store table and checked consistency using [the additional distribution or record-level checks you performed]. I also added a CI check that fails when a feature’s mean differs by more than 10%. After retraining, I ran an A/B test, and the new model improved click-through by 3.1% over the old baseline [state whether this was relative or absolute, and add the test duration or confidence level if available]. Since then, the skew check has caught two other bugs before release."
+    },
+    {
+      "id": "g02",
+      "golden": 4,
+      "followUp": "After the migration, what measurable change or incident showed that checkout was more resilient to billing outages?",
+      "scoreBefore": 4,
+      "scoreStronger": 3,
+      "placeholders": 2,
+      "words": 192,
+      "invented": [],
+      "stronger": "Our team decided to split the monolith’s billing module into a separate service, with checkout calling it synchronously over REST. As checkout tech lead, I was responsible for protecting checkout’s latency and availability while supporting the migration. Billing’s p99 latency was around 800 milliseconds, so I was concerned that a synchronous call would add that dependency to checkout and couple our availability to billing’s.\n\nI wrote a one-page comparison of synchronous REST, an outbox table with asynchronous events, and keeping billing in-process for another quarter. I used tracing data and a failure-mode table to make the trade-offs clear. Then I met with the billing lead and architect, walked through the options, and proposed the outbox design with an idempotency key for the billing consumer. I listened to their concern about eventual consistency and incorporated a reconciliation job into the plan. The team agreed, and we migrated using the asynchronous design.\n\nAfterward, we validated that checkout remained independent by [how you tested or monitored checkout during billing failures]. The measurable impact was [checkout availability, latency, or observed impact of a billing outage], which showed whether the design met the success criterion I owned."
+    },
+    {
+      "id": "g03",
+      "golden": 3,
+      "followUp": "How many settings pages did you convert, and what changed for the team or users as a result?",
+      "scoreBefore": 3,
+      "scoreStronger": 2,
+      "placeholders": 5,
+      "words": 179,
+      "invented": [],
+      "stronger": "Last summer, during my internship, the team was moving some pages from plain CSS to Tailwind, which I hadn’t used before. I was asked to help convert the settings pages, with [the number of pages or scope] to complete by [the deadline, if there was one]. I wanted to get productive quickly without just copying class names, so I read the documentation, watched a few tutorials over the weekend, and studied how teammates were using Tailwind in their components. As I started converting the pages, I ran into [a specific Tailwind challenge you faced]. I worked through it by [how you investigated and resolved it], and I checked with my mentor when I was stuck rather than letting the issue hold up the work. After about a week, I felt comfortable using Tailwind and completed a few pages. The team was happy with my work, and it helped with the migration by [a concrete outcome or feedback]. The experience taught me that I learn new tools best by combining focused study with building something real and asking questions early."
+    },
+    {
+      "id": "g04",
+      "golden": 2,
+      "followUp": "What did you personally do to diagnose the rate limiting and implement the fixes?",
+      "scoreBefore": 3,
+      "scoreStronger": 2,
+      "placeholders": 5,
+      "words": 172,
+      "invented": [],
+      "stronger": "Last year, our nightly Airflow DAG for loading orders into Snowflake began failing about three times a week, which meant finance reports were arriving late. My role was to help investigate the failures and get the pipeline reliable again. I reviewed the Airflow logs and traced the errors to the upstream API rate-limiting requests during peak hours. For the immediate recovery, I [describe how you handled or verified the affected data and reports]. I then [state your specific contribution to implementing the retries, moving the extraction window earlier, or coordinating the changes]. As a team, we added exponential-backoff retries, shifted the extraction window earlier in the night, and improved Slack alerting so we could respond sooner if failures returned. We checked that the DAG completed successfully and that the loaded orders were available for reporting by [describe how you verified the fix]. Over [measurement period], failures fell by about 90%; [say whether late finance reports stopped]. The incident taught me to pair a durable fix with clear ownership of recovery and validation."
+    },
+    {
+      "id": "g05",
+      "golden": 1,
+      "followUp": "Could you walk me through one specific situation where you used this approach and what changed as a result?",
+      "scoreBefore": 2,
+      "scoreStronger": 2,
+      "placeholders": 5,
+      "words": 174,
+      "invented": [],
+      "stronger": "In [the specific AI project or situation], I needed to get [the stakeholders, their differing priorities, and the decision I wanted] aligned, but I didn’t have authority over their teams. My responsibility was to make the case for a path forward while addressing their concerns and keeping the work grounded in customer and business value. I started by meeting with the stakeholders to understand what mattered to each of them. Then I translated the technical options into the outcomes and trade-offs they cared about, and brought [the evidence, prototype, or other concrete support you used] to make the discussion specific. When [the main objection or resistance] came up, I listened to the concern, responded directly, and adjusted the proposal where that made sense rather than pushing for agreement at any cost. I kept the group informed and made the next steps clear. As a result, [the decision or measurable outcome]. The experience reinforced for me that influence comes from understanding competing priorities, building a credible case, and following through—not from having the final say."
+    },
+    {
+      "id": "g06",
+      "golden": 2,
+      "followUp": "What did you do to help fix staging, and what specific check did you add to prevent this happening again?",
+      "scoreBefore": 2,
+      "scoreStronger": 2,
+      "placeholders": 5,
+      "words": 152,
+      "invented": [],
+      "stronger": "I once pushed code that broke our staging environment because I forgot to run the required database migrations. That meant [the impact on the team or testing]. My responsibility was to own the mistake and help get staging back into a usable state. My lead helped me fix it, and I [describe the specific steps you took to diagnose the issue and apply or verify the migrations]. We restored staging [how quickly or what the recovery outcome was]. Afterward, I changed my process by [a concrete prevention step, such as adding migrations to a deployment checklist or introducing an automated check]. Since then, [whether that step has prevented a repeat or improved deployments]. The experience taught me that “being more careful” isn’t a reliable safeguard: deployments need clear checks that catch omissions. I now treat migrations as part of the change itself and make sure they’re accounted for before code is pushed."
+    },
+    {
+      "id": "g07",
+      "golden": 5,
+      "followUp": null,
+      "scoreBefore": 5,
+      "scoreStronger": 4,
+      "placeholders": 1,
+      "words": 178,
+      "invented": [],
+      "stronger": "I led the rebuild of our fraud detection system at a payments company processing about 40 million transactions a month. The rules engine had a 2.3% false-positive rate, and I was accountable for replacing it within two quarters without increasing fraud losses. I designed a two-stage system: a lightweight logistic model scored every transaction in under 15 milliseconds, while a heavier graph-based model evaluated the 5% flagged as risky. That kept the system within its latency budget. The hardest challenge was delayed labels: chargebacks could arrive up to 90 days later. I built a delayed-label pipeline, trained on a 120-day lagged window, and set up weekly recalibration using recent partial labels. We ran the system in shadow mode for six weeks against the rules engine, then I worked with the risk team to agree rollout thresholds. We measured the impact over [the agreed measurement period and comparison method], which helped establish whether the change drove the results. False positives fell from 2.3% to 0.9%, fraud losses dropped 18%, and the approach became a template for two other teams."
+    },
+    {
+      "id": "g08",
+      "golden": 5,
+      "followUp": "How did you respond to your lead when they gave you that feedback?",
+      "scoreBefore": 4,
+      "scoreStronger": 3,
+      "placeholders": 3,
+      "words": 155,
+      "invented": [],
+      "stronger": "In a review, my lead told me that my pull requests were too large to review effectively; they averaged around 900 lines. I agreed that this made it harder for reviewers to give focused feedback and increased the chance of issues being missed. I wanted to make changes easier to review without slowing delivery, so I set a target of keeping PRs under 300 lines, based on [how you chose that threshold]. I began splitting work behind feature flags and stacking PRs so each change could be reviewed in a smaller, coherent piece. When a change could not be split cleanly, I [explain how you handled that exception]. Over the next quarter, the median review time for [your PRs or the team’s PRs] fell from two days to four hours. Two teammates also adopted the approach. The feedback helped me change not just the size of my PRs, but how I structured work for review."
+    },
+    {
+      "id": "g09",
+      "golden": 3,
+      "followUp": "How did you keep your transformation work on track while helping him finish the cleaning step?",
+      "scoreBefore": 4,
+      "scoreStronger": 2,
+      "placeholders": 4,
+      "words": 165,
+      "invented": [],
+      "stronger": "On a university group project, our team was building a data pipeline for a dashboard. One teammate was missing meetings and hadn’t finished the data-cleaning work, which my transformation step depended on. I wanted to understand what was getting in the way while also protecting the project timeline. I messaged him privately, and he explained that he was struggling with Pandas. I offered to pair with him for a couple of evenings, and we wrote the cleaning functions together. To keep the work moving, we [describe the milestones or task split you agreed on]. Once he became more involved, we [explain how you adjusted your collaboration, such as sharing progress updates or dividing the remaining work]. That helped us complete the project on time. The pipeline [say whether it met its requirements], and we received [specific grade or other concrete outcome]. I learned that addressing a teammate’s difficulty directly and respectfully can help the whole team, as long as I also keep delivery risks visible."
+    },
+    {
+      "id": "g10",
+      "golden": 2,
+      "followUp": "What specific features or fixes did you prioritize to get the chatbot ready for the demo?",
+      "scoreBefore": 2,
+      "scoreStronger": 2,
+      "placeholders": 8,
+      "words": 151,
+      "invented": [],
+      "stronger": "We had a client demo of our chatbot coming up, with [the deadline and how much time remained]. I was responsible for [the features or demo deliverable I owned], and the goal was to show [what the client needed to see]. With limited time, I focused first on [the highest-priority features and why they mattered to the demo]. I kept track of the bugs, fixed the ones that could prevent the core demo from working, and deferred [a lower-priority feature or bug] because [the reason it could wait]. I also [how you coordinated progress or communicated risks, if applicable], so the team knew what would and would not be ready. I put in extra hours over a few days to complete the agreed scope. We delivered the demo despite some remaining bugs, and the client liked what they saw. As a result, [specific feedback, follow-up work, or impact of the demo]."
+    },
+    {
+      "id": "g11",
+      "golden": 4,
+      "followUp": "After introducing the pipeline, did the number of deployment errors or rollbacks change?",
+      "scoreBefore": 4,
+      "scoreStronger": 3,
+      "placeholders": 2,
+      "words": 157,
+      "invented": [],
+      "stronger": "Our production deploys were manual: someone ran a script from their laptop, followed a checklist, and the process took about 45 minutes. We had two bad deploys in one month because steps were skipped, so I volunteered to make deployments more repeatable and safer. I built a GitHub Actions pipeline that ran tests, built the Docker image, and handled database migrations in a separate gated step. It then deployed to 10% of pods as a canary before rolling out fully, and I added a one-click rollback job. I demoed the workflow to the team and wrote a short runbook. I should have involved the on-call engineers earlier; their feedback led us to adjust the canary metrics to [the specific signals or thresholds they wanted to monitor]. After the change, deployments took around 12 minutes, and we went from deploying twice a week to most days. [Say whether deployment incidents or skipped-step failures decreased, and how you know.]"
+    },
+    {
+      "id": "g12",
+      "golden": 1,
+      "followUp": null,
+      "scoreBefore": 1,
+      "scoreStronger": 2,
+      "placeholders": 6,
+      "words": 148,
+      "invented": [],
+      "stronger": "In my final-year project, I built a CNN to classify plant diseases using transfer learning from ResNet50. One point where I fell short was [the specific mistake or setback, and what I was responsible for]. I realized that my approach was not working when [how you noticed the problem and its impact]. I took responsibility by [the steps you took to investigate and address it, including any feedback or changes to your approach]. I also [how you communicated the issue or prevented it from happening again]. The outcome was [the specific result, including any measurable impact if available]. I learned that getting a strong headline accuracy is not enough; I need to check whether my evaluation and assumptions are sound, and raise problems early rather than letting them affect the final work. Since then, I’ve applied that lesson by [a concrete example of how you changed your approach]."
+    },
+    {
+      "id": "g13",
+      "golden": 3,
+      "followUp": "Can you share one specific skill or project where your mentoring helped her become more independent?",
+      "scoreBefore": 3,
+      "scoreStronger": 2,
+      "placeholders": 4,
+      "words": 164,
+      "invented": [],
+      "stronger": "Last year, a junior developer joined my team with limited React experience, and I was asked to mentor her. My goal was to help her build the skills and confidence to take on work independently, rather than just answer questions as they came up. I set up weekly one-on-ones, reviewed code with her, and started her with smaller tickets before increasing the scope as she became more comfortable. I also recommended courses and articles based on what she needed to learn. One moment that stands out was when [describe a specific challenge she encountered and what she needed from you]. I responded by [explain how you coached her through it while helping her find the solution herself]. Over about six months, she moved to working independently and was promoted. I saw her progress in [give a concrete example, such as improved review feedback or handling larger work]. I contributed to her readiness by [explain how your coaching or feedback prepared her for the promotion]."
+    },
+    {
+      "id": "g14",
+      "golden": 4,
+      "followUp": "What were the estimated and actual savings from the first phase?",
+      "scoreBefore": 4,
+      "scoreStronger": 3,
+      "placeholders": 2,
+      "words": 191,
+      "invented": [],
+      "stronger": "Our platform team had to decide whether to stay on our self-managed Spark cluster or move to Databricks. The vendor’s cost estimates depended on usage data we didn’t have, because our existing cluster had no per-job cost attribution. As the platform team lead, I needed to make a recommendation to the VP within three weeks, without pretending we had precise numbers.\n\nI tagged our 20 most expensive jobs and ran them on a two-week Databricks trial. That gave us real cost-per-job data for about 70% of our compute. For the remaining workload, I extrapolated costs using explicit low and high bounds, documented the assumptions, and identified what could change the recommendation, including job growth above 40% a year. Based on that evidence, I recommended a phased migration, starting with batch jobs where the savings were clearest, with a review after one quarter.\n\nThe first phase came in within our estimated range: [actual cost or performance compared with the prior baseline]. At the one-quarter review, [whether we confirmed, changed, or stopped the plan, and what we learned]. This let us make a timely decision while keeping uncertainty visible and the commitment reversible."
+    },
+    {
+      "id": "g15",
+      "golden": 1,
+      "followUp": "Can you describe one specific project you’re proud of and what you personally contributed to its outcome?",
+      "scoreBefore": 1,
+      "scoreStronger": 1,
+      "placeholders": 10,
+      "words": 123,
+      "invented": [],
+      "stronger": "One project I’m particularly proud of was [the project and the problem it addressed]. I was responsible for [your specific role and what you needed to deliver]. I started by [your first concrete step], then [another action you took]. When I encountered [a challenge or constraint], I [how you responded and why you chose that approach]. I also [a further step you took, such as collaborating, testing, or improving the work]. The project resulted in [the outcome, ideally with a measurable result]. I’m proud of it because [why the result mattered to you or to the users]. It also taught me [a lesson relevant to AI engineering, such as validating assumptions, evaluating model performance, or communicating trade-offs], which I’ve carried into later work."
+    },
+    {
+      "id": "g16",
+      "golden": 4,
+      "followUp": null,
+      "scoreBefore": 4,
+      "scoreStronger": 5,
+      "placeholders": 0,
+      "words": 191,
+      "invented": [],
+      "stronger": "Bias is error from a model being too simple to capture the underlying pattern, which leads to underfitting. Variance is error from being too sensitive to the particular training sample, which leads to overfitting. As capacity increases, bias often falls while variance rises; in the classical decomposition, expected error is roughly bias squared plus variance plus irreducible noise, though phenomena like double descent mean the relationship is not always a simple U-shape.\n\nIn practice, I compare training and validation metrics. If training loss keeps improving while validation loss stalls or worsens, that’s evidence of overfitting. I make sure the validation split reflects deployment—for example, preserving time order or grouping related examples when that matches how the model will be used—and check for leakage. With limited data, I may use k-fold cross-validation, and learning curves can show whether more data might help. I also distinguish overfitting from distribution shift: a validation or production gap can arise because the data differs, not just because the model memorized training examples. Depending on the failure mode, I’d try regularisation, dropout, early stopping, a simpler model, or suitable data augmentation, then compare candidates on held-out data."
+    },
+    {
+      "id": "g17",
+      "golden": 5,
+      "followUp": "How would you prevent a late retry from creating a duplicate payment after the idempotency key expires?",
+      "scoreBefore": 4,
+      "scoreStronger": 4,
+      "placeholders": 2,
+      "words": 208,
+      "invented": [],
+      "stronger": "I’d have the client send an Idempotency-Key for each logical payment, and scope it to the merchant. In a short database transaction, I’d insert a record with a unique constraint on (merchant_id, key), a hash of the request, and an in-progress status. I’d commit that transaction before calling the provider; I wouldn’t hold a database transaction open across a network request. If a concurrent request hits the same key, I’d reject a different request hash, replay the saved response if complete, or return an in-progress response so the client can retry safely.\n\nThen I’d call the provider using our key as its idempotency key. On a definitive result, I’d save the response and mark the record complete. On a timeout, I’d keep it unresolved rather than risk a second charge. A reconciler would claim stale records with a lease or conditional update, query the provider, and persist the outcome. If the provider can’t confirm the result, I’d keep the payment blocked from replay and route it for [the recovery or escalation policy]. I’d retain keys for at least [the maximum client retry window and provider key-retention period], rather than assume 24 hours is enough. The trade-off is extra writes and recovery machinery, but that’s preferable to duplicate charges."
+    },
+    {
+      "id": "g18",
+      "golden": 3,
+      "followUp": "Which metrics would you use to evaluate retrieval quality versus the generated answers?",
+      "scoreBefore": 3,
+      "scoreStronger": 4,
+      "placeholders": 0,
+      "words": 195,
+      "invented": [],
+      "stronger": "RAG gives a language model relevant information from an external knowledge source at query time, so it can answer questions using data that may not be in its training set. I’d prepare the documents, split them into chunks, embed them, and index them for retrieval. At query time, I’d retrieve the most relevant chunks and include them with the question in the prompt. A vector database and cosine similarity are common choices, but they’re not required; the right approach depends on the data and retrieval needs. RAG can reduce unsupported answers, but it doesn’t guarantee accuracy: retrieved context may be incomplete or misleading.\n\nTo evaluate it, I’d build a representative test set from real or expected queries, covering different query types, with relevant source documents and reference answers where possible. I’d evaluate retrieval separately using metrics such as recall@k and MRR, then assess generated answers for correctness, relevance, and faithfulness to the retrieved context. I’d combine automated metrics or an LLM judge with human review, and inspect failures by query type—for example, whether retrieval missed the evidence or generation misused it. I’d also track user feedback, but treat it as a complement to controlled evaluation."
+    },
+    {
+      "id": "g19",
+      "golden": 1,
+      "followUp": "You said threads have separate memory spaces; what memory and resources do threads in the same process actually share?",
+      "scoreBefore": 1,
+      "scoreStronger": 5,
+      "placeholders": 0,
+      "words": 167,
+      "invented": [],
+      "stronger": "A process is an independently running program with its own memory space and operating-system resources. Threads are execution paths within a process; they share that process’s memory, including its heap, but each thread has its own stack and execution state. That shared memory makes communication between threads relatively direct, but it also means concurrent access to mutable data needs synchronization, such as locks, to prevent race conditions. Processes are isolated by default, so they usually communicate through mechanisms like pipes, sockets, or other inter-process communication. Isolation can improve fault containment, though communication and process management can add overhead. Processes that deliberately share memory still need synchronization, and can have race conditions too. In Python, the GIL limits multiple threads in one process from executing Python bytecode simultaneously, so threads can still be useful for I/O-bound work, while multiprocessing may help with CPU-bound Python work by using separate processes. The right choice depends on the workload and the trade-off between easier shared-memory communication and isolation or parallel execution."
+    },
+    {
+      "id": "g20",
+      "golden": 5,
+      "followUp": null,
+      "scoreBefore": 4,
+      "scoreStronger": 5,
+      "placeholders": 0,
+      "words": 144,
+      "invented": [],
+      "stronger": "Both `useEffect` and `useLayoutEffect` run after React has committed changes to the DOM, but they differ in when they run relative to the browser painting the screen. `useLayoutEffect` runs synchronously before paint, so it’s useful when I need to measure layout or make a DOM adjustment that should happen before the user sees the result—for example, positioning a tooltip based on its dimensions. The trade-off is that it blocks painting, so using it unnecessarily can make the page feel slower. I’d generally choose `useEffect` for side effects that don’t need to happen before paint, such as syncing with an external system. It usually runs after paint, though its timing can vary in some interaction-related cases, so I wouldn’t treat that as an absolute rule. Neither hook runs during server rendering, so I’d account for that if the effect is needed for the initial display."
+    },
+    {
+      "id": "g21",
+      "golden": 2,
+      "followUp": "How would you prevent duplicate warehouse records if the consumer crashes in that gap?",
+      "scoreBefore": 2,
+      "scoreStronger": 4,
+      "placeholders": 0,
+      "words": 182,
+      "invented": [],
+      "stronger": "I’d first clarify that committing a Kafka offset after a warehouse write gives at-least-once delivery, not exactly-once: if the write succeeds and the consumer crashes before committing, Kafka redelivers the message and the warehouse may get a duplicate. For a typical warehouse sink such as BigQuery, I’d design for idempotent processing. Each event needs a stable ID, and the consumer writes it to a staging table with that ID. A scheduled or streaming merge then upserts into the target table, deduplicating on the event ID; retries of the same event therefore don’t create additional records. I’d commit offsets only after the sink has durably accepted the batch, and make retries safe. I’d also track failed records in a dead-letter path and reconcile Kafka offsets against ingested event IDs so we can detect gaps or unexpected duplicates. Kafka transactions can provide exactly-once semantics within Kafka, but they don’t make an external warehouse write atomic with an offset commit. So I’d describe the practical guarantee as effectively-once warehouse outcomes, bounded by the sink’s deduplication and reconciliation design, rather than claim a single end-to-end transaction."
+    },
+    {
+      "id": "g22",
+      "golden": 3,
+      "followUp": null,
+      "scoreBefore": 4,
+      "scoreStronger": 4,
+      "placeholders": 0,
+      "words": 157,
+      "invented": [],
+      "stronger": "A confusion matrix is a table that summarizes a classifier’s predictions against the actual outcomes. It shows true positives, false positives, true negatives, and false negatives, which helps us see what kinds of mistakes the model is making. Precision is true positives divided by all predicted positives, or TP / (TP + FP): of the cases the model labels positive, how many really are? Recall is true positives divided by all actual positives, or TP / (TP + FN): of the real positive cases, how many did the model find? Precision matters more when false positives are more costly than false negatives. For example, with a spam filter, we want to avoid sending important email to the spam folder, so we may prefer higher precision. In cancer screening, missing a real case can be especially costly, so recall may matter more. The right trade-off depends on the application and the relative costs of each type of error."
+    },
+    {
+      "id": "g23",
+      "golden": 5,
+      "followUp": "Which online quality metric would you monitor to catch regressions from model routing or caching?",
+      "scoreBefore": 4,
+      "scoreStronger": 4,
+      "placeholders": 0,
+      "words": 193,
+      "invented": [],
+      "stronger": "I’d start by defining latency and quality SLOs, then instrument the request path: time to first token, generation time, retrieval or tool-call time, and input versus output tokens and cost. That shows which lever is likely to help rather than optimizing by guesswork. I’d choose models based on measured performance on our workload, and test routing simpler requests to a smaller model with escalation for harder cases. I’d validate quality on an eval set and monitor production quality and routing outcomes for regressions. I’d also tighten outputs and token limits where appropriate, and stream responses to improve perceived latency, while recognizing streaming doesn’t reduce total generation time. Prompt caching can reduce input cost, especially for large static prefixes, but the benefit depends on provider support and actual cache-hit rates; I’d measure both cost and latency impact. For semantic caching, I’d restrict it to non-personalized answers and define invalidation rules to avoid stale results. Finally, I’d use batching where latency permits and set concurrency limits to manage load. I’d roll changes out gradually, compare them against SLOs, and keep the quality-versus-cost trade-off visible—for example, a cost reduction isn’t a win if quality quietly drops."
+    },
+    {
+      "id": "g24",
+      "golden": 2,
+      "followUp": "How would you profile the page to find the main bottleneck and verify that your changes improved performance?",
+      "scoreBefore": 2,
+      "scoreStronger": 4,
+      "placeholders": 0,
+      "words": 171,
+      "invented": [],
+      "stronger": "I’d first reproduce the slowdown under realistic conditions and measure it rather than start by adding optimizations. I’d use browser performance and network tools to check load time, main-thread work, and whether the bottleneck is network, JavaScript, or rendering. For rendering, I’d use React Profiler to find components that rerender often or take a long time, and check whether those renders affect the user’s interaction.\n\nThen I’d target the cause. If the initial load is slow because of a large bundle, I’d inspect what’s included and consider code splitting or lazy loading; if images or requests dominate, I’d optimize those assets and review caching. If profiling shows expensive or unnecessary renders, I’d look at the component and state structure first, then use memoization where it prevents meaningful repeated work—not apply `memo`, `useMemo`, or `useCallback` everywhere. I’d avoid changing the state library unless there’s evidence it’s the bottleneck.\n\nFinally, I’d repeat the same measurements and compare load time, interaction responsiveness, and relevant render counts to confirm the change helped without causing regressions."
+    },
+    {
+      "id": "g25",
+      "golden": 4,
+      "followUp": null,
+      "scoreBefore": 5,
+      "scoreStronger": 5,
+      "placeholders": 0,
+      "words": 186,
+      "invented": [],
+      "stronger": "A database index is a separate data structure—often a B-tree—that helps the database locate rows without scanning the entire table. As a simplified model, a B-tree lookup can take about log n steps, but actual performance depends on the database, the query plan, and the workload. Indexes are often useful for columns used in filters, joins, or ordering, especially when the query is selective and avoids reading many rows. For example, an index on a boolean column may not help if a query matches most of the table; cardinality is a useful clue, but selectivity and the specific workload matter more. I would avoid adding indexes automatically: each index uses storage and may need updating on inserts, updates, and deletes, which can slow writes. I’d check the queries the application actually runs and use the query planner’s information to see whether an index is helping. I’d also consider column order in composite indexes: an index on (a, b) may help with a filter on a, but generally isn’t as useful for filtering on b alone. The trade-off is faster reads versus extra storage and write overhead."
+    },
+    {
+      "id": "g26",
+      "golden": 3,
+      "followUp": null,
+      "scoreBefore": 4,
+      "scoreStronger": 5,
+      "placeholders": 0,
+      "words": 161,
+      "invented": [],
+      "stronger": "Batch processing works on a bounded set of data, usually on a schedule—for example, a nightly Spark job aggregating the previous day’s orders. Stream processing handles unbounded data continuously as events arrive, using tools such as Kafka and Flink to make results available with low latency. I’d choose based on the freshness the business actually needs. If daily or hourly updates are sufficient, batch is often simpler to build, debug, and rerun for backfills. It can also meet fairly frequent freshness targets, so it isn’t automatically a choice between overnight data and real time. If a use case like fraud detection needs decisions within seconds, streaming may be appropriate. The trade-off is added operational and semantic complexity: for example, handling late events with event-time windows, managing state, and deciding how to handle duplicate delivery. Cost also depends on workload, infrastructure, and freshness requirements; batch isn’t always cheaper. So I’d compare the latency requirement and operational cost of each approach before choosing."
+    },
+    {
+      "id": "g27",
+      "golden": 4,
+      "followUp": "What threshold or evidence would make you retrain rather than treat the alert as noise or a pipeline issue?",
+      "scoreBefore": 4,
+      "scoreStronger": 4,
+      "placeholders": 0,
+      "words": 186,
+      "invented": [],
+      "stronger": "I separate input drift from concept drift because they require different evidence. For input drift, I log inference features and compare them with a training or recent-season reference window, using PSI or KS tests for numeric features and category-frequency checks for categorical features. I set thresholds from baseline variation and operational tolerance, account for seasonality by comparing like periods, require a minimum sample size, and control false alarms with multiple-test correction, persistence checks, and severity tiers rather than paging on every feature fluctuation. Feature importance can help prioritize alerts, but I wouldn’t use it as the only filter. Concept drift requires labels: I join delayed outcomes to predictions and track task metrics. Prediction distributions and confidence are useful early-warning signals, not proof of concept drift. When an alert fires, I first check for pipeline issues such as schema or unit changes. For genuine drift, I might retrain on a sliding window, trigger retraining, or reweight recent data. I compare the candidate with the incumbent on a recent holdout and relevant slices, then roll it out cautiously and monitor outcome metrics and regressions, with a rollback path."
+    },
+    {
+      "id": "g28",
+      "golden": 1,
+      "followUp": "After the current call stack finishes, what runs first: a queued promise callback or a zero-delay timer, and why?",
+      "scoreBefore": 1,
+      "scoreStronger": 4,
+      "placeholders": 0,
+      "words": 182,
+      "invented": [],
+      "stronger": "In a typical browser page, JavaScript runs on the main thread, so a long-running task can block input and rendering. Some browser APIs do work elsewhere; when that work is ready, the browser queues a callback for JavaScript to run on the main thread. The event loop takes a task, runs it to completion, then performs a microtask checkpoint. Promise reactions and `queueMicrotask` callbacks run there, including any microtasks they add, before the browser moves on to another task. The browser may then render, but rendering isn’t guaranteed after every task or microtask checkpoint.\n\n`setTimeout(fn, 0)` schedules a timer task after a minimum delay; it doesn’t run immediately, and other queued work may run first. A resolved promise schedules a microtask, which generally runs before the next task, so it’s not interchangeable with a timer. `requestAnimationFrame` schedules a callback before a rendering opportunity, making it useful for visual updates, but it isn’t a fixed 16 ms timer. The trade-off is that microtasks are prompt but can starve rendering if they keep adding more work; split substantial work across tasks when responsiveness matters."
+    },
+    {
+      "id": "g29",
+      "golden": 1,
+      "followUp": "Can you explain how an LLM splits text into tokens and why that affects its context limit or usage cost?",
+      "scoreBefore": 1,
+      "scoreStronger": 4,
+      "placeholders": 0,
+      "words": 156,
+      "invented": [],
+      "stronger": "Tokenisation is the process of splitting text into model-specific units called tokens. A token might be a whole word, part of a word, or punctuation, so token counts don’t map directly to word counts. It matters because models process and charge for tokens: the prompt and conversation history use part of the context window, and the response uses part too. More tokens can also mean more processing time. In my university society chatbot, which I built with the OpenAI API, I’d need to consider token counts when deciding how much event information and conversation history to send with each question. If that context is too large, it could exceed the model’s limit or increase cost. A practical trade-off is that trimming or summarising older context can save tokens, but may remove details the model needs to answer accurately. I haven’t worked directly with tokenisation yet, but I understand why it’s important when designing an LLM application."
+    },
+    {
+      "id": "g30",
+      "golden": 2,
+      "followUp": "In a LEFT JOIN, which table’s rows are all retained?",
+      "scoreBefore": 2,
+      "scoreStronger": 5,
+      "placeholders": 0,
+      "words": 153,
+      "invented": [],
+      "stronger": "An INNER JOIN returns rows only when the join condition finds a match in both tables. For example, if I join customers to orders, customers without a matching order won’t appear, and orders without a matching customer won’t appear either. A LEFT JOIN keeps every row from the left table and includes the matching columns from the right table where a match exists. If a left-table row has no match, the right-table columns are returned as NULL. It does not add unmatched rows that exist only in the right table. I’d use an INNER JOIN when I only want records that exist in both datasets, and a LEFT JOIN when I need to retain every row from the left dataset, such as finding customers who may not have placed an order. The trade-off is that a LEFT JOIN preserves those unmatched left-side records, but I need to handle the resulting NULL values appropriately."
+    }
+  ]
+}

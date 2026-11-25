@@ -7,6 +7,9 @@ export interface AnswerRecord {
   injectionIgnored: boolean;
   costUsd: number;
   latencyMs: number;
+  previous?: Array<{ answer: string; score: number }>;
+  followUp?: { question: string; reply?: string; scoreBefore?: number };
+  stronger?: { answer: string; changes: string[]; costUsd: number };
 }
 
 export interface Session {
@@ -16,6 +19,7 @@ export interface Session {
   difficulty: Difficulty;
   targetRole: QuestionPlan["targetRole"];
   questions: QuestionPlan["questions"];
+  usedCv?: boolean;
   answers: Record<number, AnswerRecord>;
   attempts: number;
   costUsd: number;
