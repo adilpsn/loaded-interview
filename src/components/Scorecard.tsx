@@ -16,10 +16,13 @@ export function Scorecard({ session, onBack, onRestart }: { session: Session; on
   const average = answered.length ? mean(answered.map((r) => r.record!.feedback.overallScore)) : null;
   const stars = answered.map((r) => r.record!.feedback.star).filter((s) => s !== null);
   const rubrics = answered.flatMap((r) => r.record!.feedback.rubric ?? []);
-  const focus = [...answered]
-    .sort((a, b) => a.record!.feedback.overallScore - b.record!.feedback.overallScore)
-    .flatMap((r) => r.record!.feedback.improvements.slice(0, 1))
-    .slice(0, 3);
+  const focus = [
+    ...new Set(
+      [...answered]
+        .sort((a, b) => a.record!.feedback.overallScore - b.record!.feedback.overallScore)
+        .flatMap((r) => r.record!.feedback.improvements.slice(0, 1)),
+    ),
+  ].slice(0, 3);
 
   return (
     <main className="wrap" style={{ paddingBlock: "48px 96px", display: "flex", flexDirection: "column", gap: 32 }}>
@@ -28,7 +31,7 @@ export function Scorecard({ session, onBack, onRestart }: { session: Session; on
           <p className="label" style={{ margin: 0 }}>
             {session.targetRole.title}
             {session.targetRole.company ? `, ${session.targetRole.company}` : ""} · {session.persona === "hr" ? "HR" : "Technical"}{" "}
-            interviewer · {session.difficulty}
+            interviewer · {session.difficulty[0].toUpperCase() + session.difficulty.slice(1)} difficulty
           </p>
           <h1 className="serif" style={{ margin: 0, fontSize: "clamp(36px, 4.5vw, 52px)", lineHeight: 1.08 }}>
             Your scorecard<span className="dot">.</span>
@@ -38,9 +41,14 @@ export function Scorecard({ session, onBack, onRestart }: { session: Session; on
           </p>
         </div>
         {average !== null && (
-          <span className="mono" style={{ fontSize: 64, fontWeight: 500, lineHeight: 1 }} aria-label={`Average score ${average.toFixed(1)} out of 5`}>
-            {average.toFixed(1)}
-            <span style={{ color: "#8a8a8a", fontSize: 26 }}> / 5</span>
+          <span className="score-summary">
+            <span className="mono" style={{ fontSize: 64, fontWeight: 500, lineHeight: 1 }} aria-label={`Average score ${average.toFixed(1)} out of 5`}>
+              {average.toFixed(1)}
+              <span className="faint" style={{ fontSize: 26 }}> / 5</span>
+            </span>
+            <span className="faint" style={{ fontSize: 14 }}>
+              Average of {answered.length} {answered.length === 1 ? "answer" : "answers"}
+            </span>
           </span>
         )}
       </section>
@@ -66,7 +74,7 @@ export function Scorecard({ session, onBack, onRestart }: { session: Session; on
           {stars.length > 0 && (
             <section className="card" style={{ padding: 28, display: "flex", flexDirection: "column", gap: 14 }}>
               <h2 className="serif" style={{ margin: 0, fontSize: 24 }}>
-                Your stories, by STAR part
+                Stories, by STAR part
               </h2>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {STAR_KEYS.map((key) => {
@@ -91,7 +99,7 @@ export function Scorecard({ session, onBack, onRestart }: { session: Session; on
           {rubrics.length > 0 && (
             <section className="card" style={{ padding: 28, display: "flex", flexDirection: "column", gap: 14 }}>
               <h2 className="serif" style={{ margin: 0, fontSize: 24 }}>
-                Technical answers, by criterion
+                Technical, by criterion
               </h2>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {CRITERIA.map(([key, label]) => {
@@ -146,7 +154,7 @@ export function Scorecard({ session, onBack, onRestart }: { session: Session; on
                   <span className="faint" style={{ fontSize: 15 }}> / 5</span>
                 </span>
               ) : (
-                <span className="chip">Skipped</span>
+                <span className="chip">Not answered</span>
               )}
             </li>
           ))}
@@ -155,12 +163,25 @@ export function Scorecard({ session, onBack, onRestart }: { session: Session; on
 
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-          <button className="btn" type="button" onClick={onRestart}>
-            Practise another interview
-          </button>
-          <button className="btn btn-ghost" type="button" onClick={onBack}>
-            Back to the answers
-          </button>
+          {answered.length ? (
+            <>
+              <button className="btn" type="button" onClick={onRestart}>
+                Practise another interview
+              </button>
+              <button className="btn btn-ghost" type="button" onClick={onBack}>
+                Back to the answers
+              </button>
+            </>
+          ) : (
+            <>
+              <button className="btn" type="button" onClick={onBack}>
+                Back to the answers
+              </button>
+              <button className="btn btn-ghost" type="button" onClick={onRestart}>
+                Practise another interview
+              </button>
+            </>
+          )}
         </div>
         <span className="faint mono" style={{ fontSize: 14 }}>
           Session cost {usd(session.costUsd)} on gpt-6-luna

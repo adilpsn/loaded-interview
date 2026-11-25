@@ -11,7 +11,7 @@ export class ApiError extends Error {
   }
 }
 
-async function call<T>(url: string, init?: RequestInit): Promise<T> {
+async function call<T>(url: string, init: RequestInit | undefined, failed: string): Promise<T> {
   let response: Response;
   try {
     response = await fetch(url, { ...init, headers: { "Content-Type": "application/json" } });
@@ -20,7 +20,9 @@ async function call<T>(url: string, init?: RequestInit): Promise<T> {
   }
   const body = await response.json().catch(() => null);
   if (!response.ok) {
-    throw new ApiError(body?.error ?? "unknown", body?.message ?? "Something went wrong. Please try again.");
+    const code = typeof body?.error === "string" ? body.error : "unknown";
+    const known = code !== "unknown" && code !== "internal" && typeof body?.message === "string";
+    throw new ApiError(code, known ? body.message : failed);
   }
   return body as T;
 }
@@ -40,10 +42,19 @@ export type AnswerResponse =
   | { status: "declined"; message: string; session: Session };
 
 export const api = {
-  start: (request: SetupRequest) => call<Session>("/api/sessions", { method: "POST", body: JSON.stringify(request) }),
-  get: (id: string) => call<Session>(`/api/sessions/${id}`),
+  start: (request: SetupRequest) =>
+    call<Session>(
+      "/api/sessions",
+      { method: "POST", body: JSON.stringify(request) },
+      "The model didn't respond while planning your questions. Your setup is still here, so try again in a moment.",
+    ),
+  get: (id: string) => call<Session>(`/api/sessions/${id}`, undefined, "Couldn't load your interview."),
   answer: (id: string, index: number, answer: string) =>
-    call<AnswerResponse>(`/api/sessions/${id}/answers`, { method: "POST", body: JSON.stringify({ index, answer }) }),
+    call<AnswerResponse>(
+      `/api/sessions/${id}/answers`,
+      { method: "POST", body: JSON.stringify({ index, answer }) },
+      "The model didn't respond while scoring. Your answer is still here, so send it again in a moment.",
+    ),
 };
 
 export const usd = (value: number) => `$${value < 0.01 ? value.toFixed(4) : value.toFixed(3)}`;

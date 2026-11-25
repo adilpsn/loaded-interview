@@ -6,14 +6,19 @@ import { Header, type Step } from "./Header";
 import { Interview } from "./Interview";
 import { Scorecard } from "./Scorecard";
 import { Setup } from "./Setup";
+import { forgetSession, rememberSession, storedSessionId } from "./storage";
 
-const STORAGE_KEY = "loaded.session";
+const STEPS: readonly Step[] = ["setup", "interview", "scorecard"];
 
-function remember(id: string | null) {
-  try {
-    if (id) sessionStorage.setItem(STORAGE_KEY, id);
-    else sessionStorage.removeItem(STORAGE_KEY);
-  } catch {}
+function stepFromUrl(): Step {
+  const value = new URLSearchParams(window.location.search).get("step");
+  return STEPS.find((s) => s === value) ?? "setup";
+}
+
+const urlFor = (step: Step) => (step === "setup" ? window.location.pathname : `?step=${step}`);
+
+function doneRestoring() {
+  delete document.documentElement.dataset.restoring;
 }
 
 export function App() {
@@ -23,32 +28,55 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    let id: string | null = null;
-    try {
-      id = sessionStorage.getItem(STORAGE_KEY);
-    } catch {}
-    if (!id) return;
+    const id = storedSessionId();
+    if (!id) {
+      if (stepFromUrl() !== "setup") window.history.replaceState(null, "", urlFor("setup"));
+      doneRestoring();
+      return;
+    }
     api
       .get(id)
       .then((restored) => {
         setSession(restored);
-        setStep("interview");
+        setStep(stepFromUrl());
       })
-      .catch(() => remember(null));
+      .catch(() => {
+        forgetSession();
+        window.history.replaceState(null, "", urlFor("setup"));
+      })
+      .finally(doneRestoring);
   }, []);
+
+  useEffect(() => {
+    const onPop = () => {
+      const next = stepFromUrl();
+      if (!session && next !== "setup") window.history.replaceState(null, "", urlFor("setup"));
+      setStep(session ? next : "setup");
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [session]);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [step]);
+
+  const view = session ? step : "setup";
+
+  const navigate = (next: Step) => {
+    if (next !== view) window.history.pushState(null, "", urlFor(next));
+    setStep(next);
+  };
 
   const start = async (request: SetupRequest) => {
     setBusy(true);
     setError(null);
     try {
       const created = await api.start(request);
-      remember(created.id);
+      forgetSession();
+      rememberSession(created.id);
       setSession(created);
-      setStep("interview");
+      navigate("interview");
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Something went wrong. Please try again.");
     } finally {
@@ -57,21 +85,31 @@ export function App() {
   };
 
   const restart = () => {
-    remember(null);
+    forgetSession();
     setSession(null);
     setError(null);
-    setStep("setup");
+    navigate("setup");
   };
 
   return (
     <>
-      <Header step={step} onHome={restart} />
-      {step === "setup" || !session ? (
-        <Setup busy={busy} error={error} onStart={start} />
-      ) : step === "interview" ? (
-        <Interview session={session} onUpdate={setSession} onEnd={() => setStep("scorecard")} />
-      ) : (
-        <Scorecard session={session} onBack={() => setStep("interview")} onRestart={restart} />
+      <Header step={view} hasSession={Boolean(session)} onNavigate={navigate} />
+      <div hidden={view !== "setup"}>
+        <Setup busy={busy} error={error} onStart={start} inProgress={session} onResume={() => navigate("interview")} />
+      </div>
+      {session && (
+        <div hidden={view !== "interview"}>
+          <Interview
+            key={session.id}
+            session={session}
+            onUpdate={setSession}
+            onEnd={() => navigate("scorecard")}
+            onRestart={restart}
+          />
+        </div>
+      )}
+      {session && view === "scorecard" && (
+        <Scorecard session={session} onBack={() => navigate("interview")} onRestart={restart} />
       )}
     </>
   );

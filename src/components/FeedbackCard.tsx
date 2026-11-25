@@ -21,7 +21,7 @@ const CRITERIA: Record<string, string> = {
 function StarHelp() {
   const [open, setOpen] = useState(false);
   return (
-    <span style={{ position: "relative", display: "inline-flex" }}>
+    <span className="tip-anchor">
       <button
         type="button"
         className="tip-btn"
@@ -31,6 +31,9 @@ function StarHelp() {
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
         onBlur={() => setOpen(false)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setOpen(false);
+        }}
       >
         ?
       </button>
@@ -59,7 +62,7 @@ function StarHelp() {
 function RubricHelp() {
   const [open, setOpen] = useState(false);
   return (
-    <span style={{ position: "relative", display: "inline-flex" }}>
+    <span className="tip-anchor">
       <button
         type="button"
         className="tip-btn"
@@ -69,6 +72,9 @@ function RubricHelp() {
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
         onBlur={() => setOpen(false)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setOpen(false);
+        }}
       >
         ?
       </button>
@@ -96,7 +102,7 @@ export function FeedbackCard({ record, index }: { record: AnswerRecord; index: n
   const headingId = `fb-${index}`;
   return (
     <section
-      className="card indent fade-in"
+      className="card indent fade-in feedback-card"
       style={{ padding: 28, display: "flex", flexDirection: "column", gap: 22 }}
       aria-labelledby={headingId}
     >
@@ -105,20 +111,20 @@ export function FeedbackCard({ record, index }: { record: AnswerRecord; index: n
           Your answer included instructions to the grader. They were ignored and the answer was scored on its merits.
         </p>
       )}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", gap: 16, flexWrap: "wrap" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0, flex: "1 1 280px" }}>
-          <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <h2 id={headingId} className="serif" style={{ margin: 0, fontSize: 26 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
+          <span className="feedback-heading">
+            <h2 id={headingId} className="serif feedback-title" tabIndex={-1}>
               Feedback on your answer
             </h2>
             {feedback.star ? <StarHelp /> : <RubricHelp />}
           </span>
-          <span className="muted">{feedback.summary}</span>
+          <span className="mono feedback-score" aria-label={`Score ${feedback.overallScore} out of 5`}>
+            {feedback.overallScore}
+            <span className="faint feedback-score-of"> / 5</span>
+          </span>
         </div>
-        <span className="mono" style={{ fontSize: 40, fontWeight: 500, lineHeight: 1 }} aria-label={`Score ${feedback.overallScore} out of 5`}>
-          {feedback.overallScore}
-          <span style={{ color: "#8a8a8a", fontSize: 20 }}> / 5</span>
-        </span>
+        <span className="muted" style={{ maxWidth: "62ch" }}>{feedback.summary}</span>
       </div>
 
       {feedback.star && (
