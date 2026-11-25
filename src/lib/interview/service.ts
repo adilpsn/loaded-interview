@@ -155,7 +155,10 @@ export async function answerQuestion(
   };
   const [assessment, followUp] = await Promise.all([
     assessAnswerFor(client, session, input),
-    decideFollowUp(client, { ...input, role: roleOf(session) }),
+    decideFollowUp(client, { ...input, role: roleOf(session) }).catch((error: unknown) => {
+      console.error("Follow-up decision failed; scoring without one", error);
+      return { reason: "", followUp: null, costUsd: 0, latencyMs: 0 };
+    }),
   ]);
   const costUsd = assessment.costUsd + followUp.costUsd;
   session.costUsd += costUsd;

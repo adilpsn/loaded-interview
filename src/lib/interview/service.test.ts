@@ -92,6 +92,17 @@ describe("answerQuestion", () => {
     expect(session.answers[0].followUp).toBeUndefined();
   });
 
+  it("still scores the answer when the follow-up call fails", async () => {
+    const { client, store, id } = await setup({
+      follow_up: () => {
+        throw new SyntaxError("Unterminated string in JSON");
+      },
+    });
+    const { session } = await answerQuestion(client, store, id, { index: 0, answer: ANSWER });
+    expect(session.answers[0].feedback.overallScore).toBe(2);
+    expect(session.answers[0].followUp).toBeUndefined();
+  });
+
   it("declines an off-topic answer without scoring it", async () => {
     const offTopicAnswers = (request: ChatRequest) => ({
       reason: "not an answer",

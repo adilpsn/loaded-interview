@@ -39,7 +39,7 @@ export async function decideFollowUp(client: OpenRouterClient, input: CoachInput
   const result = await client.chat({
     model: APP_MODEL,
     reasoningEffort: "minimal",
-    maxTokens: 300,
+    maxTokens: 1000,
     messages: [
       { role: "system", content: FOLLOW_UP_PROMPT },
       { role: "user", content: userMessage(input) },
@@ -72,7 +72,7 @@ export async function writeStrongerAnswer(client: OpenRouterClient, input: Coach
   const result = await client.chat({
     model: APP_MODEL,
     reasoningEffort: "minimal",
-    maxTokens: 900,
+    maxTokens: 2000,
     messages: [
       { role: "system", content: STRONGER_PROMPT },
       { role: "user", content: `${userMessage(input)}\n\nCoach's feedback:\n${guidance}` },

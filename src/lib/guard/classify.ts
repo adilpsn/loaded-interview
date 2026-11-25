@@ -40,7 +40,7 @@ export async function classify(
   const result = await client.chat({
     model: APP_MODEL,
     reasoningEffort: "minimal",
-    maxTokens: 300,
+    maxTokens: 1000,
     messages: [
       { role: "system", content: PROMPTS[kind] },
       { role: "user", content: `${context}<input>\n${text}\n</input>` },
