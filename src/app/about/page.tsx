@@ -67,7 +67,7 @@ const LAYERS = [
 ];
 
 const LIMITS = [
-  "The golden labels were drafted by an LLM and are not yet reviewed by a person, so 0.90 is agreement with those drafts.",
+  "The golden labels were drafted by an LLM and checked by one person, so 0.90 is agreement with one reviewer's judgement.",
   "The judge model is not yet checked against human verdicts.",
   "No accounts: sessions expire after 24 hours.",
 ];

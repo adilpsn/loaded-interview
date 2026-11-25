@@ -4,7 +4,7 @@ Each memo below holds evidence and a recommendation. All recommendations were ac
 
 | Decision point | Memo | Decision |
 |---|---|---|
-| Golden set labels | `evals/golden/answers.json` | Not yet reviewed by a human; g22, g04, g05, g17, g23, g26, g09, g20, g08 to review first |
+| Golden set labels | `evals/golden/answers.json` | Reviewed by a human on 2026-11-25; all 30 labels kept |
 | Prompting technique for Answer Feedback | [feedback-evals.md](feedback-evals.md) | Persona |
 | Model for Answer Feedback | [feedback-evals.md](feedback-evals.md) | gpt-6-luna |
 | Reasoning effort (temperature is not supported by any of the three models) | [feedback-evals.md](feedback-evals.md) | Minimal |
