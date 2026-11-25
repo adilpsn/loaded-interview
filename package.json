@@ -14,15 +14,20 @@
     "eval:feedback": "tsx --env-file=.env.local evals/run-feedback.ts",
     "eval:score": "tsx evals/score.ts",
     "eval:guard": "tsx --env-file=.env.local evals/guard-check.ts",
+    "eval:coach": "tsx --env-file=.env.local evals/coach-check.ts",
     "golden:validate": "tsx evals/golden/validate.ts"
   },
   "dependencies": {
     "@a2ui/agent": "0.2.1",
     "@a2ui/react": "0.16.1",
     "@a2ui/web_core": "0.16.1",
+    "@upstash/redis": "^1.41.1",
     "next": "16.4.6",
+    "node-html-parser": "^9.0.7",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "undici": "^8.13.1",
+    "unpdf": "^2.2.2",
     "zod": "^3.25.76"
   },
   "devDependencies": {

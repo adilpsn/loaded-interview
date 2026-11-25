@@ -35,6 +35,7 @@ export interface SetupRequest {
   persona: "hr" | "technical";
   difficulty: "easy" | "medium" | "hard";
   questionCount: 3 | 5 | 8;
+  cv?: string;
 }
 
 export type AnswerResponse =
@@ -49,11 +50,23 @@ export const api = {
       "The model didn't respond while planning your questions. Your setup is still here, so try again in a moment.",
     ),
   get: (id: string) => call<Session>(`/api/sessions/${id}`, undefined, "Couldn't load your interview."),
-  answer: (id: string, index: number, answer: string) =>
+  answer: (id: string, index: number, answer: string, retry = false) =>
     call<AnswerResponse>(
       `/api/sessions/${id}/answers`,
-      { method: "POST", body: JSON.stringify({ index, answer }) },
+      { method: "POST", body: JSON.stringify({ index, answer, retry }) },
       "The model didn't respond while scoring. Your answer is still here, so send it again in a moment.",
+    ),
+  followUp: (id: string, index: number, answer: string) =>
+    call<AnswerResponse>(
+      `/api/sessions/${id}/follow-up`,
+      { method: "POST", body: JSON.stringify({ index, answer }) },
+      "The model didn't respond while scoring. Your reply is still here, so send it again in a moment.",
+    ),
+  stronger: (id: string, index: number) =>
+    call<{ session: Session }>(
+      `/api/sessions/${id}/stronger`,
+      { method: "POST", body: JSON.stringify({ index }) },
+      "The model didn't respond while writing the stronger answer. Try again in a moment.",
     ),
 };
 

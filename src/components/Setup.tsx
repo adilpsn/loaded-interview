@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Session, SetupRequest } from "./api";
 import { HowItWorks } from "./HowItWorks";
+import { CvField, JobUrlImport } from "./SetupExtras";
 import { TypedRole } from "./TypedRole";
 
 type Source = SetupRequest["source"];
@@ -53,13 +54,14 @@ export function Setup({
   const [persona, setPersona] = useState<Persona>("technical");
   const [questionCount, setQuestionCount] = useState<Count>(5);
   const [more, setMore] = useState(false);
+  const [cv, setCv] = useState("");
 
   const ready = source === "paste" ? jobDescription.trim().length >= 40 : roleTitle.trim().length >= 2;
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
     if (!ready || busy) return;
-    onStart({ source, jobDescription, roleTitle, seniority, difficulty, persona, questionCount });
+    onStart({ source, jobDescription, roleTitle, seniority, difficulty, persona, questionCount, cv: cv.trim() || undefined });
   };
 
   return (
@@ -149,6 +151,7 @@ export function Setup({
                   ? "A few lines at least, so the questions fit the job."
                   : `${jobDescription.length.toLocaleString()} of 12,000 characters`}
               </span>
+              <JobUrlImport onText={setJobDescription} />
             </div>
           ) : (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 16 }}>
@@ -180,6 +183,8 @@ export function Setup({
               </div>
             </div>
           )}
+
+          <CvField value={cv} onChange={setCv} />
 
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             <span className="label">Difficulty</span>

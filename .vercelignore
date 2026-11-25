@@ -1,0 +1,7 @@
+.env*
+!.env.example
+evals/results
+e2e/screenshots
+design
+node_modules
+.next

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LogoMark, Wordmark } from "./Logo";
 
 export type Step = "setup" | "interview" | "scorecard";
@@ -22,6 +23,9 @@ export function Header({ step, hasSession, onNavigate }: NavProps) {
           <Wordmark />
         </button>
         <StepsNav step={step} hasSession={hasSession} onNavigate={onNavigate} />
+        <Link href="/about" className="about-link">
+          How it&apos;s built
+        </Link>
       </div>
     </header>
   );

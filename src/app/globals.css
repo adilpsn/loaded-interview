@@ -83,6 +83,8 @@ textarea.field { resize: vertical; line-height: 1.5; }
 .header-bar .steps button:hover:not(:disabled):not([aria-current]) { background: rgba(255, 255, 255, 0.08); }
 .header-bar .about-link { color: rgba(255, 255, 255, 0.85); }
 .header-bar .about-link:hover { color: #fff; }
+.header-bar .btn { background: var(--mint); color: var(--mint-ink); }
+.header-bar .btn:hover:not(:disabled) { background: #a6e8bb; color: var(--mint-ink); }
 .header-bar .steps button:not([aria-current]) .step-num { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
 .dot { color: var(--dot); }
 .steps { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
