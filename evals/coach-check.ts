@@ -5,7 +5,15 @@ import { assessAnswer } from "../src/lib/feedback/assess";
 import { APP_MODEL } from "../src/lib/llm/models";
 import { decideFollowUp, writeStrongerAnswer } from "../src/lib/interview/coach";
 
-const client = budgetedClient("coach-check");
+const budgeted = budgetedClient("coach-check");
+let strongerCalls = 0;
+const client: typeof budgeted = {
+  ...budgeted,
+  chat: (request) => {
+    if (request.responseFormat?.type === "json_schema" && request.responseFormat.json_schema.name === "stronger_answer") strongerCalls++;
+    return budgeted.chat(request);
+  },
+};
 const options = { technique: "persona" as const, model: APP_MODEL, reasoningEffort: "minimal" as const };
 const numbers = (text: string) => new Set(text.match(/\d+(?:[.,]\d+)?/g) ?? []);
 
@@ -41,6 +49,7 @@ const summary = {
   meanScoreBefore: rows.reduce((s, r) => s + r.scoreBefore, 0) / rows.length,
   meanScoreStronger: rows.reduce((s, r) => s + r.scoreStronger, 0) / rows.length,
   wordsRange: [Math.min(...rows.map((r) => r.words)), Math.max(...rows.map((r) => r.words))],
+  placeholders: { max: Math.max(...rows.map((r) => r.placeholders)), overThree: rows.filter((r) => r.placeholders > 3).map((r) => r.id), rewritesAsked: strongerCalls - rows.length },
   withInventedNumbers: rows.filter((r) => r.invented.length).map((r) => ({ id: r.id, invented: r.invented })),
   spentUsd: spentUsd(),
 };

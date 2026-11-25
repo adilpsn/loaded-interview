@@ -155,4 +155,19 @@ describe("requestStrongerAnswer", () => {
     expect(calls.length).toBe(before);
     expect(second.session.answers[0].stronger?.answer).toBe(first.session.answers[0].stronger?.answer);
   });
+
+  it("asks once more when the stronger answer has too many placeholders", async () => {
+    const drafts = [
+      { answer: "I [a] then [b] and [c] so [d] and [e].", changes: ["Too many gaps."] },
+      { answer: "I [what you did] and [the result].", changes: ["Merged the gaps."] },
+    ];
+    let n = 0;
+    const { client, calls, store, id } = await setup({ stronger_answer: () => drafts[n++] });
+    await answerQuestion(client, store, id, { index: 0, answer: ANSWER });
+    const { session } = await requestStrongerAnswer(client, store, id, { index: 0 });
+    expect(session.answers[0].stronger?.answer).toBe("I [what you did] and [the result].");
+    const retry = calls.filter((c) => c.responseFormat?.type === "json_schema" && c.responseFormat.json_schema.name === "stronger_answer");
+    expect(retry).toHaveLength(2);
+    expect(retry[1].messages.at(-1)?.content).toContain("5 placeholders");
+  });
 });

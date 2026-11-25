@@ -54,7 +54,7 @@ const DECISIONS = [
   },
   {
     title: "Coach only when it helps",
-    badge: "1.7 to 3.1",
+    badge: "1.8 to 3.2",
     body: "Stronger answers lifted weak answers but slightly lowered 5/5 ones, so neither coaching step is offered at 5.",
   },
 ];

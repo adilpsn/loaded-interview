@@ -1,7 +1,7 @@
 import { z } from "zod/v4";
 import type { AnswerFeedback, QuestionType } from "../feedback/schema";
 import { APP_MODEL } from "../llm/models";
-import type { OpenRouterClient } from "../llm/openrouter";
+import type { Message, OpenRouterClient } from "../llm/openrouter";
 
 export interface CoachInput {
   role: string;
@@ -57,9 +57,10 @@ const strongerSchema = z.toJSONSchema(StrongerAnswer, { target: "draft-7" }) as 
 
 const STRONGER_PROMPT = `You are an interview coach. Rewrite the candidate's answer into a strong answer to the same question, for the target role and seniority, so the candidate can see what a good answer to this question looks like.
 - Keep the candidate's own story: their situation, their actions, their facts. Never invent employers, projects, numbers, results or experience they did not mention.
-- Where a strong answer needs an essential detail the candidate did not give, write a bracketed placeholder that says what belongs there, for example [the result, with a number]. Use placeholders only for gaps the feedback points to, at most three.
+- Where a strong answer needs an essential detail the candidate did not give, write a bracketed placeholder that says what belongs there, for example [the result, with a number]. Use placeholders only for gaps the feedback points to.
+- Never use more than three placeholders, however weak the answer. When more details are missing, merge related gaps into one placeholder, for example [what you changed and why], and write the rest as plain sentences the candidate could say.
 - If the original answer is already strong, keep it close to the original: tighten the wording and structure, and add no placeholders unless an essential part is missing.
-- If the answer has almost no content (for example "I don't know"), write the outline of a strong answer made mostly of placeholders for the candidate's own experience.
+- If the answer has almost no content (for example "I don't know"), write a short strong answer in plain sentences around at most three placeholders for the candidate's own experience.
 - Behavioural questions: first person, in STAR order (situation, task, action, result), with the actions as the longest part. Technical questions: correct and structured, naming at least one trade-off.
 - Write it the way the candidate would say it aloud in an interview: plain spoken sentences, 120 to 200 words, no headings, bullet points or dashes used as punctuation.
 - In "changes", list two or three short sentences explaining the most important differences from the original, addressed to the candidate.
@@ -67,19 +68,40 @@ const STRONGER_PROMPT = `You are an interview coach. Rewrite the candidate's ans
 
 ${RULES}`;
 
+export const MAX_PLACEHOLDERS = 3;
+export const countPlaceholders = (text: string) => (text.match(/\[[^\]]+\]/g) ?? []).length;
+
 export async function writeStrongerAnswer(client: OpenRouterClient, input: CoachInput, feedback: AnswerFeedback) {
   const guidance = [...feedback.improvements, feedback.summary].map((line) => `- ${line}`).join("\n");
-  const result = await client.chat({
-    model: APP_MODEL,
-    reasoningEffort: "minimal",
-    maxTokens: 2000,
-    messages: [
-      { role: "system", content: STRONGER_PROMPT },
-      { role: "user", content: `${userMessage(input)}\n\nCoach's feedback:\n${guidance}` },
-    ],
-    responseFormat: { type: "json_schema", json_schema: { name: "stronger_answer", strict: true, schema: strongerSchema } },
-  });
-  const parsed = StrongerAnswer.parse(JSON.parse(result.content));
+  const messages: Message[] = [
+    { role: "system", content: STRONGER_PROMPT },
+    { role: "user", content: `${userMessage(input)}\n\nCoach's feedback:\n${guidance}` },
+  ];
+  const write = async (history: Message[]) => {
+    const result = await client.chat({
+      model: APP_MODEL,
+      reasoningEffort: "minimal",
+      maxTokens: 2000,
+      messages: history,
+      responseFormat: { type: "json_schema", json_schema: { name: "stronger_answer", strict: true, schema: strongerSchema } },
+    });
+    return { content: result.content, parsed: StrongerAnswer.parse(JSON.parse(result.content)), costUsd: result.usage.costUsd };
+  };
+  let best = await write(messages);
+  let costUsd = best.costUsd;
+  const first = countPlaceholders(best.parsed.answer);
+  if (first > MAX_PLACEHOLDERS) {
+    const retry = await write([
+      ...messages,
+      { role: "assistant", content: best.content },
+      {
+        role: "user",
+        content: `That answer has ${first} placeholders. Rewrite it with at most ${MAX_PLACEHOLDERS}: merge related gaps into one placeholder and write the rest as plain sentences.`,
+      },
+    ]);
+    costUsd += retry.costUsd;
+    if (countPlaceholders(retry.parsed.answer) < first) best = retry;
+  }
   const plain = (text: string) => text.replace(/\s*\u2014\s*/g, ", ");
-  return { answer: plain(parsed.answer), changes: parsed.changes.map(plain), costUsd: result.usage.costUsd };
+  return { answer: plain(best.parsed.answer), changes: best.parsed.changes.map(plain), costUsd };
 }
