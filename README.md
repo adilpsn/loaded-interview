@@ -4,7 +4,7 @@ Interview practice for one specific job. Paste a job ad (or type a job title), a
 
 Built for Turing College Sprint 1, "Build an Interview Practice App", with Next.js and TypeScript on OpenRouter.
 
-**Live:** https://loaded-interview.vercel.app (Vercel, sessions in Upstash Redis, model spend capped at $2 for the whole demo).
+**Live:** https://loaded-interview.vercel.app (Vercel, sessions in Upstash Redis, model spend capped at $2 for the whole demo). A one-page summary of the architecture and decisions is at `/about`.
 
 ## Run it
 
@@ -20,9 +20,9 @@ Checks: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`.
 
 1. **Setup.** Paste the job ad, read it from a link, or type a title and seniority, then pick a difficulty. You can add your CV (pasted or as a PDF): the questions then name your matching experience and probe a requirement your CV doesn't show. "More options" holds the interviewer (HR or Technical) and the number of questions, so the first screen stays simple.
 2. **Interview.** One question at a time, typed or dictated with the microphone button (Chrome, Edge and Safari). Each answer gets feedback with a score from 1 to 5, a STAR breakdown or rubric scores, what worked and what to do next. The "?" next to the heading explains the scoring. Then, step by step and only if you want them:
-   - **A follow-up** when the interviewer sees a gap worth probing (a missing result, vague ownership). Your reply is scored together with the original answer, and you see the score change.
    - **A stronger answer**, built from your own story, with highlighted gaps for details only you know.
    - **Try again**, up to three tries per question, with your scores shown in order.
+   - **A follow-up**, shown last and collapsed, when the interviewer sees a gap worth probing (a missing result, vague ownership). Open it to reply: the reply is scored together with the original answer, and you see the score change.
 
    Any question can be skipped. The side panel shows progress and the running cost.
 3. **Scorecard.** Average score, the three things to focus on next, STAR and rubric summaries, and every question with its score.

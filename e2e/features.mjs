@@ -39,6 +39,7 @@ report.followUp = await p.locator(".followup-q").innerText().catch(() => null);
 await p.screenshot({ path: out + "/02-feedback-followup.png", fullPage: true });
 
 if (report.followUp) {
+  await p.getByRole("button", { name: "Answer the follow-up" }).click();
   await p.getByLabel(/Your reply/).fill("Concretely, I added alerting on error rate, traced the failures to a bad config push, rolled it back, and errors dropped from about 300 an hour to zero.");
   await p.getByRole("button", { name: "Send reply" }).click();
   await p.getByText(/With your reply, the score for this question/).waitFor({ timeout: 60000 });

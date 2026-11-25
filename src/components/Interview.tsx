@@ -239,7 +239,6 @@ export function Interview({
                 {record.answer}
               </div>
               <FeedbackCard record={record} index={viewing} />
-              <FollowUp session={session} index={viewing} onUpdate={onUpdate} />
               <StrongerAnswer session={session} index={viewing} onUpdate={onUpdate} />
               <div className="indent" style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
                 <button className="btn" type="button" onClick={() => go(next)}>
@@ -260,6 +259,7 @@ export function Interview({
                   }}
                 />
               </div>
+              <FollowUp session={session} index={viewing} onUpdate={onUpdate} />
             </>
           ) : (
             <form

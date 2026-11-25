@@ -17,7 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem("loaded.session"))document.documentElement.dataset.restoring=""}catch(e){}`,
+            __html: `try{if(location.pathname==="/"&&sessionStorage.getItem("loaded.session"))document.documentElement.dataset.restoring=""}catch(e){}`,
           }}
         />
       </head>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LogoMark, Wordmark } from "./Logo";
 
 export type Step = "setup" | "interview" | "scorecard";
@@ -45,6 +46,9 @@ export function Header({
             })}
           </ol>
         </nav>
+        <Link href="/about" className="about-link">
+          How it&apos;s built
+        </Link>
       </div>
     </header>
   );

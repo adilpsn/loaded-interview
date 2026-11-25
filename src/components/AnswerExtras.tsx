@@ -103,7 +103,7 @@ export function FollowUp({ session, index, onUpdate }: { session: Session; index
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ kind: "notice" | "error"; text: string } | null>(null);
-  const [dismissed, setDismissed] = useState(false);
+  const [open, setOpen] = useState(false);
   const followUp = record?.followUp;
   if (!followUp) return null;
 
@@ -125,28 +125,31 @@ export function FollowUp({ session, index, onUpdate }: { session: Session; index
 
   const before = followUp.scoreBefore;
   const after = record.feedback.overallScore;
+  const answered = Boolean(followUp.reply);
+  const active = answered || open;
+  const formId = `followup-form-${index}`;
 
   return (
-    <section className="followup" aria-label="Follow-up question">
-      <div style={{ display: "flex", gap: 14, alignItems: "start" }}>
-        <span className="avatar" aria-hidden="true">
+    <section className={active ? "card indent followup" : "indent followup followup-idle"} aria-label="Follow-up question">
+      <div className="followup-head">
+        <span className="avatar avatar-small" aria-hidden="true">
           {session.persona === "hr" ? "HR" : "T"}
         </span>
-        <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
-          <span className="label">Follow-up</span>
+        <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
+          <span className="label">{answered ? "Follow-up" : "Optional follow-up from the interviewer"}</span>
           <p className="serif followup-q">{followUp.question}</p>
         </div>
       </div>
-      {followUp.reply ? (
+      {answered ? (
         <>
-          <div className="bubble">
+          <div className="bubble followup-reply">
             <span className="label" style={{ display: "block", marginBottom: 4 }}>
               Your reply
             </span>
             {followUp.reply}
           </div>
           {before !== undefined && (
-            <p className="indent faint" style={{ margin: 0, fontSize: 15 }}>
+            <p className="faint followup-note">
               {before === after
                 ? `With your reply, the score for this question stayed at ${after} out of 5.`
                 : `With your reply, the score for this question went from ${before} to ${after} out of 5.`}{" "}
@@ -154,17 +157,19 @@ export function FollowUp({ session, index, onUpdate }: { session: Session; index
             </p>
           )}
         </>
-      ) : dismissed ? (
-        <p className="indent faint" style={{ margin: 0, fontSize: 15 }}>
-          Follow-up skipped.{" "}
-          <button type="button" className="link-btn" onClick={() => setDismissed(false)}>
-            Answer it after all
+      ) : !open ? (
+        <div className="followup-actions">
+          <button type="button" className="btn btn-ghost btn-small" aria-expanded={false} aria-controls={formId} onClick={() => setOpen(true)}>
+            Answer the follow-up
           </button>
-        </p>
+          <span className="faint" style={{ fontSize: 14 }}>
+            Your score is updated with your reply.
+          </span>
+        </div>
       ) : (
-        <form className="card indent" onSubmit={send} style={{ padding: 20, display: "flex", flexDirection: "column", gap: 12 }}>
+        <form id={formId} onSubmit={send} className="followup-form">
           <label className="label" htmlFor={`followup-${index}`}>
-            Your reply: a sentence or two is enough. Your score is updated with it.
+            Your reply: a sentence or two is enough
           </label>
           <textarea
             id={`followup-${index}`}
@@ -175,8 +180,10 @@ export function FollowUp({ session, index, onUpdate }: { session: Session; index
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send(e);
+              if (e.key === "Escape" && !busy) setOpen(false);
             }}
             readOnly={busy}
+            autoFocus
           />
           {message && (
             <div className={message.kind} role="alert">
@@ -185,8 +192,8 @@ export function FollowUp({ session, index, onUpdate }: { session: Session; index
           )}
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             <span style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-              <button type="button" className="link-btn" onClick={() => setDismissed(true)} disabled={busy} style={{ paddingLeft: 0 }}>
-                Skip the follow-up
+              <button type="button" className="link-btn" onClick={() => setOpen(false)} disabled={busy} aria-expanded={true} aria-controls={formId} style={{ paddingLeft: 0 }}>
+                Not now
               </button>
               <MicButton onText={(text) => setDraft((d) => appendText(d, text))} disabled={busy} />
             </span>
