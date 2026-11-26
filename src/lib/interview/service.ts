@@ -9,8 +9,8 @@ import { Difficulty, Persona, planQuestions } from "./plan";
 import type { AnswerRecord, Session, SessionStore } from "./store";
 
 export const QUESTION_COUNTS = [3, 5, 8] as const;
-const SESSION_SPEND_CAP_USD = 0.1;
-const ATTEMPTS_PER_QUESTION = 3;
+export const SESSION_SPEND_CAP_USD = 0.1;
+export const ATTEMPTS_PER_QUESTION = 3;
 export const TRIES_PER_QUESTION = 3;
 
 export const SETUP_DECLINED = {

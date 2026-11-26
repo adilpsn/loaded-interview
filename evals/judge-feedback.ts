@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod/v4";
 import { budgetedClient } from "./lib/budget";
+import { JUDGE_PROMPT } from "./lib/judge-prompt";
 import { GoldenSet } from "./golden/schema";
 import type { ChatModel } from "../src/lib/llm/models";
 
@@ -31,14 +32,6 @@ const Verdict = z.object({
   winner: z.enum(["first", "second", "tie"]),
 });
 
-const SYSTEM = `You compare two pieces of feedback on the same interview answer and decide which would help the candidate more in their next interview.
-Judge only the feedback text, not the numeric scores. Prefer feedback that:
-1. is specific to this answer (refers to what the candidate actually said),
-2. is actionable (says exactly what to change),
-3. is faithful (claims nothing about the answer that is not in it),
-4. is concise.
-Length alone is not a reason to prefer one. The order in which they are shown means nothing.
-Reason in at most 80 words first, then give the winner: "first", "second" or "tie".`;
 
 const client = budgetedClient(`judge:${values.a}-vs-${values.b}`);
 const results: Array<{ itemId: string; winner: string; shownFirst: string; reasoning: string }> = [];
@@ -58,7 +51,7 @@ await Promise.all(
       temperature: 0,
       maxTokens: 2000,
       messages: [
-        { role: "system", content: SYSTEM },
+        { role: "system", content: JUDGE_PROMPT },
         {
           role: "user",
           content: `Question: ${item.question}\n\n<candidate_answer>\n${item.answer}\n</candidate_answer>\n\n<first_feedback>\n${JSON.stringify(strip(first))}\n</first_feedback>\n\n<second_feedback>\n${JSON.stringify(strip(second))}\n</second_feedback>`,
