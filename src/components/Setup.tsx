@@ -6,6 +6,7 @@ import { HowItWorks } from "./HowItWorks";
 import { EXAMPLE_JOB } from "./exampleJob";
 import { CvField, JobUrlImport } from "./SetupExtras";
 import { TypedRole } from "./TypedRole";
+import { WhyLoaded } from "./WhyLoaded";
 
 type Source = SetupRequest["source"];
 type Difficulty = SetupRequest["difficulty"];
@@ -95,6 +96,7 @@ export function Setup({
           </span>
           <span className="chip">Nothing to sign up for</span>
         </div>
+        <WhyLoaded />
       </section>
 
       <form
