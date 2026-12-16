@@ -155,7 +155,7 @@ export function CvField({ value, onChange, disabled }: { value: string; onChange
         </p>
       ) : (
         <p className="faint" style={{ margin: 0, fontSize: 14 }}>
-          Used once to plan your questions, then discarded: it is sent to the AI model but never stored or logged.
+          Sent to the AI model to build your brief and plan your questions, but never stored or logged on our servers. Quotes from it stay in this browser.
         </p>
       )}
     </div>

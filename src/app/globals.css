@@ -92,6 +92,7 @@ textarea.field { resize: vertical; line-height: 1.5; }
 .steps button:hover:not(:disabled):not([aria-current]) { background: var(--tint); }
 .steps button:disabled { color: var(--faint); cursor: not-allowed; }
 .steps button[aria-current="step"] { background: var(--mint); color: var(--mint-ink); font-weight: 500; cursor: default; }
+.step-short { display: none; }
 .step-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; box-shadow: inset 0 0 0 1px var(--line-strong); }
 .steps button[aria-current="step"] .step-num { background: var(--mint-ink); color: var(--mint); box-shadow: none; }
 
@@ -231,7 +232,9 @@ textarea.field { resize: vertical; line-height: 1.5; }
   .steps-nav { width: 100%; }
   .steps { width: 100%; }
   .steps li { flex: 1; }
-  .steps button { width: 100%; justify-content: center; padding: 0 8px; gap: 6px; font-size: 14px; }
+  .steps button { width: 100%; justify-content: center; padding: 0 8px; gap: 6px; font-size: 14px; white-space: nowrap; }
+  .step-long { display: none; }
+  .step-short { display: inline; }
   .header-bar { padding: 12px; }
   .setup-grid { padding-top: 28px; gap: 36px; }
   .hero-title { font-size: min(10.5vw, 40px); }
@@ -247,7 +250,7 @@ textarea.field { resize: vertical; line-height: 1.5; }
   .how-star { gap: 3px; }
   .how-star-cell { min-width: 0; flex: 1; padding: 1px 5px; font-size: 11px; }
 }
-@media (max-width: 380px) {
+@media (max-width: 440px) {
   .steps .step-num { display: none; }
   .steps button { padding: 0 4px; }
 }

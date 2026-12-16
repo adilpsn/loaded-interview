@@ -18,6 +18,8 @@ await p.getByLabel(/Seniority/).fill("Mid-level");
 await p.getByRole("button", { name: /More options/ }).click();
 await p.getByRole("button", { name: "3", exact: true }).click();
 await p.screenshot({ path: out + "/02-setup-role.png" });
+await p.getByRole("button", { name: "Build my prep brief" }).click();
+await p.getByRole("heading", { name: "Practise these first" }).waitFor({ timeout: 60000 });
 await p.getByRole("button", { name: "Start the interview" }).click();
 await p.getByLabel(/Your answer:/).waitFor({ timeout: 60000 });
 await p.screenshot({ path: out + "/03-q1.png" });

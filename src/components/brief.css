@@ -1,0 +1,84 @@
+.brief { padding-block: 48px 96px; display: flex; flex-direction: column; gap: 24px; }
+.brief-head { display: flex; justify-content: space-between; align-items: end; gap: 24px 40px; flex-wrap: wrap; }
+.brief-intro { display: flex; flex-direction: column; gap: 10px; min-width: 0; flex: 1 1 520px; }
+.brief-title { margin: 0; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.08; }
+.brief-summary { margin: 0; max-width: 62ch; font-size: 17px; }
+.brief-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.brief-card { padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+.brief-card-head { display: flex; flex-direction: column; gap: 4px; }
+.brief-h2 { margin: 0; font-size: 26px; line-height: 1.2; }
+.brief-h3 { font-size: 21px; line-height: 1.25; color: var(--ink); }
+.brief-sub { margin: 0; font-size: 15px; }
+.nocv { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding: 12px 8px 12px 16px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); font-size: 15px; }
+.nocv .link-btn { flex: none; padding-left: 0; }
+
+.first-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.first-item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px 20px; padding: 16px 0; border-top: 1px solid var(--line); }
+.first-item:first-child { border-top: 0; padding-top: 4px; }
+.first-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.first-name { font-weight: 500; font-size: 17px; }
+.first-why { font-size: 15px; line-height: 1.45; text-wrap: pretty; }
+.first-status { display: inline-flex; align-items: center; gap: 12px; justify-self: end; flex-wrap: wrap; justify-content: flex-end; }
+
+.level-unrated { background: var(--surface); color: var(--faint); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.level { white-space: nowrap; }
+.trend { font-size: 14px; white-space: nowrap; }
+
+.skill-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.skill { border-bottom: 1px solid var(--line); }
+.skill-toggle { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 4px; border: 0; background: transparent; text-align: left; cursor: pointer; }
+.skill-toggle:hover .skill-name { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.chev { flex: none; transition: transform 0.15s ease; color: var(--faint); }
+.skill-toggle[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.skill-title { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; min-width: 0; }
+.skill-name { font-weight: 500; font-size: 16px; min-width: 0; }
+.weight { flex: none; font-size: 12.5px; font-weight: 500; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 6px; background: var(--tint); color: var(--muted); }
+.weight-high { background: var(--ink); color: #fff; }
+.skill-status { margin-left: auto; display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.skill-body { display: flex; flex-direction: column; gap: 18px; padding: 4px 4px 22px 32px; }
+.skill-facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px 28px; }
+.skill-facts div { display: flex; flex-direction: column; gap: 4px; }
+.skill-facts dd { margin: 0; font-size: 15.5px; line-height: 1.5; text-wrap: pretty; }
+.evidence { display: flex; flex-direction: column; gap: 8px; }
+.quote { margin: 0; padding: 8px 14px; border-left: 3px solid var(--dot); background: #fbfffc; border-radius: 0 10px 10px 0; font-size: 15.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.evidence-note { margin: 0; font-size: 15px; }
+.skill-foot { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; font-size: 14px; }
+
+.brief-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; align-items: start; }
+.brief-more { padding: 0; }
+.brief-more > summary { display: flex; align-items: center; gap: 12px; padding: 22px 28px; cursor: pointer; list-style: none; font-size: 15px; }
+.brief-more[open] > summary .chev { transform: rotate(90deg); }
+.brief-note { margin: 0; font-size: 14px; }
+.brief-copy { align-self: flex-start; }
+.brief-more > summary::-webkit-details-marker { display: none; }
+.brief-more > summary > .faint { margin-left: auto; }
+.brief-more[open] { display: flex; flex-direction: column; gap: 16px; padding-bottom: 24px; }
+.brief-more[open] > :not(summary) { margin-inline: 28px; }
+.stage-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.stage-list li { display: flex; gap: 12px; align-items: start; }
+.stage-num { flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; background: var(--mint); color: var(--mint-ink); }
+.stage-name { display: block; font-weight: 500; }
+.stage-focus { display: block; font-size: 15px; line-height: 1.45; }
+.ask-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.45; }
+
+.question-skill { color: var(--accent); }
+.by-skill-row { display: flex; flex-direction: column; gap: 6px; }
+
+@media (max-width: 640px) {
+  .brief { padding-top: 28px; }
+  .first-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .first-status { grid-column: 1 / -1; grid-row: 2; justify-self: start; justify-content: flex-start; }
+  .skill-toggle { flex-wrap: wrap; }
+  .skill-status { margin-left: 28px; width: 100%; justify-content: flex-start; }
+  .skill-body { padding-left: 4px; }
+  .card.brief-more { padding: 0 !important; }
+  .card.brief-more[open] { padding-bottom: 20px !important; }
+  .brief-more > summary > .faint { display: none; }
+  .rating-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .rating-seg button { padding: 0 8px; }
+  .brief-more > summary { padding: 20px; }
+  .brief-more[open] > :not(summary) { margin-inline: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chev { transition: none; }
+}

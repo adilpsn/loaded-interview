@@ -1,7 +1,7 @@
 import type { AnswerFeedback } from "../feedback/schema";
 import { redis } from "../server/redis";
 import type { Redis } from "@upstash/redis";
-import type { Difficulty, Persona, QuestionPlan } from "./plan";
+import type { Difficulty, Persona, PlannedQuestion, QuestionPlan } from "./plan";
 
 export interface AnswerRecord {
   answer: string;
@@ -20,8 +20,10 @@ export interface Session {
   persona: Persona;
   difficulty: Difficulty;
   targetRole: QuestionPlan["targetRole"];
-  questions: QuestionPlan["questions"];
+  questions: PlannedQuestion[];
   usedCv?: boolean;
+  briefId?: string;
+  focus?: string;
   answers: Record<number, AnswerRecord>;
   attempts: number;
   costUsd: number;

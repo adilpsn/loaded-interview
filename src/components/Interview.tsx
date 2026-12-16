@@ -18,8 +18,9 @@ const STATUS_LABEL: Record<Status, string> = {
   upcoming: "not asked yet",
 };
 
-function QuestionRow({ session, index }: { session: Session; index: number }) {
+function QuestionRow({ session, index, skills }: { session: Session; index: number; skills: Record<string, string> }) {
   const q = session.questions[index];
+  const skill = q.requirementId ? skills[q.requirementId] : undefined;
   return (
     <div style={{ display: "flex", gap: 14, alignItems: "start" }}>
       <span className="avatar" aria-hidden="true">
@@ -27,7 +28,8 @@ function QuestionRow({ session, index }: { session: Session; index: number }) {
       </span>
       <div style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0 }}>
         <span className="label">
-          Question {index + 1} of {session.questions.length}, {q.type}
+          {session.focus && skill ? `Practising ${skill}, question ${index + 1} of ${session.questions.length}` : `Question ${index + 1} of ${session.questions.length}, ${q.type}`}
+          {!session.focus && skill && <span className="question-skill"> · tests {skill}</span>}
         </span>
         <h1 className="serif question-title">
           {q.question}
@@ -99,11 +101,13 @@ function QuestionNav({
 
 export function Interview({
   session,
+  skills,
   onUpdate,
   onEnd,
   onRestart,
 }: {
   session: Session;
+  skills: Record<string, string>;
   onUpdate: (session: Session) => void;
   onEnd: () => void;
   onRestart: () => void;
@@ -229,7 +233,7 @@ export function Interview({
           {nav(true)}
         </nav>
         <div key={viewing} className="fade-in" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <QuestionRow session={session} index={viewing} />
+          <QuestionRow session={session} index={viewing} skills={skills} />
           {record && retrying !== viewing ? (
             <>
               <div className="bubble">
@@ -347,6 +351,11 @@ export function Interview({
             <span className="faint" style={{ fontSize: 14 }}>
               {session.targetRole.seniority}, {session.persona === "hr" ? "HR" : "technical"} interviewer, {session.difficulty} difficulty
             </span>
+            {session.focus && skills[session.focus] && (
+              <span className="chip" style={{ alignSelf: "flex-start", marginTop: 6 }}>
+                Practice set: {skills[session.focus]}
+              </span>
+            )}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 8, padding: "0 10px" }}>
             <span style={{ display: "flex", justifyContent: "space-between", fontSize: 14 }}>

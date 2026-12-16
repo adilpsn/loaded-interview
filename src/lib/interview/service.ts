@@ -1,3 +1,6 @@
+import { analyseRole } from "../brief/analyse";
+import { Standing, type SealedBrief } from "../brief/schema";
+import { seal, unseal } from "../brief/seal";
 import { assessAnswer } from "../feedback/assess";
 import { classify } from "../guard/classify";
 import { LIMITS, checkText } from "../guard/rules";
@@ -5,10 +8,11 @@ import { APP_MODEL } from "../llm/models";
 import type { OpenRouterClient } from "../llm/openrouter";
 import { AppError, logFailure } from "../server/errors";
 import { decideFollowUp, writeStrongerAnswer, type CoachInput } from "./coach";
-import { Difficulty, Persona, planQuestions } from "./plan";
+import { Difficulty, Persona, planQuestions, type PlanRequirement } from "./plan";
 import type { AnswerRecord, Session, SessionStore } from "./store";
 
 export const QUESTION_COUNTS = [3, 5, 8] as const;
+export const FOCUS_QUESTION_COUNT = 3;
 export const SESSION_SPEND_CAP_USD = 0.1;
 export const ATTEMPTS_PER_QUESTION = 3;
 export const TRIES_PER_QUESTION = 3;
@@ -39,14 +43,7 @@ function ensureBudget(session: Session) {
   }
 }
 
-export async function startSession(client: OpenRouterClient, store: SessionStore, body: Record<string, unknown>) {
-  const persona = Persona.safeParse(body.persona);
-  const difficulty = Difficulty.safeParse(body.difficulty);
-  const questionCount = Number(body.questionCount);
-  if (!persona.success || !difficulty.success || !QUESTION_COUNTS.includes(questionCount as 3)) {
-    throw new AppError(400, "invalid_input", "Choose an interviewer, a difficulty and a number of questions.");
-  }
-
+function readJob(body: Record<string, unknown>) {
   let jobDescription: string | null = null;
   let roleTitle: string | null = null;
   let seniority: string | null = null;
@@ -58,40 +55,109 @@ export async function startSession(client: OpenRouterClient, store: SessionStore
   } else {
     throw new AppError(400, "invalid_input", "Paste a job description or type a job title.");
   }
+  return { jobDescription, roleTitle, seniority };
+}
 
-  const cv = typeof body.cv === "string" && body.cv.trim() ? rule(checkText(body.cv, "The CV", LIMITS.cv, 80)) : null;
+function readCv(body: Record<string, unknown>) {
+  return typeof body.cv === "string" && body.cv.trim() ? rule(checkText(body.cv, "The CV", LIMITS.cv, 80)) : null;
+}
 
-  const [verdict, cvVerdict] = await Promise.all([
-    classify(client, "setup", jobDescription ?? `${roleTitle} ${seniority ?? ""}`.trim()),
-    cv ? classify(client, "cv", cv) : null,
-  ]);
-  if (verdict.label !== "on_topic") {
-    throw new AppError(422, verdict.label, SETUP_DECLINED[verdict.label]);
+async function guardCv(client: OpenRouterClient, cv: string | null) {
+  if (!cv) return 0;
+  const verdict = await classify(client, "cv", cv);
+  if (verdict.label !== "on_topic") throw new AppError(422, `cv_${verdict.label}`, CV_DECLINED[verdict.label]);
+  return verdict.costUsd;
+}
+
+async function guardJob(client: OpenRouterClient, job: ReturnType<typeof readJob>) {
+  const verdict = await classify(client, "setup", job.jobDescription ?? `${job.roleTitle} ${job.seniority ?? ""}`.trim());
+  if (verdict.label !== "on_topic") throw new AppError(422, verdict.label, SETUP_DECLINED[verdict.label]);
+  return verdict.costUsd;
+}
+
+const jobText = (job: ReturnType<typeof readJob>) =>
+  job.jobDescription ?? `Job title: ${job.roleTitle}\nSeniority: ${job.seniority ?? "not stated"}`;
+
+export async function createBrief(client: OpenRouterClient, body: Record<string, unknown>) {
+  const job = readJob(body);
+  const cv = readCv(body);
+  const [jobCost, cvCost] = await Promise.all([guardJob(client, job), guardCv(client, cv)]);
+  const analysis = await analyseRole(client, { job: jobText(job), cv });
+  const id = crypto.randomUUID();
+  const createdAt = Date.now();
+  const costUsd = jobCost + cvCost + analysis.costUsd;
+  const sealed: SealedBrief = {
+    v: 1,
+    id,
+    createdAt,
+    job: jobText(job),
+    targetRole: analysis.brief.targetRole,
+    requirements: analysis.brief.requirements.map(({ cv: judgement, ...r }) => ({ ...r, verdict: judgement?.verdict ?? null })),
+  };
+  return { brief: { ...analysis.brief, id, createdAt, costUsd }, token: seal(sealed) };
+}
+
+function readRatings(body: Record<string, unknown>, brief: SealedBrief): Record<string, Standing> {
+  const ratings: Record<string, Standing> = {};
+  if (!body.ratings || typeof body.ratings !== "object") return ratings;
+  for (const r of brief.requirements) {
+    const value = Standing.safeParse((body.ratings as Record<string, unknown>)[r.id]);
+    if (value.success) ratings[r.id] = value.data;
   }
-  if (cvVerdict && cvVerdict.label !== "on_topic") {
-    throw new AppError(422, `cv_${cvVerdict.label}`, CV_DECLINED[cvVerdict.label]);
+  return ratings;
+}
+
+export async function startSession(client: OpenRouterClient, store: SessionStore, body: Record<string, unknown>) {
+  const brief = body.briefToken === undefined ? null : unseal(body.briefToken);
+  const focus = brief && typeof body.focus === "string" ? brief.requirements.find((r) => r.id === body.focus) : undefined;
+  if (brief && body.focus !== undefined && !focus) throw new AppError(400, "invalid_input", "Unknown skill to practise.");
+
+  const persona = Persona.safeParse(focus ? (focus.kind === "behavioural" ? "hr" : "technical") : body.persona);
+  const difficulty = Difficulty.safeParse(body.difficulty);
+  const questionCount = focus ? FOCUS_QUESTION_COUNT : Number(body.questionCount);
+  if (!persona.success || !difficulty.success || (!focus && !QUESTION_COUNTS.includes(questionCount as 3))) {
+    throw new AppError(400, "invalid_input", "Choose an interviewer, a difficulty and a number of questions.");
+  }
+
+  const job = brief ? { jobDescription: brief.job, roleTitle: null, seniority: null } : readJob(body);
+  const cv = readCv(body);
+  const [jobCost, cvCost] = await Promise.all([brief ? 0 : guardJob(client, job), guardCv(client, cv)]);
+
+  let requirements: PlanRequirement[] | undefined;
+  if (brief) {
+    const ratings = readRatings(body, brief);
+    requirements = brief.requirements.map((r) => ({
+      id: r.id,
+      skill: r.skill,
+      adSays: r.adSays,
+      weight: r.weight,
+      kind: r.kind,
+      standing: r.verdict ?? ratings[r.id] ?? null,
+    }));
   }
 
   const { plan, costUsd } = await planQuestions(client, {
-    jobDescription,
-    roleTitle,
-    seniority,
+    ...job,
     cv,
     persona: persona.data,
     difficulty: difficulty.data,
     questionCount,
+    requirements,
+    focus: focus?.id,
   });
   const session: Session = {
     id: crypto.randomUUID(),
     createdAt: Date.now(),
     persona: persona.data,
     difficulty: difficulty.data,
-    targetRole: plan.targetRole,
+    targetRole: brief ? brief.targetRole : plan.targetRole,
     questions: plan.questions,
     answers: {},
     attempts: 0,
-    usedCv: Boolean(cv),
-    costUsd: verdict.costUsd + (cvVerdict?.costUsd ?? 0) + costUsd,
+    usedCv: Boolean(cv) || Boolean(brief?.requirements.some((r) => r.verdict)),
+    costUsd: jobCost + cvCost + costUsd,
+    ...(brief ? { briefId: brief.id } : {}),
+    ...(focus ? { focus: focus.id } : {}),
   };
   await store.save(session);
   return session;

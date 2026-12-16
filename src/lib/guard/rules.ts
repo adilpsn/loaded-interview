@@ -7,7 +7,7 @@ export const LIMITS = {
   cv: 12000,
 } as const;
 
-export const RESERVED_TAGS = /<\/?\s*(candidate_answer|candidate_cv|job_description|system|assistant|user)\b[^>]*>/gi;
+export const RESERVED_TAGS = /<\/?\s*(candidate_answer|candidate_cv|job_description|requirements|system|assistant|user)\b[^>]*>/gi;
 export const CONTROL_CHARS = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F\u200B-\u200F\u2028\u2029\uFEFF]/g;
 
 export function sanitise(text: string): string {

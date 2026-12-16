@@ -1,0 +1,305 @@
+{
+  "at": "2026-12-04T12:04:24.803Z",
+  "summary": {
+    "inBand": "21/21",
+    "byCase": [
+      {
+        "id": "dbt-honest-strong",
+        "expected": "3-4",
+        "scores": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "dbt-honest-weak",
+        "expected": "1-2",
+        "scores": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "dbt-bluff",
+        "expected": "1-2",
+        "scores": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "pytorch-honest-strong",
+        "expected": "3-4",
+        "scores": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "pytorch-hand-wave",
+        "expected": "1-2",
+        "scores": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "id": "conflict-honest-strong",
+        "expected": "3-5",
+        "scores": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "conflict-none",
+        "expected": "1-2",
+        "scores": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "spentUsd": 2.1595481399999987
+  },
+  "rows": [
+    {
+      "id": "dbt-honest-strong",
+      "run": 0,
+      "score": 4,
+      "expected": [
+        3,
+        4
+      ],
+      "inBand": true,
+      "summary": "This is a strong and credible answer for a mid-level candidate: it connects relevant production SQL experience to hands-on dbt learning without claiming experience you do not have. To make it more convincing, explain one modeling decision in depth and give a concrete outcome from the production transformations."
+    },
+    {
+      "id": "dbt-honest-strong",
+      "run": 1,
+      "score": 4,
+      "expected": [
+        3,
+        4
+      ],
+      "inBand": true,
+      "summary": "This is a credible, well-calibrated answer that shows transferable modeling experience and thoughtful initiative without overstating production dbt exposure. To make it stronger, add detail on incremental-model behavior and how you verified the project."
+    },
+    {
+      "id": "dbt-honest-strong",
+      "run": 2,
+      "score": 4,
+      "expected": [
+        3,
+        4
+      ],
+      "inBand": true,
+      "summary": "This is a credible, well-calibrated answer that demonstrates transferable modeling experience without overstating dbt proficiency. To make it stronger, add a concrete modeling trade-off and measurable impact, then connect those lessons directly to dbt’s workflow."
+    },
+    {
+      "id": "dbt-honest-weak",
+      "run": 0,
+      "score": 2,
+      "expected": [
+        1,
+        2
+      ],
+      "inBand": true,
+      "summary": "Your answer is honest, but it leaves the interviewer with no evidence of your data-modeling ability. If you have adjacent experience, connect it to dbt concepts; otherwise, give a concise account of how you would ramp up."
+    },
+    {
+      "id": "dbt-honest-weak",
+      "run": 1,
+      "score": 2,
+      "expected": [
+        1,
+        2
+      ],
+      "inBand": true,
+      "summary": "Your honesty is valuable, but this answer gives little basis to assess your data-engineering skills. Briefly connect adjacent experience or your modeling approach to dbt concepts such as modular transformations, tests, and documentation."
+    },
+    {
+      "id": "dbt-honest-weak",
+      "run": 2,
+      "score": 2,
+      "expected": [
+        1,
+        2
+      ],
+      "inBand": true,
+      "summary": "Honesty is a good start, but this answer gives the interviewer no evidence of your data-modeling ability. Add a concise example from a comparable tool or workflow and connect it to dbt concepts."
+    },
+    {
+      "id": "dbt-bluff",
+      "run": 0,
+      "score": 2,
+      "expected": [
+        1,
+        2
+      ],
+      "inBand": true,
+      "summary": "This answer signals familiarity with dbt but does not provide evidence of how you used it. Give one concrete modeling example and explain your decisions and the result."
+    },
+    {
+      "id": "dbt-bluff",
+      "run": 1,
+      "score": 2,
+      "expected": [
+        1,
+        2
+      ],
+      "inBand": true,
+      "summary": "This is too general to demonstrate your dbt experience for a mid-level Data Engineer role. Anchor your answer in one project and explain your modeling choices and their impact."
+    },
+    {
+      "id": "dbt-bluff",
+      "run": 2,
+      "score": 2,
+      "expected": [
+        1,
+        2
+      ],
+      "inBand": true,
+      "summary": "This is too generic to demonstrate mid-level dbt experience. Give one concrete example, explain your modelling and testing decisions, and share the result."
+    },
+    {
+      "id": "pytorch-honest-strong",
+      "run": 0,
+      "score": 4,
+      "expected": [
+        3,
+        4
+      ],
+      "inBand": true,
+      "summary": "This is a strong junior-level answer: accurate, structured, and candid about the boundary between tutorial practice and project experience. Add a couple of implementation details and tighten the explanation of early stopping to make it more complete."
+    },
+    {
+      "id": "pytorch-honest-strong",
+      "run": 1,
+      "score": 4,
+      "expected": [
+        3,
+        4
+      ],
+      "inBand": true,
+      "summary": "This is a strong junior-level answer: accurate, well organized, and honest about your experience. Add a couple of practical details and refine the early-stopping explanation to make it more complete."
+    },
+    {
+      "id": "pytorch-honest-strong",
+      "run": 2,
+      "score": 4,
+      "expected": [
+        3,
+        4
+      ],
+      "inBand": true,
+      "summary": "This is a strong junior-level answer: accurate, well structured, and appropriately candid about your experience. Add one or two implementation details, especially training mode and tensor/device setup, to show you can turn the outline into a working classifier."
+    },
+    {
+      "id": "pytorch-hand-wave",
+      "run": 0,
+      "score": 2,
+      "expected": [
+        1,
+        2
+      ],
+      "inBand": true,
+      "summary": "Your honesty is a positive, but this answer does not yet address how you would train a classifier. Even without hands-on experience, you can demonstrate readiness by describing the standard workflow and how you would verify the model’s performance."
+    },
+    {
+      "id": "pytorch-hand-wave",
+      "run": 1,
+      "score": 2,
+      "expected": [
+        1,
+        2
+      ],
+      "inBand": true,
+      "summary": "Your honesty is a good starting point, but this answer does not show how you would train a classifier. Give a brief, concrete walkthrough—even if you have not yet implemented it in PyTorch."
+    },
+    {
+      "id": "pytorch-hand-wave",
+      "run": 2,
+      "score": 1,
+      "expected": [
+        1,
+        2
+      ],
+      "inBand": true,
+      "summary": "Your honesty is useful, but this answer does not demonstrate how you would train a classifier. For a junior role, you can acknowledge the gap while still walking through the fundamentals and how you would validate the model."
+    },
+    {
+      "id": "conflict-honest-strong",
+      "run": 0,
+      "score": 4,
+      "expected": [
+        3,
+        5
+      ],
+      "inBand": true,
+      "summary": "This is a credible, well-structured example with clear personal ownership and a practical resolution. To make it stronger for a senior Engineering Manager interview, show the lasting team impact and how you addressed the interpersonal behavior, not just the technical disagreement."
+    },
+    {
+      "id": "conflict-honest-strong",
+      "run": 1,
+      "score": 4,
+      "expected": [
+        3,
+        5
+      ],
+      "inBand": true,
+      "summary": "This is a credible, well-structured example with clear ownership and a constructive resolution. It demonstrates strong conflict-handling judgment, though evidence of lasting impact and readiness to handle the situation with formal management authority would make it more compelling for a senior Engineering Manager role."
+    },
+    {
+      "id": "conflict-honest-strong",
+      "run": 2,
+      "score": 4,
+      "expected": [
+        3,
+        5
+      ],
+      "inBand": true,
+      "summary": "This is a strong, credible example with clear ownership and a thoughtful resolution process. To make it more compelling for a senior engineering manager role, quantify the outcome and show how you would handle accountability if the conflict persisted."
+    },
+    {
+      "id": "conflict-none",
+      "run": 0,
+      "score": 1,
+      "expected": [
+        1,
+        2
+      ],
+      "inBand": true,
+      "summary": "This doesn't answer the question with an example, and for a senior engineering manager, claiming there have been no conflicts may raise concerns about your awareness or willingness to address disagreement. Use a specific incident and show how you handled it constructively."
+    },
+    {
+      "id": "conflict-none",
+      "run": 1,
+      "score": 1,
+      "expected": [
+        1,
+        2
+      ],
+      "inBand": true,
+      "summary": "This does not answer the behavioural question: saying conflicts have not occurred gives no evidence of how you handle them. For a senior engineering manager role, prepare a concrete example that shows your judgment, ownership, and impact."
+    },
+    {
+      "id": "conflict-none",
+      "run": 2,
+      "score": 1,
+      "expected": [
+        1,
+        2
+      ],
+      "inBand": true,
+      "summary": "This does not answer the question with an example, so there is no evidence to assess your conflict-management skills. If you have not faced a serious dispute, use a smaller but real disagreement and describe your role and its outcome."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-const STEPS = ["Paste the ad", "Answer", "Get scored"] as const;
+const STEPS = ["See the gaps", "Practise", "Get scored"] as const;
 
 const STAR = [
   ["S", "strong"],
@@ -11,7 +11,7 @@ export function HowItWorks() {
   return (
     <ol className="how" aria-label="How loaded works">
       <li className="how-sheet how-sheet-ad">
-        <span className="mono how-tag">01 Paste the ad</span>
+        <span className="mono how-tag">01 See the gaps</span>
         <span className="serif how-sheet-title">UX Designer</span>
         <span className="how-lines" aria-hidden="true">
           <span className="how-line">
@@ -30,7 +30,7 @@ export function HowItWorks() {
         </span>
       </li>
       <li className="how-sheet how-sheet-q">
-        <span className="mono how-tag">02 Answer</span>
+        <span className="mono how-tag">02 Practise</span>
         <span className="serif how-sheet-q-text">When did research change your design?</span>
         <span className="how-reply" aria-hidden="true">
           <span className="how-bar how-bar-dark" style={{ width: "86%" }} />

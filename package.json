@@ -15,6 +15,9 @@
     "eval:score": "tsx evals/score.ts",
     "eval:guard": "tsx --env-file=.env.local evals/guard-check.ts",
     "eval:coach": "tsx --env-file=.env.local evals/coach-check.ts",
+    "eval:brief": "tsx --env-file=.env.local evals/brief-check.ts",
+    "eval:own-it": "tsx --env-file=.env.local evals/own-it-check.ts",
+    "eval:plan": "tsx --env-file=.env.local evals/plan-check.ts",
     "golden:validate": "tsx evals/golden/validate.ts"
   },
   "dependencies": {

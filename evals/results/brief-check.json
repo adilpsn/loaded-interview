@@ -1,0 +1,3698 @@
+{
+  "at": "2026-12-04T12:04:47.935Z",
+  "runs": 3,
+  "summary": {
+    "single": {
+      "analyses": 24,
+      "coverage": "118/126",
+      "exact": "99/118",
+      "kappa": 0.857,
+      "rawExact": "99/118",
+      "claimNotEarned": "1/18",
+      "overclaimShownForPartial": "3/34",
+      "missedEvidence": "4/100",
+      "inventedQuotes": "0/128",
+      "downgraded": 0,
+      "unmatched": 0,
+      "meanCostUsd": 0.00062,
+      "meanLatencyMs": 6693
+    },
+    "two_step": {
+      "analyses": 24,
+      "coverage": "109/126",
+      "exact": "79/109",
+      "kappa": 0.77,
+      "rawExact": "79/109",
+      "claimNotEarned": "0/18",
+      "overclaimShownForPartial": "0/29",
+      "missedEvidence": "6/91",
+      "inventedQuotes": "0/125",
+      "downgraded": 0,
+      "unmatched": 0,
+      "meanCostUsd": 0.00063,
+      "meanLatencyMs": 6868
+    }
+  },
+  "disagreements": [
+    {
+      "strategy": "single",
+      "run": 0,
+      "id": "ai-engineer-rag",
+      "key": "prompts",
+      "skill": "Prompt engineering",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Wrote and iterated on the prompts for our internal Slack Q&A bot used by 300 staff"
+      ]
+    },
+    {
+      "strategy": "single",
+      "run": 0,
+      "id": "ai-engineer-rag",
+      "key": "python",
+      "skill": "Python engineering",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Python (FastAPI, pandas), PostgreSQL, Docker"
+      ]
+    },
+    {
+      "strategy": "single",
+      "run": 0,
+      "id": "data-engineer",
+      "key": "warehouse",
+      "skill": "Snowflake and dbt",
+      "golden": "partial",
+      "raw": "not_shown",
+      "final": "not_shown",
+      "evidence": []
+    },
+    {
+      "strategy": "single",
+      "run": 0,
+      "id": "ml-intern",
+      "key": "communication",
+      "skill": "Communication",
+      "golden": "partial",
+      "raw": "shown",
+      "final": "shown",
+      "evidence": [
+        "presented findings to a panel of 4 professors",
+        "reported precision and recall"
+      ]
+    },
+    {
+      "strategy": "single",
+      "run": 0,
+      "id": "engineering-manager",
+      "key": "hiring",
+      "skill": "Hiring",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Interviewed 40+ candidates and redesigned our system design interview"
+      ]
+    },
+    {
+      "strategy": "single",
+      "run": 0,
+      "id": "sre",
+      "key": "observability",
+      "skill": "Observability",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Set up Prometheus and Grafana dashboards and alerting"
+      ]
+    },
+    {
+      "strategy": "single",
+      "run": 0,
+      "id": "sre",
+      "key": "terraform",
+      "skill": "Terraform",
+      "golden": "partial",
+      "raw": "not_shown",
+      "final": "not_shown",
+      "evidence": []
+    },
+    {
+      "strategy": "single",
+      "run": 1,
+      "id": "ai-engineer-rag",
+      "key": "prompts",
+      "skill": "Prompt engineering",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Wrote and iterated on the prompts for our internal Slack Q&A bot used by 300 staff"
+      ]
+    },
+    {
+      "strategy": "single",
+      "run": 1,
+      "id": "ai-engineer-rag",
+      "key": "python",
+      "skill": "Python",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Python (FastAPI, pandas), PostgreSQL, Docker"
+      ]
+    },
+    {
+      "strategy": "single",
+      "run": 1,
+      "id": "data-engineer",
+      "key": "warehouse",
+      "skill": "Snowflake and dbt",
+      "golden": "partial",
+      "raw": "not_shown",
+      "final": "not_shown",
+      "evidence": []
+    },
+    {
+      "strategy": "single",
+      "run": 1,
+      "id": "ml-intern",
+      "key": "communication",
+      "skill": "Communication",
+      "golden": "partial",
+      "raw": "shown",
+      "final": "shown",
+      "evidence": [
+        "presented findings to a panel of 4 professors",
+        "reported precision and recall"
+      ]
+    },
+    {
+      "strategy": "single",
+      "run": 1,
+      "id": "engineering-manager",
+      "key": "hiring",
+      "skill": "Hiring",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Interviewed 40+ candidates and redesigned our system design interview"
+      ]
+    },
+    {
+      "strategy": "single",
+      "run": 1,
+      "id": "sre",
+      "key": "observability",
+      "skill": "Observability",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Set up Prometheus and Grafana dashboards and alerting"
+      ]
+    },
+    {
+      "strategy": "single",
+      "run": 2,
+      "id": "ai-engineer-rag",
+      "key": "prompts",
+      "skill": "Prompt engineering",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Wrote and iterated on the prompts for our internal Slack Q&A bot used by 300 staff"
+      ]
+    },
+    {
+      "strategy": "single",
+      "run": 2,
+      "id": "data-engineer",
+      "key": "warehouse",
+      "skill": "Snowflake and dbt",
+      "golden": "partial",
+      "raw": "not_shown",
+      "final": "not_shown",
+      "evidence": []
+    },
+    {
+      "strategy": "single",
+      "run": 2,
+      "id": "product-manager-fintech",
+      "key": "sql",
+      "skill": "SQL and analytics",
+      "golden": "not_shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Tools: Figma, Dovetail, Amplitude"
+      ]
+    },
+    {
+      "strategy": "single",
+      "run": 2,
+      "id": "ml-intern",
+      "key": "communication",
+      "skill": "Communication",
+      "golden": "partial",
+      "raw": "shown",
+      "final": "shown",
+      "evidence": [
+        "presented findings to a panel of 4 professors"
+      ]
+    },
+    {
+      "strategy": "single",
+      "run": 2,
+      "id": "engineering-manager",
+      "key": "hiring",
+      "skill": "Hiring",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Interviewed 40+ candidates",
+        "redesigned our system design interview"
+      ]
+    },
+    {
+      "strategy": "single",
+      "run": 2,
+      "id": "sre",
+      "key": "observability",
+      "skill": "Observability",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Set up Prometheus and Grafana dashboards and alerting"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "ai-engineer-rag",
+      "key": "communication",
+      "skill": "Stakeholder communication",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Led the cross-team rollout of the search service, presenting progress to clinical and product leads every fortnight"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "data-engineer",
+      "key": "warehouse",
+      "skill": "Snowflake and dbt",
+      "golden": "partial",
+      "raw": "not_shown",
+      "final": "not_shown",
+      "evidence": []
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "data-engineer",
+      "key": "quality",
+      "skill": "Data quality ownership",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Added data quality checks with Great Expectations and Slack alerts for the finance warehouse"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "product-manager-fintech",
+      "key": "alignment",
+      "skill": "Cross-functional alignment",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Facilitated launch reviews with engineering, legal and marketing"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "senior-frontend",
+      "key": "react",
+      "skill": "React and TypeScript",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Rebuilt checkout in React and TypeScript, raising conversion 4%"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "ml-intern",
+      "key": "python",
+      "skill": "Python",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "sentiment classifier in Python with TF-IDF and logistic regression"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "ml-intern",
+      "key": "ml-fundamentals",
+      "skill": "ML fundamentals",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "tuned with 5-fold cross-validation",
+        "reported precision and recall"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "engineering-manager",
+      "key": "hiring",
+      "skill": "Hiring",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Interviewed 40+ candidates and redesigned our system design interview"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "ai-engineer-rag",
+      "key": "prompts",
+      "skill": "Prompt engineering",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Wrote and iterated on the prompts for our internal Slack Q&A bot used by 300 staff"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "ai-engineer-rag",
+      "key": "communication",
+      "skill": "Stakeholder communication",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "presenting progress to clinical and product leads every fortnight"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "data-engineer",
+      "key": "warehouse",
+      "skill": "Data modeling",
+      "golden": "partial",
+      "raw": "not_shown",
+      "final": "not_shown",
+      "evidence": []
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "data-engineer",
+      "key": "quality",
+      "skill": "Data quality",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Added data quality checks with Great Expectations and Slack alerts for the finance warehouse"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "product-manager-fintech",
+      "key": "prioritisation",
+      "skill": "Prioritisation",
+      "golden": "partial",
+      "raw": "not_shown",
+      "final": "not_shown",
+      "evidence": []
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "product-manager-fintech",
+      "key": "alignment",
+      "skill": "Stakeholder management",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Facilitated launch reviews with engineering, legal and marketing"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "senior-frontend",
+      "key": "performance",
+      "skill": "Web performance",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Reduced JavaScript bundle size by 40% and improved LCP from 3.1s to 1.8s"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "ml-intern",
+      "key": "python",
+      "skill": "Python",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "sentiment classifier in Python with TF-IDF and logistic regression"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "ml-intern",
+      "key": "ml-fundamentals",
+      "skill": "ML fundamentals",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "tuned with 5-fold cross-validation",
+        "reported precision and recall"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "engineering-manager",
+      "key": "hiring",
+      "skill": "Hiring",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Interviewed 40+ candidates and redesigned our system design interview"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "sre",
+      "key": "kubernetes",
+      "skill": "Kubernetes on AWS",
+      "golden": "partial",
+      "raw": "not_shown",
+      "final": "not_shown",
+      "evidence": []
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "sre",
+      "key": "oncall",
+      "skill": "Incident response",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Primary on-call one week in four; wrote 25 incident postmortems"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "sre",
+      "key": "terraform",
+      "skill": "Terraform",
+      "golden": "partial",
+      "raw": "not_shown",
+      "final": "not_shown",
+      "evidence": []
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "sre",
+      "key": "observability",
+      "skill": "Observability",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Set up Prometheus and Grafana dashboards and alerting"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "ai-engineer-rag",
+      "key": "prompts",
+      "skill": "Prompt engineering",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Wrote and iterated on the prompts for our internal Slack Q&A bot used by 300 staff"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "ai-engineer-rag",
+      "key": "communication",
+      "skill": "Stakeholder communication",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "presenting progress to clinical and product leads every fortnight"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "data-engineer",
+      "key": "warehouse",
+      "skill": "Snowflake and dbt",
+      "golden": "partial",
+      "raw": "not_shown",
+      "final": "not_shown",
+      "evidence": []
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "data-engineer",
+      "key": "quality",
+      "skill": "Data quality ownership",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Added data quality checks with Great Expectations and Slack alerts for the finance warehouse"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "product-manager-fintech",
+      "key": "alignment",
+      "skill": "Cross-functional alignment",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Facilitated launch reviews with engineering, legal and marketing"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "senior-frontend",
+      "key": "react",
+      "skill": "React and TypeScript",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Rebuilt checkout in React and TypeScript, raising conversion 4%"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "senior-frontend",
+      "key": "performance",
+      "skill": "Web performance",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Reduced JavaScript bundle size by 40% and improved LCP from 3.1s to 1.8s"
+      ]
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "engineering-manager",
+      "key": "hiring",
+      "skill": "Hiring",
+      "golden": "shown",
+      "raw": "partial",
+      "final": "partial",
+      "evidence": [
+        "Interviewed 40+ candidates and redesigned our system design interview"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "strategy": "single",
+      "run": 0,
+      "id": "ai-engineer-rag",
+      "labels": 6,
+      "predicted": 6,
+      "pairs": [
+        {
+          "key": "retrieval",
+          "skill": "Retrieval (RAG)",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Built a semantic search service over 200k clinical notes using Elasticsearch and sentence embeddings"
+          ]
+        },
+        {
+          "key": "evaluation",
+          "skill": "LLM evaluation",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "prompts",
+          "skill": "Prompt engineering",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Wrote and iterated on the prompts for our internal Slack Q&A bot used by 300 staff"
+          ]
+        },
+        {
+          "key": "python",
+          "skill": "Python engineering",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Python (FastAPI, pandas), PostgreSQL, Docker"
+          ]
+        },
+        {
+          "key": "communication",
+          "skill": "Stakeholder communication",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Led the cross-team rollout of the search service, presenting progress to clinical and product leads every fortnight"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.000738,
+      "latencyMs": 8030.495167000001
+    },
+    {
+      "strategy": "single",
+      "run": 0,
+      "id": "data-engineer",
+      "labels": 6,
+      "predicted": 6,
+      "pairs": [
+        {
+          "key": "warehouse",
+          "skill": "Snowflake and dbt",
+          "golden": "partial",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "airflow",
+          "skill": "Airflow",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Wrote and maintained 60+ Airflow DAGs; cut failed runs by half"
+          ]
+        },
+        {
+          "key": "streaming",
+          "skill": "Kafka streaming",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Skills: SQL, Python, Airflow, Kafka, Docker, Git"
+          ]
+        },
+        {
+          "key": "quality",
+          "skill": "Data quality",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Added data quality checks with Great Expectations and Slack alerts for the finance warehouse"
+          ]
+        },
+        {
+          "key": "sql",
+          "skill": "SQL and Python",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed batch ETL in Python and PostgreSQL loading 40 million rows nightly",
+            "Skills: SQL, Python, Airflow, Kafka, Docker, Git"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 7,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006902,
+      "latencyMs": 7425.5705
+    },
+    {
+      "strategy": "single",
+      "run": 0,
+      "id": "product-manager-fintech",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "discovery",
+          "skill": "Customer discovery",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Ran 80+ customer interviews and usability tests",
+            "synthesised findings into opportunity maps for the product team"
+          ]
+        },
+        {
+          "key": "prioritisation",
+          "skill": "Prioritisation",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Co-owned the quarterly roadmap with the PM for the appointments area"
+          ]
+        },
+        {
+          "key": "sql",
+          "skill": "SQL",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "regulated",
+          "skill": "Regulated products",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Worked within HIPAA constraints with the legal team on consent flows"
+          ]
+        },
+        {
+          "key": "alignment",
+          "skill": "Cross-functional alignment",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Facilitated launch reviews with engineering, legal and marketing"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006059,
+      "latencyMs": 6498.8793749999995
+    },
+    {
+      "strategy": "single",
+      "run": 0,
+      "id": "senior-frontend",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "react",
+          "skill": "React and TypeScript",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Rebuilt checkout in React and TypeScript, raising conversion 4%"
+          ]
+        },
+        {
+          "key": "performance",
+          "skill": "Web performance",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Reduced JavaScript bundle size by 40% and improved LCP from 3.1s to 1.8s"
+          ]
+        },
+        {
+          "key": "a11y",
+          "skill": "Accessibility",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Skills: React, TypeScript, Next.js, Accessibility, Jest"
+          ]
+        },
+        {
+          "key": "design-system",
+          "skill": "Design systems",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Created and maintain our shared component library used by 5 teams"
+          ]
+        },
+        {
+          "key": "mentoring",
+          "skill": "Mentoring",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        }
+      ],
+      "stats": {
+        "quotes": 4,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0005959,
+      "latencyMs": 6256.873041
+    },
+    {
+      "strategy": "single",
+      "run": 0,
+      "id": "ml-intern",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "python",
+          "skill": "Python",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "sentiment classifier in Python",
+            "Python, NumPy, pandas, scikit-learn, Git"
+          ]
+        },
+        {
+          "key": "ml-fundamentals",
+          "skill": "ML fundamentals",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "tuned with 5-fold cross-validation",
+            "reported precision and recall"
+          ]
+        },
+        {
+          "key": "pytorch",
+          "skill": "PyTorch",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "communication",
+          "skill": "Communication",
+          "golden": "partial",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "presented findings to a panel of 4 professors",
+            "reported precision and recall"
+          ]
+        },
+        {
+          "key": "git",
+          "skill": "Git",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Python, NumPy, pandas, scikit-learn, Git"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 7,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0005767,
+      "latencyMs": 5941.5665
+    },
+    {
+      "strategy": "single",
+      "run": 0,
+      "id": "engineering-manager",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "people",
+          "skill": "Team leadership",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Tech lead for a team of 5; mentored 3 engineers to promotion"
+          ]
+        },
+        {
+          "key": "hiring",
+          "skill": "Hiring",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Interviewed 40+ candidates and redesigned our system design interview"
+          ]
+        },
+        {
+          "key": "delivery",
+          "skill": "Kubernetes migration",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Led the 9-month move from a monolith to services on Kubernetes, delivered on schedule"
+          ]
+        },
+        {
+          "key": "distributed",
+          "skill": "Distributed systems",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed a sharded event store handling 20k writes per second"
+          ]
+        },
+        {
+          "key": "conflict",
+          "skill": "Conflict management",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        }
+      ],
+      "stats": {
+        "quotes": 4,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006385,
+      "latencyMs": 6920.109667000001
+    },
+    {
+      "strategy": "single",
+      "run": 0,
+      "id": "sre",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "kubernetes",
+          "skill": "Kubernetes on AWS",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Containerised legacy services with Docker",
+            "Ran our workloads on Azure"
+          ]
+        },
+        {
+          "key": "oncall",
+          "skill": "Incident response",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Primary on-call one week in four; wrote 25 incident postmortems"
+          ]
+        },
+        {
+          "key": "observability",
+          "skill": "Observability",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Set up Prometheus and Grafana dashboards and alerting"
+          ]
+        },
+        {
+          "key": "terraform",
+          "skill": "Terraform",
+          "golden": "partial",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006015,
+      "latencyMs": 6616.2564170000005
+    },
+    {
+      "strategy": "single",
+      "run": 0,
+      "id": "data-analyst-pdf",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "tableau",
+          "skill": "Tableau dashboards",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Built 12 Tableau dash-",
+            "dash-"
+          ]
+        },
+        {
+          "key": "ab",
+          "skill": "A/B testing",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed and analysed A/B tests on checkout,",
+            "reporting lift and confidence intervals"
+          ]
+        },
+        {
+          "key": "python",
+          "skill": "Python analysis",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "presenting",
+          "skill": "Stakeholder communication",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Presented monthly insight decks to the"
+          ]
+        },
+        {
+          "key": "excel",
+          "skill": "Advanced Excel",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Advanced Excel: Power Query, pivot tables, VBA macros"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 6,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006676,
+      "latencyMs": 7395.375916
+    },
+    {
+      "strategy": "single",
+      "run": 1,
+      "id": "ai-engineer-rag",
+      "labels": 6,
+      "predicted": 6,
+      "pairs": [
+        {
+          "key": "retrieval",
+          "skill": "Retrieval (RAG)",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Built a semantic search service over 200k clinical notes using Elasticsearch and sentence embeddings"
+          ]
+        },
+        {
+          "key": "evaluation",
+          "skill": "LLM evaluation",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "prompts",
+          "skill": "Prompt engineering",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Wrote and iterated on the prompts for our internal Slack Q&A bot used by 300 staff"
+          ]
+        },
+        {
+          "key": "python",
+          "skill": "Python",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Python (FastAPI, pandas), PostgreSQL, Docker"
+          ]
+        },
+        {
+          "key": "communication",
+          "skill": "Stakeholder communication",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Led the cross-team rollout of the search service, presenting progress to clinical and product leads every fortnight"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0007275,
+      "latencyMs": 7618.4915
+    },
+    {
+      "strategy": "single",
+      "run": 1,
+      "id": "data-engineer",
+      "labels": 6,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "sql",
+          "skill": "SQL and Python",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed batch ETL in Python and PostgreSQL loading 40 million rows nightly",
+            "Skills: SQL, Python, Airflow, Kafka, Docker, Git"
+          ]
+        },
+        {
+          "key": "airflow",
+          "skill": "Airflow",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Wrote and maintained 60+ Airflow DAGs; cut failed runs by half"
+          ]
+        },
+        {
+          "key": "quality",
+          "skill": "Data quality",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Added data quality checks with Great Expectations and Slack alerts for the finance warehouse"
+          ]
+        },
+        {
+          "key": "warehouse",
+          "skill": "Snowflake and dbt",
+          "golden": "partial",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "streaming",
+          "skill": "Kafka streaming",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Skills: SQL, Python, Airflow, Kafka, Docker, Git"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006122,
+      "latencyMs": 6359.866666
+    },
+    {
+      "strategy": "single",
+      "run": 1,
+      "id": "product-manager-fintech",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "discovery",
+          "skill": "Customer discovery",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Ran 80+ customer interviews and usability tests",
+            "synthesised findings into opportunity maps for the product team"
+          ]
+        },
+        {
+          "key": "prioritisation",
+          "skill": "Product prioritisation",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Co-owned the quarterly roadmap with the PM for the appointments area",
+            "Worked within HIPAA constraints with the legal team on consent flows"
+          ]
+        },
+        {
+          "key": "sql",
+          "skill": "SQL and analytics",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "regulated",
+          "skill": "Regulated product work",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Worked within HIPAA constraints with the legal team on consent flows"
+          ]
+        },
+        {
+          "key": "alignment",
+          "skill": "Cross-functional alignment",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Facilitated launch reviews with engineering, legal and marketing"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 6,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006289,
+      "latencyMs": 6768.895959
+    },
+    {
+      "strategy": "single",
+      "run": 1,
+      "id": "senior-frontend",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "react",
+          "skill": "React and TypeScript",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Rebuilt checkout in React and TypeScript, raising conversion 4%"
+          ]
+        },
+        {
+          "key": "performance",
+          "skill": "Web performance",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Reduced JavaScript bundle size by 40% and improved LCP from 3.1s to 1.8s"
+          ]
+        },
+        {
+          "key": "design-system",
+          "skill": "Design systems",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Created and maintain our shared component library used by 5 teams"
+          ]
+        },
+        {
+          "key": "a11y",
+          "skill": "Accessibility",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Skills: React, TypeScript, Next.js, Accessibility, Jest"
+          ]
+        },
+        {
+          "key": "mentoring",
+          "skill": "Mentoring",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        }
+      ],
+      "stats": {
+        "quotes": 4,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006019,
+      "latencyMs": 6472.1025
+    },
+    {
+      "strategy": "single",
+      "run": 1,
+      "id": "ml-intern",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "python",
+          "skill": "Python",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "sentiment classifier in Python with TF-IDF and logistic regression",
+            "Python, NumPy, pandas, scikit-learn, Git"
+          ]
+        },
+        {
+          "key": "ml-fundamentals",
+          "skill": "ML fundamentals",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "tuned with 5-fold cross-validation",
+            "reported precision and recall"
+          ]
+        },
+        {
+          "key": "pytorch",
+          "skill": "PyTorch",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "communication",
+          "skill": "Communication",
+          "golden": "partial",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "presented findings to a panel of 4 professors",
+            "reported precision and recall"
+          ]
+        },
+        {
+          "key": "git",
+          "skill": "Git",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Python, NumPy, pandas, scikit-learn, Git"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 7,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006452,
+      "latencyMs": 6788.1329160000005
+    },
+    {
+      "strategy": "single",
+      "run": 1,
+      "id": "engineering-manager",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "people",
+          "skill": "People leadership",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Tech lead for a team of 5; mentored 3 engineers to promotion"
+          ]
+        },
+        {
+          "key": "delivery",
+          "skill": "Kubernetes migration",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Led the 9-month move from a monolith to services on Kubernetes, delivered on schedule"
+          ]
+        },
+        {
+          "key": "distributed",
+          "skill": "Distributed systems",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed a sharded event store handling 20k writes per second"
+          ]
+        },
+        {
+          "key": "hiring",
+          "skill": "Hiring",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Interviewed 40+ candidates and redesigned our system design interview"
+          ]
+        },
+        {
+          "key": "conflict",
+          "skill": "Conflict management",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        }
+      ],
+      "stats": {
+        "quotes": 4,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006485,
+      "latencyMs": 7218.29825
+    },
+    {
+      "strategy": "single",
+      "run": 1,
+      "id": "sre",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "kubernetes",
+          "skill": "Kubernetes on AWS",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Containerised legacy services with Docker",
+            "Ran our workloads on Azure"
+          ]
+        },
+        {
+          "key": "terraform",
+          "skill": "Terraform",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Automated server configuration for 300 VMs with Ansible"
+          ]
+        },
+        {
+          "key": "oncall",
+          "skill": "Incident response",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Primary on-call one week in four; wrote 25 incident postmortems"
+          ]
+        },
+        {
+          "key": "observability",
+          "skill": "Observability",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Set up Prometheus and Grafana dashboards and alerting"
+          ]
+        },
+        {
+          "key": "aws",
+          "skill": "Production operations",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Ran our workloads on Azure",
+            "Primary on-call one week in four; wrote 25 incident postmortems"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 7,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.000496,
+      "latencyMs": 5501.988042
+    },
+    {
+      "strategy": "single",
+      "run": 1,
+      "id": "data-analyst-pdf",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "ab",
+          "skill": "A/B testing",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed and analysed A/B tests on checkout,"
+          ]
+        },
+        {
+          "key": "tableau",
+          "skill": "Tableau dashboards",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Built 12 Tableau"
+          ]
+        },
+        {
+          "key": "presenting",
+          "skill": "Insight presentation",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Presented monthly insight decks to the market-"
+          ]
+        },
+        {
+          "key": "python",
+          "skill": "Python analysis",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "excel",
+          "skill": "Advanced Excel",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Advanced Excel: Power Query, pivot tables, VBA macros"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 4,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006696,
+      "latencyMs": 7561.1459159999995
+    },
+    {
+      "strategy": "single",
+      "run": 2,
+      "id": "ai-engineer-rag",
+      "labels": 6,
+      "predicted": 6,
+      "pairs": [
+        {
+          "key": "retrieval",
+          "skill": "Retrieval (RAG)",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Built a semantic search service over 200k clinical notes using Elasticsearch and sentence embeddings"
+          ]
+        },
+        {
+          "key": "evaluation",
+          "skill": "Evaluation",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "prompts",
+          "skill": "Prompt engineering",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Wrote and iterated on the prompts for our internal Slack Q&A bot used by 300 staff"
+          ]
+        },
+        {
+          "key": "python",
+          "skill": "Python engineering",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Python (FastAPI, pandas), PostgreSQL, Docker"
+          ]
+        },
+        {
+          "key": "communication",
+          "skill": "Stakeholder communication",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Led the cross-team rollout of the search service, presenting progress to clinical and product leads every fortnight"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0005835,
+      "latencyMs": 6423.098167
+    },
+    {
+      "strategy": "single",
+      "run": 2,
+      "id": "data-engineer",
+      "labels": 6,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "sql",
+          "skill": "SQL and Python",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed batch ETL in Python and PostgreSQL loading 40 million rows nightly",
+            "Skills: SQL, Python, Airflow, Kafka, Docker, Git"
+          ]
+        },
+        {
+          "key": "airflow",
+          "skill": "Airflow",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Wrote and maintained 60+ Airflow DAGs; cut failed runs by half"
+          ]
+        },
+        {
+          "key": "quality",
+          "skill": "Data quality",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Added data quality checks with Great Expectations and Slack alerts for the finance warehouse"
+          ]
+        },
+        {
+          "key": "warehouse",
+          "skill": "Snowflake and dbt",
+          "golden": "partial",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "streaming",
+          "skill": "Kafka streaming",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Skills: SQL, Python, Airflow, Kafka, Docker, Git"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006107,
+      "latencyMs": 6582.785
+    },
+    {
+      "strategy": "single",
+      "run": 2,
+      "id": "product-manager-fintech",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "discovery",
+          "skill": "Customer discovery",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Ran 80+ customer interviews and usability tests; synthesised findings into opportunity maps for the product team"
+          ]
+        },
+        {
+          "key": "prioritisation",
+          "skill": "Product prioritisation",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Co-owned the quarterly roadmap with the PM for the appointments area",
+            "synthesised findings into opportunity maps for the product team"
+          ]
+        },
+        {
+          "key": "regulated",
+          "skill": "Regulated products",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Worked within HIPAA constraints with the legal team on consent flows"
+          ]
+        },
+        {
+          "key": "sql",
+          "skill": "SQL and analytics",
+          "golden": "not_shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Tools: Figma, Dovetail, Amplitude"
+          ]
+        },
+        {
+          "key": "alignment",
+          "skill": "Cross-functional alignment",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Facilitated launch reviews with engineering, legal and marketing"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 6,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006294,
+      "latencyMs": 6521.655583
+    },
+    {
+      "strategy": "single",
+      "run": 2,
+      "id": "senior-frontend",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "react",
+          "skill": "React and TypeScript",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Rebuilt checkout in React and TypeScript, raising conversion 4%"
+          ]
+        },
+        {
+          "key": "performance",
+          "skill": "Web performance",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Reduced JavaScript bundle size by 40% and improved LCP from 3.1s to 1.8s"
+          ]
+        },
+        {
+          "key": "a11y",
+          "skill": "Accessibility",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Skills: React, TypeScript, Next.js, Accessibility, Jest"
+          ]
+        },
+        {
+          "key": "design-system",
+          "skill": "Design systems",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Created and maintain our shared component library used by 5 teams"
+          ]
+        },
+        {
+          "key": "mentoring",
+          "skill": "Mentoring",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        }
+      ],
+      "stats": {
+        "quotes": 4,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006419,
+      "latencyMs": 6980.216542
+    },
+    {
+      "strategy": "single",
+      "run": 2,
+      "id": "ml-intern",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "python",
+          "skill": "Python",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "sentiment classifier in Python with TF-IDF and logistic regression",
+            "Python, NumPy, pandas, scikit-learn, Git"
+          ]
+        },
+        {
+          "key": "ml-fundamentals",
+          "skill": "ML fundamentals",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "tuned with 5-fold cross-validation",
+            "reported precision and recall"
+          ]
+        },
+        {
+          "key": "pytorch",
+          "skill": "PyTorch",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "communication",
+          "skill": "Communication",
+          "golden": "partial",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "presented findings to a panel of 4 professors"
+          ]
+        },
+        {
+          "key": "git",
+          "skill": "Git",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Python, NumPy, pandas, scikit-learn, Git"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 6,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0004642,
+      "latencyMs": 5819.494875
+    },
+    {
+      "strategy": "single",
+      "run": 2,
+      "id": "engineering-manager",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "people",
+          "skill": "Team leadership",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Tech lead for a team of 5",
+            "mentored 3 engineers to promotion"
+          ]
+        },
+        {
+          "key": "hiring",
+          "skill": "Hiring",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Interviewed 40+ candidates",
+            "redesigned our system design interview"
+          ]
+        },
+        {
+          "key": "delivery",
+          "skill": "Kubernetes migration",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Led the 9-month move from a monolith to services on Kubernetes, delivered on schedule"
+          ]
+        },
+        {
+          "key": "distributed",
+          "skill": "Distributed systems",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed a sharded event store handling 20k writes per second"
+          ]
+        },
+        {
+          "key": "conflict",
+          "skill": "Conflict management",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        }
+      ],
+      "stats": {
+        "quotes": 6,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.000598,
+      "latencyMs": 6415.742666
+    },
+    {
+      "strategy": "single",
+      "run": 2,
+      "id": "sre",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "kubernetes",
+          "skill": "Kubernetes on AWS",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Containerised legacy services with Docker",
+            "Ran our workloads on Azure"
+          ]
+        },
+        {
+          "key": "terraform",
+          "skill": "Terraform",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Automated server configuration for 300 VMs with Ansible"
+          ]
+        },
+        {
+          "key": "oncall",
+          "skill": "Incident response",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Primary on-call one week in four; wrote 25 incident postmortems"
+          ]
+        },
+        {
+          "key": "observability",
+          "skill": "Observability",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Set up Prometheus and Grafana dashboards and alerting"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0005765,
+      "latencyMs": 6246.89675
+    },
+    {
+      "strategy": "single",
+      "run": 2,
+      "id": "data-analyst-pdf",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "tableau",
+          "skill": "Tableau dashboards",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Built 12 Tableau dash-boards for the e-commerce team"
+          ]
+        },
+        {
+          "key": "ab",
+          "skill": "A/B testing",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed and analysed A/B tests on checkout,",
+            "reporting lift and confidence intervals"
+          ]
+        },
+        {
+          "key": "presenting",
+          "skill": "Marketing insights",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Presented monthly insight decks to the market-",
+            "ing director"
+          ]
+        },
+        {
+          "key": "python",
+          "skill": "Python analysis",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "excel",
+          "skill": "Advanced Excel",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Advanced Excel: Power Query, pivot tables, VBA macros"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 6,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0005711,
+      "latencyMs": 6268.052667000001
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "ai-engineer-rag",
+      "labels": 6,
+      "predicted": 6,
+      "pairs": [
+        {
+          "key": "retrieval",
+          "skill": "Retrieval (RAG)",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Built a semantic search service over 200k clinical notes using Elasticsearch and sentence embeddings"
+          ]
+        },
+        {
+          "key": "evaluation",
+          "skill": "Evaluation",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "prompts",
+          "skill": "Prompt engineering",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Wrote and iterated on the prompts for our internal Slack Q&A bot used by 300 staff"
+          ]
+        },
+        {
+          "key": "python",
+          "skill": "Python",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Python (FastAPI, pandas), PostgreSQL, Docker"
+          ]
+        },
+        {
+          "key": "communication",
+          "skill": "Stakeholder communication",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Led the cross-team rollout of the search service, presenting progress to clinical and product leads every fortnight"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 6,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0007379999999999999,
+      "latencyMs": 7866.458040999999
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "data-engineer",
+      "labels": 6,
+      "predicted": 6,
+      "pairs": [
+        {
+          "key": "sql",
+          "skill": "SQL and Python",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed batch ETL in Python and PostgreSQL loading 40 million rows nightly",
+            "Skills: SQL, Python, Airflow, Kafka, Docker, Git"
+          ]
+        },
+        {
+          "key": "warehouse",
+          "skill": "Snowflake and dbt",
+          "golden": "partial",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "airflow",
+          "skill": "Airflow orchestration",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Wrote and maintained 60+ Airflow DAGs; cut failed runs by half"
+          ]
+        },
+        {
+          "key": "streaming",
+          "skill": "Kafka streaming",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Skills: SQL, Python, Airflow, Kafka, Docker, Git"
+          ]
+        },
+        {
+          "key": "quality",
+          "skill": "Data quality ownership",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Added data quality checks with Great Expectations and Slack alerts for the finance warehouse"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 6,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006575,
+      "latencyMs": 7291.384958000001
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "product-manager-fintech",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "discovery",
+          "skill": "Customer discovery",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Ran 80+ customer interviews and usability tests"
+          ]
+        },
+        {
+          "key": "prioritisation",
+          "skill": "Roadmap prioritisation",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "synthesised findings into opportunity maps for the product team",
+            "Co-owned the quarterly roadmap with the PM for the appointments area"
+          ]
+        },
+        {
+          "key": "regulated",
+          "skill": "Regulatory judgement",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Worked within HIPAA constraints with the legal team on consent flows"
+          ]
+        },
+        {
+          "key": "sql",
+          "skill": "SQL and analytics",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "alignment",
+          "skill": "Cross-functional alignment",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Facilitated launch reviews with engineering, legal and marketing"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0005928999999999999,
+      "latencyMs": 6447.3050410000005
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "senior-frontend",
+      "labels": 5,
+      "predicted": 6,
+      "pairs": [
+        {
+          "key": "react",
+          "skill": "React and TypeScript",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Rebuilt checkout in React and TypeScript, raising conversion 4%"
+          ]
+        },
+        {
+          "key": "performance",
+          "skill": "Web performance",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Reduced JavaScript bundle size by 40% and improved LCP from 3.1s to 1.8s"
+          ]
+        },
+        {
+          "key": "a11y",
+          "skill": "Accessibility",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Skills: React, TypeScript, Next.js, Accessibility, Jest"
+          ]
+        },
+        {
+          "key": "design-system",
+          "skill": "Design systems",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Created and maintain our shared component library used by 5 teams"
+          ]
+        },
+        {
+          "key": "mentoring",
+          "skill": "Mentoring",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        }
+      ],
+      "stats": {
+        "quotes": 6,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0007241999999999999,
+      "latencyMs": 8176.71725
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "ml-intern",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "python",
+          "skill": "Python",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "sentiment classifier in Python with TF-IDF and logistic regression"
+          ]
+        },
+        {
+          "key": "ml-fundamentals",
+          "skill": "ML fundamentals",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "tuned with 5-fold cross-validation",
+            "reported precision and recall"
+          ]
+        },
+        {
+          "key": "pytorch",
+          "skill": "PyTorch",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "communication",
+          "skill": "Communication",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "presented findings to a panel of 4 professors"
+          ]
+        },
+        {
+          "key": "git",
+          "skill": "Git",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Skills: Python, NumPy, pandas, scikit-learn, Git"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0004905,
+      "latencyMs": 5722.157792
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "engineering-manager",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "people",
+          "skill": "Team leadership",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Tech lead for a team of 5; mentored 3 engineers to promotion"
+          ]
+        },
+        {
+          "key": "delivery",
+          "skill": "Kubernetes migration",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Led the 9-month move from a monolith to services on Kubernetes, delivered on schedule"
+          ]
+        },
+        {
+          "key": "distributed",
+          "skill": "Distributed systems",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed a sharded event store handling 20k writes per second"
+          ]
+        },
+        {
+          "key": "hiring",
+          "skill": "Hiring",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Interviewed 40+ candidates and redesigned our system design interview"
+          ]
+        },
+        {
+          "key": "conflict",
+          "skill": "Conflict management",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        }
+      ],
+      "stats": {
+        "quotes": 4,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0005876,
+      "latencyMs": 6476.209583
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "sre",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [],
+      "stats": {
+        "quotes": 3,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.00062,
+      "latencyMs": 6730.377292
+    },
+    {
+      "strategy": "two_step",
+      "run": 0,
+      "id": "data-analyst-pdf",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "ab",
+          "skill": "A/B testing",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed and analysed A/B tests on checkout,",
+            "reporting lift and confidence intervals"
+          ]
+        },
+        {
+          "key": "presenting",
+          "skill": "Marketing insights",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Presented monthly insight decks to the market-",
+            "ing director"
+          ]
+        },
+        {
+          "key": "tableau",
+          "skill": "Tableau",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Built 12 Tableau dash-",
+            "boards for the e-commerce team"
+          ]
+        },
+        {
+          "key": "python",
+          "skill": "Python analysis",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "excel",
+          "skill": "Advanced Excel",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Advanced Excel: Power Query, pivot tables, VBA macros"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 7,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0005508,
+      "latencyMs": 6019.6552489999995
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "ai-engineer-rag",
+      "labels": 6,
+      "predicted": 6,
+      "pairs": [
+        {
+          "key": "retrieval",
+          "skill": "Retrieval (RAG)",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Built a semantic search service over 200k clinical notes using Elasticsearch and sentence embeddings"
+          ]
+        },
+        {
+          "key": "evaluation",
+          "skill": "Offline evaluation",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "prompts",
+          "skill": "Prompt engineering",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Wrote and iterated on the prompts for our internal Slack Q&A bot used by 300 staff"
+          ]
+        },
+        {
+          "key": "python",
+          "skill": "Python engineering",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Python (FastAPI, pandas)"
+          ]
+        },
+        {
+          "key": "communication",
+          "skill": "Stakeholder communication",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "presenting progress to clinical and product leads every fortnight"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 6,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0007057000000000001,
+      "latencyMs": 7317.083458
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "data-engineer",
+      "labels": 6,
+      "predicted": 6,
+      "pairs": [
+        {
+          "key": "sql",
+          "skill": "SQL and Python",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed batch ETL in Python and PostgreSQL loading 40 million rows nightly",
+            "Skills: SQL, Python, Airflow, Kafka, Docker, Git"
+          ]
+        },
+        {
+          "key": "warehouse",
+          "skill": "Data modeling",
+          "golden": "partial",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "airflow",
+          "skill": "Pipeline orchestration",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Wrote and maintained 60+ Airflow DAGs; cut failed runs by half"
+          ]
+        },
+        {
+          "key": "streaming",
+          "skill": "Streaming ingestion",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Skills: SQL, Python, Airflow, Kafka, Docker, Git"
+          ]
+        },
+        {
+          "key": "quality",
+          "skill": "Data quality",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Added data quality checks with Great Expectations and Slack alerts for the finance warehouse"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 6,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006562,
+      "latencyMs": 7194.623291999999
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "product-manager-fintech",
+      "labels": 5,
+      "predicted": 6,
+      "pairs": [
+        {
+          "key": "discovery",
+          "skill": "Customer discovery",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Ran 80+ customer interviews and usability tests"
+          ]
+        },
+        {
+          "key": "prioritisation",
+          "skill": "Prioritisation",
+          "golden": "partial",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "sql",
+          "skill": "SQL and analytics",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "regulated",
+          "skill": "Regulatory judgement",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Worked within HIPAA constraints with the legal team on consent flows"
+          ]
+        },
+        {
+          "key": "alignment",
+          "skill": "Stakeholder management",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Facilitated launch reviews with engineering, legal and marketing"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006405,
+      "latencyMs": 6848.194750000001
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "senior-frontend",
+      "labels": 5,
+      "predicted": 6,
+      "pairs": [
+        {
+          "key": "react",
+          "skill": "React and TypeScript",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Rebuilt checkout in React and TypeScript, raising conversion 4%"
+          ]
+        },
+        {
+          "key": "performance",
+          "skill": "Web performance",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Reduced JavaScript bundle size by 40% and improved LCP from 3.1s to 1.8s"
+          ]
+        },
+        {
+          "key": "a11y",
+          "skill": "Accessibility",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Skills: React, TypeScript, Next.js, Accessibility, Jest"
+          ]
+        },
+        {
+          "key": "design-system",
+          "skill": "Design systems",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Created and maintain our shared component library used by 5 teams"
+          ]
+        },
+        {
+          "key": "mentoring",
+          "skill": "Mentoring",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006589,
+      "latencyMs": 6880.596207999999
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "ml-intern",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "python",
+          "skill": "Python",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "sentiment classifier in Python with TF-IDF and logistic regression"
+          ]
+        },
+        {
+          "key": "ml-fundamentals",
+          "skill": "ML fundamentals",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "tuned with 5-fold cross-validation",
+            "reported precision and recall"
+          ]
+        },
+        {
+          "key": "pytorch",
+          "skill": "PyTorch",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "communication",
+          "skill": "Communication",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "presented findings to a panel of 4 professors"
+          ]
+        },
+        {
+          "key": "git",
+          "skill": "Git",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Skills: Python, NumPy, pandas, scikit-learn, Git"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0005725,
+      "latencyMs": 6114.8084579999995
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "engineering-manager",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "people",
+          "skill": "Team leadership",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Tech lead for a team of 5; mentored 3 engineers to promotion"
+          ]
+        },
+        {
+          "key": "delivery",
+          "skill": "Kubernetes migration",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Led the 9-month move from a monolith to services on Kubernetes, delivered on schedule"
+          ]
+        },
+        {
+          "key": "distributed",
+          "skill": "Distributed systems",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed a sharded event store handling 20k writes per second"
+          ]
+        },
+        {
+          "key": "hiring",
+          "skill": "Hiring",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Interviewed 40+ candidates and redesigned our system design interview"
+          ]
+        },
+        {
+          "key": "conflict",
+          "skill": "Conflict management",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        }
+      ],
+      "stats": {
+        "quotes": 4,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0005891,
+      "latencyMs": 6484.516041999999
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "sre",
+      "labels": 5,
+      "predicted": 6,
+      "pairs": [
+        {
+          "key": "kubernetes",
+          "skill": "Kubernetes on AWS",
+          "golden": "partial",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "oncall",
+          "skill": "Incident response",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Primary on-call one week in four; wrote 25 incident postmortems"
+          ]
+        },
+        {
+          "key": "terraform",
+          "skill": "Terraform",
+          "golden": "partial",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "observability",
+          "skill": "Observability",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Set up Prometheus and Grafana dashboards and alerting"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 3,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006134,
+      "latencyMs": 6664.49
+    },
+    {
+      "strategy": "two_step",
+      "run": 1,
+      "id": "data-analyst-pdf",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "ab",
+          "skill": "A/B testing",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed and analysed A/B tests on checkout,",
+            "reporting lift and confidence intervals"
+          ]
+        },
+        {
+          "key": "presenting",
+          "skill": "Marketing insights",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Presented monthly insight decks to the market-",
+            "ing director"
+          ]
+        },
+        {
+          "key": "tableau",
+          "skill": "Tableau dashboards",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Built 12 Tableau dash-",
+            "boards for the e-commerce team"
+          ]
+        },
+        {
+          "key": "python",
+          "skill": "Python analysis",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "excel",
+          "skill": "Advanced Excel",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Advanced Excel: Power Query, pivot tables, VBA macros"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 7,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006254,
+      "latencyMs": 7213.017167
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "ai-engineer-rag",
+      "labels": 6,
+      "predicted": 6,
+      "pairs": [
+        {
+          "key": "retrieval",
+          "skill": "Retrieval (RAG)",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Built a semantic search service over 200k clinical notes using Elasticsearch and sentence embeddings"
+          ]
+        },
+        {
+          "key": "evaluation",
+          "skill": "LLM evaluation",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "prompts",
+          "skill": "Prompt engineering",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Wrote and iterated on the prompts for our internal Slack Q&A bot used by 300 staff"
+          ]
+        },
+        {
+          "key": "python",
+          "skill": "Python engineering",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Python (FastAPI, pandas), PostgreSQL, Docker"
+          ]
+        },
+        {
+          "key": "communication",
+          "skill": "Stakeholder communication",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "presenting progress to clinical and product leads every fortnight"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 6,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0007213,
+      "latencyMs": 7876.187167
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "data-engineer",
+      "labels": 6,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "sql",
+          "skill": "SQL and Python",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed batch ETL in Python and PostgreSQL loading 40 million rows nightly",
+            "Skills: SQL, Python, Airflow, Kafka, Docker, Git"
+          ]
+        },
+        {
+          "key": "warehouse",
+          "skill": "Snowflake and dbt",
+          "golden": "partial",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "airflow",
+          "skill": "Pipeline orchestration",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Wrote and maintained 60+ Airflow DAGs; cut failed runs by half"
+          ]
+        },
+        {
+          "key": "streaming",
+          "skill": "Kafka streaming",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Skills: SQL, Python, Airflow, Kafka, Docker, Git"
+          ]
+        },
+        {
+          "key": "quality",
+          "skill": "Data quality ownership",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Added data quality checks with Great Expectations and Slack alerts for the finance warehouse"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006041,
+      "latencyMs": 6523.8655420000005
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "product-manager-fintech",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "discovery",
+          "skill": "Customer discovery",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Ran 80+ customer interviews and usability tests; synthesised findings into opportunity maps for the product team",
+            "Co-owned the quarterly roadmap with the PM for the appointments area"
+          ]
+        },
+        {
+          "key": "prioritisation",
+          "skill": "Prioritisation",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Co-owned the quarterly roadmap with the PM for the appointments area"
+          ]
+        },
+        {
+          "key": "regulated",
+          "skill": "Regulatory judgment",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Worked within HIPAA constraints with the legal team on consent flows"
+          ]
+        },
+        {
+          "key": "sql",
+          "skill": "SQL and analytics",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "alignment",
+          "skill": "Cross-functional alignment",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Facilitated launch reviews with engineering, legal and marketing"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006078,
+      "latencyMs": 6708.591875
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "senior-frontend",
+      "labels": 5,
+      "predicted": 6,
+      "pairs": [
+        {
+          "key": "react",
+          "skill": "React and TypeScript",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Rebuilt checkout in React and TypeScript, raising conversion 4%"
+          ]
+        },
+        {
+          "key": "performance",
+          "skill": "Web performance",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Reduced JavaScript bundle size by 40% and improved LCP from 3.1s to 1.8s"
+          ]
+        },
+        {
+          "key": "a11y",
+          "skill": "Accessibility",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Skills: React, TypeScript, Next.js, Accessibility, Jest"
+          ]
+        },
+        {
+          "key": "design-system",
+          "skill": "Design systems",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Created and maintain our shared component library used by 5 teams"
+          ]
+        },
+        {
+          "key": "mentoring",
+          "skill": "Mentoring",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006717,
+      "latencyMs": 7862.129125
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "ml-intern",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "python",
+          "skill": "Python",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "sentiment classifier in Python with TF-IDF and logistic regression"
+          ]
+        },
+        {
+          "key": "ml-fundamentals",
+          "skill": "ML fundamentals",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "tuned with 5-fold cross-validation",
+            "reported precision and recall"
+          ]
+        },
+        {
+          "key": "pytorch",
+          "skill": "PyTorch",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "communication",
+          "skill": "Communication",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "presented findings to a panel of 4 professors"
+          ]
+        },
+        {
+          "key": "git",
+          "skill": "Git",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Skills: Python, NumPy, pandas, scikit-learn, Git"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0005625000000000001,
+      "latencyMs": 6338.093542
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "engineering-manager",
+      "labels": 5,
+      "predicted": 6,
+      "pairs": [
+        {
+          "key": "people",
+          "skill": "Team leadership",
+          "golden": "partial",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Tech lead for a team of 5; mentored 3 engineers to promotion"
+          ]
+        },
+        {
+          "key": "delivery",
+          "skill": "Kubernetes migration",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Led the 9-month move from a monolith to services on Kubernetes, delivered on schedule"
+          ]
+        },
+        {
+          "key": "distributed",
+          "skill": "Distributed systems",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed a sharded event store handling 20k writes per second"
+          ]
+        },
+        {
+          "key": "hiring",
+          "skill": "Hiring",
+          "golden": "shown",
+          "raw": "partial",
+          "final": "partial",
+          "evidence": [
+            "Interviewed 40+ candidates and redesigned our system design interview"
+          ]
+        },
+        {
+          "key": "conflict",
+          "skill": "Conflict management",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        }
+      ],
+      "stats": {
+        "quotes": 5,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006417,
+      "latencyMs": 6777.827667
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "sre",
+      "labels": 5,
+      "predicted": 6,
+      "pairs": [],
+      "stats": {
+        "quotes": 4,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0006271,
+      "latencyMs": 6699.688583
+    },
+    {
+      "strategy": "two_step",
+      "run": 2,
+      "id": "data-analyst-pdf",
+      "labels": 5,
+      "predicted": 5,
+      "pairs": [
+        {
+          "key": "ab",
+          "skill": "A/B testing",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Designed and analysed A/B tests on checkout,",
+            "reporting lift and confidence intervals"
+          ]
+        },
+        {
+          "key": "tableau",
+          "skill": "Tableau dashboards",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Built 12 Tableau dash-",
+            "boards for the e-commerce team"
+          ]
+        },
+        {
+          "key": "python",
+          "skill": "Python analysis",
+          "golden": "not_shown",
+          "raw": "not_shown",
+          "final": "not_shown",
+          "evidence": []
+        },
+        {
+          "key": "presenting",
+          "skill": "Insight communication",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Presented monthly insight decks to the market-",
+            "ing director"
+          ]
+        },
+        {
+          "key": "excel",
+          "skill": "Advanced Excel",
+          "golden": "shown",
+          "raw": "shown",
+          "final": "shown",
+          "evidence": [
+            "Advanced Excel: Power Query, pivot tables, VBA macros"
+          ]
+        }
+      ],
+      "stats": {
+        "quotes": 7,
+        "invented": 0,
+        "downgraded": 0,
+        "unmatched": 0
+      },
+      "costUsd": 0.0005884,
+      "latencyMs": 6601.738834000001
+    }
+  ]
+}

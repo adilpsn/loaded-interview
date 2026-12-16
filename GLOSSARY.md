@@ -29,8 +29,23 @@ A link to a published Job Description; the app extracts the Job Description from
 ## Preparation
 
 **Prep Brief**:
-The analysis of a Target Role: key skills, likely interview topics and questions for the candidate to ask the interviewer.
-_Avoid_: Study plan, report, analysis
+The analysis of a Target Role and where the Candidate stands against it: the Skills it tests, the Candidate's Standing on each, the Skills to practise first, likely interview stages and questions to ask the interviewer. It is kept in the Candidate's browser across Sessions. Also called Gap Lab while it is being built.
+_Avoid_: Study plan, report, analysis, gap report
+
+**Skill**:
+One thing the Target Role will test, with a weight (high, medium, light) for how much interview time it is likely to get.
+_Avoid_: Requirement (in UI copy), competency
+
+**Standing**:
+How far the Candidate's profile shows a Skill: shown, partial or not shown. It comes from the CV, backed by quotes from it, or, without a CV, from the Candidate's own Self-rating.
+_Avoid_: Score, grade, gap level
+
+**Self-rating**:
+A Standing the Candidate sets for themselves when there is no CV. Always shown as theirs, never as the app's judgement.
+
+**Practice Set**:
+A Mock Interview of three questions on one Skill, shaped by its Standing: depth for shown, bridging related experience for partial, an honest answer about the gap for not shown.
+_Avoid_: Drill, lab
 
 ## Interview
 

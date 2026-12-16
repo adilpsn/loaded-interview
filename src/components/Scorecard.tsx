@@ -10,7 +10,19 @@ const CRITERIA = [
 
 const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
 
-export function Scorecard({ session, onBack, onRestart }: { session: Session; onBack: () => void; onRestart: () => void }) {
+export function Scorecard({
+  session,
+  skills,
+  onBack,
+  onRestart,
+  onBrief,
+}: {
+  session: Session;
+  skills: Record<string, string>;
+  onBack: () => void;
+  onRestart: () => void;
+  onBrief?: () => void;
+}) {
   const records = session.questions.map((q, i) => ({ q, i, record: session.answers[i] }));
   const answered = records.filter((r) => r.record);
   const average = answered.length ? mean(answered.map((r) => r.record!.feedback.overallScore)) : null;
@@ -23,6 +35,15 @@ export function Scorecard({ session, onBack, onRestart }: { session: Session; on
         .flatMap((r) => r.record!.feedback.improvements.slice(0, 1)),
     ),
   ].slice(0, 3);
+  const bySkill = Object.entries(
+    answered.reduce<Record<string, number[]>>((groups, r) => {
+      const id = r.q.requirementId;
+      if (id && skills[id]) (groups[id] ??= []).push(r.record!.feedback.overallScore);
+      return groups;
+    }, {}),
+  )
+    .map(([id, scores]) => ({ id, skill: skills[id], avg: mean(scores), count: scores.length }))
+    .sort((a, b) => a.avg - b.avg);
 
   return (
     <main className="wrap" style={{ paddingBlock: "48px 96px", display: "flex", flexDirection: "column", gap: 32 }}>
@@ -69,6 +90,31 @@ export function Scorecard({ session, onBack, onRestart }: { session: Session; on
                   <li key={f}>{f}</li>
                 ))}
               </ol>
+            </section>
+          )}
+          {bySkill.length > 0 && (
+            <section className="card" style={{ padding: 28, display: "flex", flexDirection: "column", gap: 14 }}>
+              <h2 className="serif" style={{ margin: 0, fontSize: 24 }}>
+                By skill
+              </h2>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                {bySkill.map((s) => (
+                  <div key={s.id} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                    <span style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 15 }}>
+                      <span>{s.skill}</span>
+                      <span className="mono faint" style={{ whiteSpace: "nowrap" }}>
+                        {s.avg.toFixed(1)} / 5
+                      </span>
+                    </span>
+                    <span className="progress">
+                      <span style={{ width: `${(s.avg / 5) * 100}%` }} />
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <p className="faint" style={{ margin: 0, fontSize: 14 }}>
+                Saved to your prep brief, so each skill shows how your practice is going.
+              </p>
             </section>
           )}
           {stars.length > 0 && (
@@ -142,6 +188,7 @@ export function Scorecard({ session, onBack, onRestart }: { session: Session; on
               <div style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0, flex: "1 1 360px" }}>
                 <span className="label">
                   Question {i + 1}, {q.type}
+                  {q.requirementId && skills[q.requirementId] ? ` · ${skills[q.requirementId]}` : ""}
                 </span>
                 <span className="serif" style={{ fontSize: 19, lineHeight: 1.35 }}>
                   {q.question}
@@ -165,7 +212,12 @@ export function Scorecard({ session, onBack, onRestart }: { session: Session; on
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           {answered.length ? (
             <>
-              <button className="btn" type="button" onClick={onRestart}>
+              {onBrief && (
+                <button className="btn" type="button" onClick={onBrief}>
+                  Back to your prep brief
+                </button>
+              )}
+              <button className={onBrief ? "btn btn-ghost" : "btn"} type="button" onClick={onRestart}>
                 Practise another interview
               </button>
               <button className="btn btn-ghost" type="button" onClick={onBack}>

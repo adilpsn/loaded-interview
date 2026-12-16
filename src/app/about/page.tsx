@@ -653,7 +653,7 @@ export default function About() {
           </ul>
           <p className="about-aside muted">
             A job ad link is fetched only from public addresses, with every DNS answer and redirect checked. A CV is used to
-            plan the questions and is not stored.
+            build the prep brief and plan the questions, and is not stored on the server; quotes from it stay in your browser.
           </p>
         </section>
 

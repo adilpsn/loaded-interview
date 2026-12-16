@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { LogoMark, Wordmark } from "./Logo";
 
-export type Step = "setup" | "interview" | "scorecard";
-const STEPS: Array<{ id: Step; label: string }> = [
+export type Step = "setup" | "brief" | "interview" | "scorecard";
+const STEPS: Array<{ id: Step; label: string; short?: string }> = [
   { id: "setup", label: "Setup" },
+  { id: "brief", label: "Prep brief", short: "Brief" },
   { id: "interview", label: "Interview" },
   { id: "scorecard", label: "Scorecard" },
 ];
@@ -11,10 +12,11 @@ const STEPS: Array<{ id: Step; label: string }> = [
 type NavProps = {
   step: Step;
   hasSession: boolean;
+  hasBrief: boolean;
   onNavigate: (step: Step) => void;
 };
 
-export function Header({ step, hasSession, onNavigate }: NavProps) {
+export function Header({ step, hasSession, hasBrief, onNavigate }: NavProps) {
   return (
     <header className="wrap" style={{ paddingTop: 24 }}>
       <div className="header-bar">
@@ -22,7 +24,7 @@ export function Header({ step, hasSession, onNavigate }: NavProps) {
           <LogoMark />
           <Wordmark />
         </button>
-        <StepsNav step={step} hasSession={hasSession} onNavigate={onNavigate} />
+        <StepsNav step={step} hasSession={hasSession} hasBrief={hasBrief} onNavigate={onNavigate} />
         <Link href="/about" className="about-link">
           How it&apos;s built
         </Link>
@@ -31,24 +33,31 @@ export function Header({ step, hasSession, onNavigate }: NavProps) {
   );
 }
 
-export function StepsNav({ step, hasSession, onNavigate }: NavProps) {
+export function StepsNav({ step, hasSession, hasBrief, onNavigate }: NavProps) {
   return (
     <nav aria-label="Steps" className="steps-nav">
       <ol className="steps">
         {STEPS.map((s, i) => {
           const current = s.id === step;
-          const available = s.id === "setup" || hasSession;
+          const available = s.id === "setup" || (s.id === "brief" ? hasBrief : hasSession);
           return (
             <li key={s.id}>
               <button
                 type="button"
                 aria-current={current ? "step" : undefined}
                 disabled={!available}
-                title={available ? undefined : "Start an interview first"}
+                title={available ? undefined : s.id === "brief" ? "Build a prep brief first" : "Start an interview first"}
                 onClick={() => onNavigate(s.id)}
               >
                 <span className="mono step-num">{i + 1}</span>
-                {s.label}
+                {s.short ? (
+                  <>
+                    <span className="step-long">{s.label}</span>
+                    <span className="step-short">{s.short}</span>
+                  </>
+                ) : (
+                  s.label
+                )}
               </button>
             </li>
           );

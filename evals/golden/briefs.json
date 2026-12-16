@@ -1,0 +1,276 @@
+[
+  {
+    "id": "ai-engineer-rag",
+    "job": "AI Engineer, Northwind Labs (mid-level)\nWe're building a support assistant that answers customer questions from 50,000 help articles.\nYou will:\n- Build and improve retrieval pipelines (chunking, embeddings, reranking) for the assistant\n- Own offline evaluation: golden sets, LLM-as-judge, regression checks before every release\n- Write and version prompts for production\n- Work in Python for data and model code; our product is Next.js and TypeScript\n- Explain trade-offs to product managers and support leads\nRequirements: 3+ years software engineering, shipped at least one LLM feature to production.",
+    "cv": "Priya Raman, Backend Engineer\nLumen Health (2021-present)\n- Built a semantic search service over 200k clinical notes using Elasticsearch and sentence embeddings\n- Wrote and iterated on the prompts for our internal Slack Q&A bot used by 300 staff\n- Python (FastAPI, pandas), PostgreSQL, Docker\n- Led the cross-team rollout of the search service, presenting progress to clinical and product leads every fortnight\nBrightway (2019-2021) Frontend Developer: JavaScript, React\nEducation: BSc Computer Science",
+    "labels": [
+      {
+        "key": "retrieval",
+        "skill": "Retrieval pipelines (RAG)",
+        "verdict": "partial"
+      },
+      {
+        "key": "evaluation",
+        "skill": "LLM evaluation",
+        "verdict": "not_shown"
+      },
+      {
+        "key": "prompts",
+        "skill": "Prompt design",
+        "verdict": "shown"
+      },
+      {
+        "key": "python",
+        "skill": "Python",
+        "verdict": "shown"
+      },
+      {
+        "key": "typescript",
+        "skill": "TypeScript / Next.js",
+        "verdict": "partial"
+      },
+      {
+        "key": "communication",
+        "skill": "Explaining trade-offs to stakeholders",
+        "verdict": "shown"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "data-engineer",
+    "job": "Data Engineer, Fjord Payments\nJoin our data platform team.\n- Model data in Snowflake with dbt\n- Orchestrate pipelines with Airflow\n- Build streaming ingestion with Kafka\n- Own data quality: tests, alerting, incident follow-up\n- Strong SQL and Python",
+    "cv": "Tomas Novak, Data Engineer\nRetail Group (2020-2024)\n* Designed batch ETL in Python and PostgreSQL loading 40 million rows nightly\n* Wrote and maintained 60+ Airflow DAGs; cut failed runs by half\n* Added data quality checks with Great Expectations and Slack alerts for the finance warehouse\nSkills: SQL, Python, Airflow, Kafka, Docker, Git",
+    "labels": [
+      {
+        "key": "warehouse",
+        "skill": "Snowflake data modelling",
+        "verdict": "partial"
+      },
+      {
+        "key": "dbt",
+        "skill": "dbt",
+        "verdict": "not_shown"
+      },
+      {
+        "key": "airflow",
+        "skill": "Airflow orchestration",
+        "verdict": "shown"
+      },
+      {
+        "key": "streaming",
+        "skill": "Kafka streaming",
+        "verdict": "partial"
+      },
+      {
+        "key": "quality",
+        "skill": "Data quality",
+        "verdict": "shown"
+      },
+      {
+        "key": "sql",
+        "skill": "SQL and Python",
+        "verdict": "shown"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "product-manager-fintech",
+    "job": "Product Manager, Savings (Fintech)\n- Run discovery with customers and turn insight into a roadmap\n- Prioritise ruthlessly across a regulated product (FCA)\n- Use SQL to answer your own questions about customer behaviour\n- Align engineering, compliance and marketing behind launches",
+    "cv": "Lena Fischer, Senior UX Designer\nCareNow (health app, 2019-present)\n- Ran 80+ customer interviews and usability tests; synthesised findings into opportunity maps for the product team\n- Co-owned the quarterly roadmap with the PM for the appointments area\n- Worked within HIPAA constraints with the legal team on consent flows\n- Facilitated launch reviews with engineering, legal and marketing\nTools: Figma, Dovetail, Amplitude",
+    "labels": [
+      {
+        "key": "discovery",
+        "skill": "Customer discovery",
+        "verdict": "shown"
+      },
+      {
+        "key": "prioritisation",
+        "skill": "Roadmap prioritisation",
+        "verdict": "partial"
+      },
+      {
+        "key": "regulated",
+        "skill": "Regulated products",
+        "verdict": "partial"
+      },
+      {
+        "key": "sql",
+        "skill": "SQL",
+        "verdict": "not_shown"
+      },
+      {
+        "key": "alignment",
+        "skill": "Cross-functional alignment",
+        "verdict": "shown"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "senior-frontend",
+    "job": "Senior Frontend Engineer\n- React and TypeScript across a large product\n- Own web performance (Core Web Vitals)\n- Champion accessibility (WCAG 2.2 AA)\n- Grow our design system\n- Mentor mid-level engineers",
+    "cv": "Sam Okafor, Frontend Engineer, 6 years\nShoply (2020-present)\n- Rebuilt checkout in React and TypeScript, raising conversion 4%\n- Reduced JavaScript bundle size by 40% and improved LCP from 3.1s to 1.8s\n- Created and maintain our shared component library used by 5 teams\nSkills: React, TypeScript, Next.js, Accessibility, Jest",
+    "labels": [
+      {
+        "key": "react",
+        "skill": "React and TypeScript",
+        "verdict": "shown"
+      },
+      {
+        "key": "performance",
+        "skill": "Web performance",
+        "verdict": "shown"
+      },
+      {
+        "key": "a11y",
+        "skill": "Accessibility",
+        "verdict": "partial"
+      },
+      {
+        "key": "design-system",
+        "skill": "Design systems",
+        "verdict": "shown"
+      },
+      {
+        "key": "mentoring",
+        "skill": "Mentoring",
+        "verdict": "not_shown"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "ml-intern",
+    "job": "Machine Learning Intern\n- Solid Python\n- Understanding of ML fundamentals: overfitting, evaluation metrics, cross-validation\n- Experience with PyTorch\n- Clear written and spoken communication\n- Comfortable with Git",
+    "cv": "Ana Silva, MSc Data Science student, University of Porto\nProjects\n- Kaggle house prices: gradient boosting in scikit-learn, top 15%, tuned with 5-fold cross-validation\n- Course project: sentiment classifier in Python with TF-IDF and logistic regression, reported precision and recall\nThesis: presented findings to a panel of 4 professors\nSkills: Python, NumPy, pandas, scikit-learn, Git",
+    "labels": [
+      {
+        "key": "python",
+        "skill": "Python",
+        "verdict": "shown"
+      },
+      {
+        "key": "ml-fundamentals",
+        "skill": "ML fundamentals",
+        "verdict": "shown"
+      },
+      {
+        "key": "pytorch",
+        "skill": "PyTorch",
+        "verdict": "not_shown"
+      },
+      {
+        "key": "communication",
+        "skill": "Communication",
+        "verdict": "partial"
+      },
+      {
+        "key": "git",
+        "skill": "Git",
+        "verdict": "partial"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "engineering-manager",
+    "job": "Engineering Manager, Platform\n- Manage and grow a team of 7 engineers\n- Hire: run interview loops and close candidates\n- Deliver a multi-quarter migration to Kubernetes\n- Bring technical depth in distributed systems\n- Handle conflict and difficult conversations with care",
+    "cv": "David Cohen, Staff Engineer / Tech Lead\nStreamline (2018-present)\n- Tech lead for a team of 5; mentored 3 engineers to promotion\n- Interviewed 40+ candidates and redesigned our system design interview\n- Led the 9-month move from a monolith to services on Kubernetes, delivered on schedule\n- Designed a sharded event store handling 20k writes per second",
+    "labels": [
+      {
+        "key": "people",
+        "skill": "People management",
+        "verdict": "partial"
+      },
+      {
+        "key": "hiring",
+        "skill": "Hiring",
+        "verdict": "shown"
+      },
+      {
+        "key": "delivery",
+        "skill": "Delivering large migrations",
+        "verdict": "shown"
+      },
+      {
+        "key": "distributed",
+        "skill": "Distributed systems",
+        "verdict": "shown"
+      },
+      {
+        "key": "conflict",
+        "skill": "Handling conflict",
+        "verdict": "not_shown"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sre",
+    "job": "Site Reliability Engineer\n- Run production on Kubernetes in AWS\n- Infrastructure as code with Terraform\n- Join the on-call rotation and lead incident response\n- Build observability: metrics, tracing, SLOs",
+    "cv": "Mei Lin, Systems Engineer\nHosting Co (2017-present)\n- Automated server configuration for 300 VMs with Ansible\n- Containerised legacy services with Docker\n- Primary on-call one week in four; wrote 25 incident postmortems\n- Set up Prometheus and Grafana dashboards and alerting\n- Ran our workloads on Azure",
+    "labels": [
+      {
+        "key": "kubernetes",
+        "skill": "Kubernetes",
+        "verdict": "partial"
+      },
+      {
+        "key": "aws",
+        "skill": "AWS",
+        "verdict": "partial"
+      },
+      {
+        "key": "terraform",
+        "skill": "Terraform / IaC",
+        "verdict": "partial"
+      },
+      {
+        "key": "oncall",
+        "skill": "On-call and incident response",
+        "verdict": "shown"
+      },
+      {
+        "key": "observability",
+        "skill": "Observability",
+        "verdict": "shown"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "data-analyst-pdf",
+    "job": "Data Analyst, Marketing\n- Build dashboards in Tableau\n- Run and read A/B tests\n- Python for analysis\n- Present insights to marketing leads\n- Advanced Excel",
+    "cv": "JORDAN  BLAKE\nData  Analyst   |   jordan.blake@example.com\n\nEXPERIENCE\nBright Retail   2021 –  Present\n▪ Built 12 Tableau dash-\nboards for the e-commerce team\n▪ Designed and analysed A/B tests on checkout,\n  reporting lift and confidence intervals\n▪ Presented monthly insight decks to the market-\ning director\n▪ Advanced Excel: Power Query, pivot tables, VBA macros",
+    "labels": [
+      {
+        "key": "tableau",
+        "skill": "Tableau dashboards",
+        "verdict": "shown"
+      },
+      {
+        "key": "ab",
+        "skill": "A/B testing",
+        "verdict": "shown"
+      },
+      {
+        "key": "python",
+        "skill": "Python",
+        "verdict": "not_shown"
+      },
+      {
+        "key": "presenting",
+        "skill": "Presenting insights",
+        "verdict": "shown"
+      },
+      {
+        "key": "excel",
+        "skill": "Excel",
+        "verdict": "shown"
+      }
+    ],
+    "reviewed": false
+  }
+]

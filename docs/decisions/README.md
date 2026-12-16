@@ -14,6 +14,8 @@ Each memo below holds evidence and a recommendation. All recommendations were ac
 | Judge model | [feedback-evals.md](feedback-evals.md) | Sonnet, spot-checked by you |
 | A2UI per surface, Express or direct JSON, catalog | [a2ui-spike.md](a2ui-spike.md) | Express, custom catalog; A2UI for Answer Input only (ADR 0008) |
 | Which question types each Interviewer Persona asks | GLOSSARY.md | Technical asks mostly technical plus one behavioural; HR asks behavioural and motivation |
+| Gap Lab: judging the CV against the role in one call or two | [gap-lab-extraction.md](gap-lab-extraction.md) | **Open.** Recommended: one call (shipped as the default) |
+| Gap Lab golden labels | `evals/golden/briefs.json` | **Open.** Drafted by Claude, waiting for your review |
 | Visual design | [loaded screens](https://claude.ai/artifact/CCgdgaAF9nHJMUbGQzaM4x), sources in `design/mockups/` | Approved, with the rename to loaded, the stacked-layers mark and a typing headline |
 
 Spend on the night of 2026-11-23: $2.01 logged in `evals/results/ledger.jsonl`. Key balance afterwards: $7.87.

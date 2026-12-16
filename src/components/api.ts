@@ -1,6 +1,7 @@
+import type { Brief, Standing } from "@/lib/brief/schema";
 import type { Session } from "@/lib/interview/store";
 
-export type { Session };
+export type { Brief, Session };
 
 export class ApiError extends Error {
   constructor(
@@ -38,12 +39,28 @@ export interface SetupRequest {
   cv?: string;
 }
 
+export interface BriefStartRequest {
+  briefToken: string;
+  focus?: string;
+  ratings: Record<string, Standing>;
+  persona: SetupRequest["persona"];
+  difficulty: SetupRequest["difficulty"];
+  questionCount: SetupRequest["questionCount"];
+  cv?: string;
+}
+
 export type AnswerResponse =
   | { status: "assessed"; session: Session }
   | { status: "declined"; message: string; session: Session };
 
 export const api = {
-  start: (request: SetupRequest) =>
+  brief: (request: SetupRequest) =>
+    call<{ brief: Brief; token: string }>(
+      "/api/briefs",
+      { method: "POST", body: JSON.stringify(request) },
+      "The model didn't respond while reading the role. Your setup is still here, so try again in a moment.",
+    ),
+  start: (request: SetupRequest | BriefStartRequest) =>
     call<Session>(
       "/api/sessions",
       { method: "POST", body: JSON.stringify(request) },

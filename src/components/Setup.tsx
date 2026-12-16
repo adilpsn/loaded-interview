@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Session, SetupRequest } from "./api";
+import type { SavedBrief } from "./gaps";
 import { HowItWorks } from "./HowItWorks";
 import { EXAMPLE_JOB } from "./exampleJob";
 import { CvField, JobUrlImport } from "./SetupExtras";
@@ -41,12 +42,16 @@ export function Setup({
   onStart,
   inProgress,
   onResume,
+  savedBrief,
+  onOpenBrief,
 }: {
   busy: boolean;
   error: string | null;
-  onStart: (request: SetupRequest) => void;
+  onStart: (request: SetupRequest, mode: "brief" | "interview") => void;
   inProgress: Session | null;
   onResume: () => void;
+  savedBrief: SavedBrief | null;
+  onOpenBrief: () => void;
 }) {
   const [source, setSource] = useState<Source>("paste");
   const [jobDescription, setJobDescription] = useState("");
@@ -57,13 +62,15 @@ export function Setup({
   const [questionCount, setQuestionCount] = useState<Count>(5);
   const [more, setMore] = useState(false);
   const [cv, setCv] = useState("");
+  const [mode, setMode] = useState<"brief" | "interview">("brief");
 
   const ready = source === "paste" ? jobDescription.trim().length >= 40 : roleTitle.trim().length >= 2;
 
-  const submit = (event: React.FormEvent) => {
+  const submit = (event: React.FormEvent, chosen: "brief" | "interview" = "brief") => {
     event.preventDefault();
     if (!ready || busy) return;
-    onStart({ source, jobDescription, roleTitle, seniority, difficulty, persona, questionCount, cv: cv.trim() || undefined });
+    setMode(chosen);
+    onStart({ source, jobDescription, roleTitle, seniority, difficulty, persona, questionCount, cv: cv.trim() || undefined }, chosen);
   };
 
   return (
@@ -85,8 +92,8 @@ export function Setup({
           </span>
         </h1>
         <p className="muted" style={{ margin: 0, maxWidth: "46ch", fontSize: 18 }}>
-          Paste the job ad. loaded reads the role, plans the questions an interviewer for it would ask, and scores each
-          answer against proven frameworks like STAR or a technical rubric.
+          Paste the job ad. loaded shows what the role will test and where your CV stands, then plans the questions an
+          interviewer would ask and scores each answer against proven frameworks like STAR or a technical rubric.
         </p>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 8 }}>
           <span className="chip">
@@ -109,6 +116,19 @@ export function Setup({
         aria-label="Set up your interview"
       >
         <fieldset className="plain" disabled={busy} style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+          {savedBrief && (
+            <div className="resume-bar">
+              <span style={{ minWidth: 0 }}>
+                <span style={{ display: "block", fontWeight: 500 }}>Your prep brief</span>
+                <span className="muted">
+                  {savedBrief.brief.targetRole.title}, {savedBrief.brief.requirements.length} skills
+                </span>
+              </span>
+              <button type="button" className="btn btn-small" onClick={onOpenBrief}>
+                Open
+              </button>
+            </div>
+          )}
           {inProgress && (
             <div className="resume-bar">
               <span style={{ minWidth: 0 }}>
@@ -284,13 +304,23 @@ export function Setup({
           )}
 
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-            <button className="btn" type="submit" disabled={!ready || busy} aria-busy={busy}>
-              {busy && <span className="spinner" aria-hidden="true" />}
-              {busy ? "Planning your questions" : "Start the interview"}
+            <button className="btn" type="submit" disabled={!ready || busy} aria-busy={busy && mode === "brief"}>
+              {busy && mode === "brief" && <span className="spinner" aria-hidden="true" />}
+              {busy && mode === "brief" ? "Reading the role" : "Build my prep brief"}
+            </button>
+            <button
+              className="link-btn"
+              style={{ paddingInline: 0 }}
+              type="button"
+              disabled={!ready || busy}
+              aria-busy={busy && mode === "interview"}
+              onClick={(e) => submit(e, "interview")}
+            >
+              {busy && mode === "interview" ? "Planning your questions" : "Skip to the interview"}
             </button>
             <span className="faint shortcut" aria-live="polite">
               {busy ? (
-                "Reading the role, about five seconds"
+                mode === "interview" ? "About five seconds" : cv.trim() ? "Matching the role to your CV, about ten seconds" : "Reading the role, about ten seconds"
               ) : !ready ? (
                 source === "paste" ? "Paste a few lines of the ad to start" : "Add a job title to start"
               ) : (

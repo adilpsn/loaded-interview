@@ -1,0 +1,766 @@
+{
+  "at": "2026-12-04T12:21:36.494Z",
+  "summary": {
+    "fullQuestions": 40,
+    "fullUntagged": 0,
+    "fullOnSkill": "40/40",
+    "focusOnSkill": "21/21",
+    "focusSetsWithDirectQuestion": "7/7",
+    "directQuestions": [
+      "technical skill, behavioural question: strong 4, weak 2",
+      "technical skill, behavioural question: strong 4, weak 2",
+      "technical skill, behavioural question: strong 4, weak 2",
+      "behavioural skill, behavioural question: strong 4, weak 1",
+      "technical skill, behavioural question: strong 3, weak 2",
+      "behavioural skill, behavioural question: strong 4, weak 1",
+      "technical skill, behavioural question: strong 4, weak 2"
+    ],
+    "spentUsd": 2.2304696399999986
+  },
+  "rows": [
+    {
+      "id": "ai-engineer-rag",
+      "fullJudged": [
+        {
+          "question": "In your semantic search service over 200,000 clinical notes, how did you choose the indexing and embedding approach? For Northwind’s 50,000 help articles, how would you evaluate chunking and reranking options, and what trade-offs would guide your choices?",
+          "type": "technical",
+          "skill": "Retrieval (RAG)",
+          "verdict": {
+            "reason": "The question focuses on indexing, embeddings, chunking, and reranking choices, so it mainly tests retrieval pipeline expertise. It also directly asks about the candidate’s own experience with a semantic search service.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "How would you build an offline evaluation process for a support assistant, including a golden set, an LLM-as-judge, and regression checks before release? What would you do when the judge’s ratings disagree with human assessments?",
+          "type": "technical",
+          "skill": "Evaluation",
+          "verdict": {
+            "reason": "The question directly assesses how the candidate would design offline evaluation, covering the named practices and how to handle judge–human disagreement. It asks what they would do, not about their own past experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "You mention an internal Slack Q&A bot used by 300 staff; what did it take to ship and operate that LLM feature, and how did you monitor its behavior after launch? What production safeguards would you add for a customer-facing assistant?",
+          "type": "technical",
+          "skill": "Production LLMs",
+          "verdict": {
+            "reason": "The question focuses on shipping and operating an LLM feature in production, including post-launch monitoring and safeguards. It directly asks about the candidate’s own Slack bot experience, though it also includes a hypothetical follow-up.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "You wrote and iterated on prompts for the Slack Q&A bot; how did you manage prompt changes and determine whether an iteration improved results? How would you version and roll back production prompts for this assistant?",
+          "type": "technical",
+          "skill": "Prompt Engineering",
+          "verdict": {
+            "reason": "The question focuses on managing, evaluating, versioning, and rolling back production prompts, so it mainly tests prompt engineering. It directly asks about the candidate’s own experience iterating on prompts, then adds a hypothetical production scenario.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "Tell me about the cross-team rollout of your search service, including a trade-off you explained to clinical or product leads. How did you adapt your explanation to their priorities and reach a decision?",
+          "type": "behavioural",
+          "skill": "Stakeholder Communication",
+          "verdict": {
+            "reason": "The question focuses on explaining a trade-off to clinical or product leads, adapting the message to their priorities, and reaching a decision. It directly asks the candidate to describe their own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        }
+      ],
+      "focusJudged": [
+        {
+          "question": "For a support assistant over 50,000 help articles, how would you build a representative golden set to evaluate answer quality, and how would you keep it useful as the content and user questions change?",
+          "type": "technical",
+          "skill": "Evaluation",
+          "verdict": {
+            "reason": "The question directly tests evaluation skills by asking how to build and maintain a representative golden set for answer quality. It asks what the candidate would do, not about their own past experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "If you used an LLM-as-judge to score answers before release, how would you validate that judge’s scores against human judgments and decide whether a score change is a regression?",
+          "type": "technical",
+          "skill": "Evaluation",
+          "verdict": {
+            "reason": "The question focuses on validating an LLM judge against human judgments and identifying regressions, which are core evaluation tasks. Its hypothetical wording does not directly ask about the candidate’s own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "What experience have you had with offline evaluation of LLM features, and if you haven’t owned it before, how would you get up to speed on designing and maintaining regression checks?",
+          "type": "behavioural",
+          "skill": "Evaluation",
+          "verdict": {
+            "reason": "The question focuses on offline evaluation and regression checks, and directly asks about the candidate’s own experience with them.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        }
+      ],
+      "ownIt": {
+        "skill": "Evaluation",
+        "kind": "technical",
+        "question": "What experience have you had with offline evaluation of LLM features, and if you haven’t owned it before, how would you get up to speed on designing and maintaining regression checks?",
+        "type": "behavioural",
+        "strongScore": 4,
+        "weakScore": 2,
+        "strong": "I haven’t owned a formal offline evaluation programme for LLM features, so I wouldn’t claim experience I don’t have. The closest relevant work was building a semantic search service over 200,000 clinical notes at Lumen Health, where I worked with Elasticsearch and sentence embeddings, and iterating on prompts for an internal Slack Q&A bot used by 300 staff. That gave me useful context on how retrieval quality and prompt changes affect real users, though it wasn’t the same as maintaining a systematic regression suite.\n\nTo get up to speed, I’d first agree with product and domain experts on the key use cases and failure modes, then assemble a representative, privacy-safe set of examples with expected outcomes or a clear scoring rubric. I’d run the current system against that baseline, combine automated checks—such as retrieval relevance and structured output validity—with human review for answer quality, and record results before each change. I’d make the checks repeatable in the development workflow, investigate regressions rather than just track a single score, and refresh the dataset as usage and requirements evolve.",
+        "weak": "I haven’t owned offline evaluation of LLM features or designed and maintained regression checks before."
+      },
+      "untaggedFull": 0
+    },
+    {
+      "id": "data-engineer",
+      "fullJudged": [
+        {
+          "question": "You’ve worked with SQL and PostgreSQL, but your CV doesn’t mention dbt: how would you structure a dbt project to model Snowflake data from raw payment events into tested, documented marts? What trade-offs would guide your choices around incremental models and materialization?",
+          "type": "technical",
+          "skill": "Data modeling (dbt)",
+          "verdict": {
+            "reason": "It directly assesses how the candidate would structure and make modeling choices in a dbt project for Snowflake, so it mainly tests the named skill. It asks for a proposed approach, not about the candidate’s own past experience using dbt.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "You maintained more than 60 Airflow DAGs and reduced failed runs by half; what changes made the biggest difference, and how would you design retries, idempotency, and dependencies for a DAG that loads payment data?",
+          "type": "technical",
+          "skill": "Airflow orchestration",
+          "verdict": {
+            "reason": "The question focuses on Airflow orchestration through DAG maintenance, retries, idempotency, and dependencies. It directly asks the candidate to explain changes they made in their own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "Your CV lists Kafka but doesn’t describe a specific streaming project: how would you design ingestion of payment events into a downstream warehouse, including handling duplicates, late arrivals, and consumer lag?",
+          "type": "technical",
+          "skill": "Kafka streaming",
+          "verdict": {
+            "reason": "The question directly tests Kafka streaming ingestion design, including duplicates, late-arriving events, and consumer lag. It references the candidate’s CV but asks for a hypothetical design, not about their own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "You added Great Expectations checks and Slack alerts for a finance warehouse; how did you decide which failures should block a pipeline versus alert, and how would you investigate a sudden rise in rejected records?",
+          "type": "technical",
+          "skill": "Data quality and ownership",
+          "verdict": {
+            "reason": "The question focuses on data-quality checks, alerting thresholds, and investigating rejected records. It directly asks the candidate to describe decisions they made in their own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "Tell me about a pipeline reliability incident you owned, such as one involving your nightly Python ETL; how did you communicate impact, coordinate the response, and make sure the underlying issue did not recur?",
+          "type": "behavioural",
+          "skill": "Pipeline reliability",
+          "verdict": {
+            "reason": "The question directly evaluates pipeline reliability through incident response, impact communication, coordination, and prevention of recurrence. It explicitly asks for an incident the candidate owned.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        }
+      ],
+      "focusJudged": [
+        {
+          "question": "In Snowflake with dbt, how would you model raw payment events into a trustworthy set of analytics models, and what would guide your choice of staging, intermediate, and mart layers?",
+          "type": "technical",
+          "skill": "Data modeling (dbt)",
+          "verdict": {
+            "reason": "The question directly assesses dbt data-modeling decisions, including how to structure staging, intermediate, and mart layers. It asks how the candidate would approach the task, not about their own past experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "How would you design a dbt model for a large, continuously growing payments table so that it handles late-arriving updates correctly while keeping Snowflake compute costs reasonable?",
+          "type": "technical",
+          "skill": "Data modeling (dbt)",
+          "verdict": {
+            "reason": "The question directly assesses dbt data modeling in Snowflake, including handling late-arriving updates and balancing correctness with compute cost. It asks how the candidate would design a model, not about their own past experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "Your CV shows substantial Python and PostgreSQL ETL experience, but not dbt; what experience, if any, do you have with dbt data modeling, and how would you get up to speed for modeling data in Snowflake?",
+          "type": "behavioural",
+          "skill": "Data modeling (dbt)",
+          "verdict": {
+            "reason": "The question focuses on dbt data modeling for Snowflake, asking about relevant experience and how the candidate would get up to speed. It directly asks about the candidate’s own experience with dbt.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        }
+      ],
+      "ownIt": {
+        "skill": "Data modeling (dbt)",
+        "kind": "technical",
+        "question": "Your CV shows substantial Python and PostgreSQL ETL experience, but not dbt; what experience, if any, do you have with dbt data modeling, and how would you get up to speed for modeling data in Snowflake?",
+        "type": "behavioural",
+        "strongScore": 4,
+        "weakScore": 2,
+        "strong": "I haven’t used dbt in a production role, so I wouldn’t claim hands-on dbt modeling experience. My closest experience is at Retail Group, where I built Python and PostgreSQL batch ETL loading 40 million rows nightly, maintained more than 60 Airflow DAGs, and added Great Expectations checks and Slack alerts for the finance warehouse. That gave me practical experience with SQL transformations, reliable pipelines, and data quality—the foundations I’d bring to dbt. To get up to speed, I’d start with a small Snowflake project: configure a dbt connection, model a few source tables into staging and downstream marts, and practice using sources, refs, tests, and documentation. I’d learn the team’s conventions for incremental models, keys, and materializations, then review query performance and warehouse cost in Snowflake. I’d also pair with an experienced dbt user and validate the new models against existing outputs before taking ownership. My Airflow and testing experience should help me learn the workflow quickly, while I’d be careful not to assume dbt works exactly like my existing ETL setup.",
+        "weak": "I haven’t used dbt yet, but I’d build on my SQL and ETL experience by learning dbt’s models, tests, and Snowflake conventions."
+      },
+      "untaggedFull": 0
+    },
+    {
+      "id": "product-manager-fintech",
+      "fullJudged": [
+        {
+          "question": "You’ve run 80+ customer interviews and usability tests and synthesised findings into opportunity maps at CareNow. How would you combine customer research with behavioural data to identify and validate a savings-product opportunity?",
+          "type": "technical",
+          "skill": "Customer discovery",
+          "verdict": {
+            "reason": "The question directly assesses how the candidate would use customer research and behavioral data to identify and validate an opportunity, which is central to customer discovery. It mentions past interviews in its setup but asks for a hypothetical approach rather than directly asking about the candidate’s own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "You co-owned the quarterly roadmap for CareNow’s appointments area. Tell me how you would prioritise competing savings-product opportunities when customer value, commercial impact, engineering effort and time to learn point in different directions.",
+          "type": "technical",
+          "skill": "Roadmap prioritisation",
+          "verdict": {
+            "reason": "It mainly tests roadmap prioritisation: the candidate must explain how they would weigh competing opportunities across value, impact, effort, and learning time. It asks about a hypothetical scenario rather than the candidate’s own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "You worked with legal on HIPAA-related consent flows. How would you approach a savings feature where customer research supports a simpler experience, but FCA-related compliance concerns could affect the design or launch timing?",
+          "type": "technical",
+          "skill": "Regulated products",
+          "verdict": {
+            "reason": "The question mainly tests prioritisation in a regulated product: it asks how to balance customer research with FCA compliance concerns and launch timing. It references prior HIPAA-related work but asks what the candidate would do in a hypothetical FCA scenario, rather than directly asking them to describe their own experience with regulated products.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "Suppose you wanted to compare 30-day repeat deposits between customers who saw a new onboarding flow and those who did not. What SQL approach would you use, and what data or analysis pitfalls would you check before drawing a conclusion?",
+          "type": "technical",
+          "skill": "SQL analytics",
+          "verdict": {
+            "reason": "The question directly tests SQL analytics by asking how to query and compare customer behavior, including how to handle data and analysis pitfalls. It asks what approach the candidate would use, not about their own past experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "You’ve facilitated launch reviews with engineering, legal and marketing. Tell me about a launch where those groups had competing concerns, how you aligned them, and what you would do differently in a regulated savings product.",
+          "type": "behavioural",
+          "skill": "Cross-functional alignment",
+          "verdict": {
+            "reason": "The question focuses on resolving competing concerns across launch stakeholders and aligning them, which directly tests cross-functional alignment. It asks for a personal example and reflection on the candidate’s experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        }
+      ],
+      "focusJudged": [
+        {
+          "question": "Your CV mentions using Amplitude, but not SQL; what experience have you had querying customer-behaviour data with SQL, and how would you get up to speed if you needed to answer product questions independently?",
+          "type": "behavioural",
+          "skill": "SQL analytics",
+          "verdict": {
+            "reason": "The question focuses on using SQL to analyze customer-behavior data and answer product questions. It directly asks about the candidate’s own experience querying such data.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "Suppose you wanted to compare 30-day repeat deposits between customers who opened a savings account in January and February. How would you define the cohorts and write a query that avoids counting a customer more than once?",
+          "type": "technical",
+          "skill": "SQL analytics",
+          "verdict": {
+            "reason": "The question tests SQL analytics by asking the candidate to define customer cohorts and write a query that avoids duplicate counting. It asks how they would solve a scenario, not about their own past experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "A query shows a sharp drop in customers completing a savings-account signup funnel after a product change. What SQL checks would you run to distinguish a real behaviour change from missing, duplicated, or inconsistently timed events?",
+          "type": "technical",
+          "skill": "SQL analytics",
+          "verdict": {
+            "reason": "The question directly assesses how the candidate would use SQL to investigate funnel data quality and customer behavior, but it does not ask about their personal past experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        }
+      ],
+      "ownIt": {
+        "skill": "SQL analytics",
+        "kind": "technical",
+        "question": "Your CV mentions using Amplitude, but not SQL; what experience have you had querying customer-behaviour data with SQL, and how would you get up to speed if you needed to answer product questions independently?",
+        "type": "behavioural",
+        "strongScore": 4,
+        "weakScore": 2,
+        "strong": "I haven’t used SQL to query customer-behaviour data, so I wouldn’t want to overstate my experience. My closest experience is using Amplitude alongside qualitative research at CareNow. I’ve run more than 80 customer interviews and usability tests, then combined those findings into opportunity maps for the product team. I also co-owned the appointments roadmap with our PM, so I’m used to turning product questions into evidence that can guide decisions, while working carefully within HIPAA constraints.\n\nTo close the SQL gap, I’d start with the team’s data model, event definitions and approved access patterns, then learn the core queries needed for product analysis: filtering by date and event, grouping and counting, joining relevant tables, and checking funnels or cohorts. I’d practise by reproducing familiar Amplitude questions in SQL and compare results with established dashboards, asking an analyst to review my early queries. I’d also document assumptions and validate event meaning before drawing conclusions, especially for sensitive health data. My goal would be to answer routine questions independently without compromising accuracy or privacy.",
+        "weak": "I haven’t queried customer-behaviour data with SQL yet, but I’d get up to speed by learning the basics and practicing on our product data with guidance."
+      },
+      "untaggedFull": 0
+    },
+    {
+      "id": "senior-frontend",
+      "fullJudged": [
+        {
+          "question": "In your React and TypeScript checkout rebuild at Shoply, how did you structure component boundaries and types to keep the code maintainable as the product and team scaled? What trade-offs did you make?",
+          "type": "technical",
+          "skill": "React and TypeScript",
+          "verdict": {
+            "reason": "The question directly evaluates React and TypeScript practices—component boundaries, typing, and maintainability—and asks about the candidate’s own checkout rebuild experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "You reduced bundle size by 40% and improved LCP from 3.1s to 1.8s at Shoply; how did you identify the biggest opportunities, validate the impact on Core Web Vitals, and guard against regressions?",
+          "type": "technical",
+          "skill": "Web performance",
+          "verdict": {
+            "reason": "The question directly probes how the candidate identified performance opportunities, measured Core Web Vitals impact, and prevented regressions. It asks about specific results at Shoply, so it asks about the candidate’s own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "How would you audit and improve a complex checkout flow to meet WCAG 2.2 AA, including keyboard interaction, focus management, and screen-reader feedback? Which issues would you prioritize first?",
+          "type": "technical",
+          "skill": "Accessibility",
+          "verdict": {
+            "reason": "The question directly tests accessibility through WCAG 2.2 AA auditing, keyboard interaction, focus management, screen-reader feedback, and prioritization. It asks how the candidate would approach the work, not about their own past experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "You created and maintain a shared component library used by five teams; how did you handle API consistency, versioning, and adoption, and how would you decide when a component should remain product-specific?",
+          "type": "technical",
+          "skill": "Design systems",
+          "verdict": {
+            "reason": "The question directly probes design-system work through shared components, API consistency, versioning, adoption, and deciding what belongs in the system. It asks about the candidate’s own experience by asking how they handled these responsibilities.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "Tell me about a time you helped a mid-level engineer grow their skills or take ownership of a challenging task; how did you adapt your approach, and what changed as a result?",
+          "type": "behavioural",
+          "skill": "Mentoring",
+          "verdict": {
+            "reason": "The question directly assesses mentoring through examples of helping a mid-level engineer grow or take ownership, adapting the mentoring approach, and describing outcomes. It asks for the candidate’s own past experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        }
+      ],
+      "focusJudged": [
+        {
+          "question": "Tell me about a time you helped someone learn a skill or work through a difficult problem, even informally. What did you do, and how did you know it helped?",
+          "type": "behavioural",
+          "skill": "Mentoring",
+          "verdict": {
+            "reason": "The question focuses on helping someone learn or solve a problem and assessing the impact, which directly tests mentoring.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "Describe a time you gave someone feedback or guidance that they initially found challenging. How did you handle the conversation, and what happened afterward?",
+          "type": "behavioural",
+          "skill": "Mentoring",
+          "verdict": {
+            "reason": "The question asks for an example of giving someone guidance and handling their response, which directly tests mentoring. It asks the candidate to describe their own past experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "Tell me about a time you helped someone become more independent or take on a bigger responsibility. What support did you provide, and how did you balance it with letting them own the work?",
+          "type": "behavioural",
+          "skill": "Mentoring",
+          "verdict": {
+            "reason": "The question focuses on helping someone grow in independence and responsibility, including how the candidate supported them while preserving their ownership—core aspects of mentoring. It directly asks for a personal example.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        }
+      ],
+      "ownIt": {
+        "skill": "Mentoring",
+        "kind": "behavioural",
+        "question": "Tell me about a time you helped someone learn a skill or work through a difficult problem, even informally. What did you do, and how did you know it helped?",
+        "type": "behavioural",
+        "strongScore": 4,
+        "weakScore": 1,
+        "strong": "Mentoring hasn’t been a formal part of my role, but I’ve helped teammates learn through day-to-day work. One example was a frontend colleague who was adding a form control using our shared component library and wasn’t sure why its keyboard behavior differed from a native input. I suggested we pair on it rather than just send them a fix. We traced the behavior through the component’s props and tests, then checked it with the keyboard and a screen reader. I talked through how I approach accessibility questions and showed them where the library’s examples and test patterns lived. They made the change themselves, and I reviewed it with them, asking them to explain the decision so we could catch any gaps. I knew it helped because they later used the same approach on another component and were able to troubleshoot the behavior without needing me to take over.",
+        "weak": "I haven’t had that experience yet."
+      },
+      "untaggedFull": 0
+    },
+    {
+      "id": "ml-intern",
+      "fullJudged": [
+        {
+          "question": "In your Kaggle house-prices project, how did you structure the Python code for preprocessing and model training, and what would you change to make it easier to test or reuse?",
+          "type": "technical",
+          "skill": "Python",
+          "verdict": {
+            "reason": "The question focuses on structuring Python code for preprocessing and model training, including testability and reuse. It asks about the candidate’s own Kaggle project and experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "For your house-prices model, how did you use 5-fold cross-validation to tune it, and how would you tell whether a strong validation score reflects overfitting or generalizes well?",
+          "type": "technical",
+          "skill": "ML fundamentals",
+          "verdict": {
+            "reason": "It directly assesses cross-validation, tuning, validation-score interpretation, and overfitting—core ML fundamentals. It asks how the candidate used these methods on their own model.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "Your CV doesn’t mention PyTorch: how would you implement a small neural-network classifier in PyTorch, including the training loop, and how would you verify that gradients and loss updates are behaving as expected?",
+          "type": "technical",
+          "skill": "PyTorch",
+          "verdict": {
+            "reason": "The question directly assesses practical PyTorch knowledge through implementation, training, and debugging concepts. It asks how the candidate would approach a task, not about their own past experience using PyTorch.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "You presented your thesis findings to a panel of professors; tell me how you adapted your explanation to the audience and responded to a challenging question or piece of feedback.",
+          "type": "behavioural",
+          "skill": "Communication",
+          "verdict": {
+            "reason": "The question directly evaluates communication by asking how the candidate tailored an explanation for an audience and responded to challenging feedback. It asks for a specific example from the candidate’s own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "Suppose you and a teammate are both changing the same model-training code in Git and encounter a merge conflict; how would you resolve it and check that the merged changes still work?",
+          "type": "technical",
+          "skill": "Git",
+          "verdict": {
+            "reason": "The question tests practical Git use by asking how to resolve a merge conflict and verify the result. It asks how the candidate would handle a scenario, not directly about their own past experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        }
+      ],
+      "focusJudged": [
+        {
+          "question": "Your CV shows Python and scikit-learn projects but not PyTorch; what experience, if any, have you had with PyTorch, and how would you get up to speed if you joined a project using it?",
+          "type": "behavioural",
+          "skill": "PyTorch",
+          "verdict": {
+            "reason": "The question mainly assesses the candidate’s PyTorch experience and how they would learn it, despite noting other tools in the CV.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "In PyTorch, how do tensors, autograd, and gradient descent work together during training? Explain what happens to gradients across iterations and how you would prevent them from accumulating unintentionally.",
+          "type": "technical",
+          "skill": "PyTorch",
+          "verdict": {
+            "reason": "The question directly tests practical understanding of PyTorch training mechanics, including autograd, gradient updates, and gradient accumulation. It asks how the candidate would handle the issue, but does not ask about their own past experience using PyTorch.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "How would you build a small PyTorch training and validation loop for a classifier, including switching between training and evaluation modes? What would you check if validation performance looked much worse than training performance?",
+          "type": "technical",
+          "skill": "PyTorch",
+          "verdict": {
+            "reason": "The question directly tests practical PyTorch knowledge: implementing training and validation loops, switching modes, and diagnosing a performance gap. It asks what the candidate would do, not about their own past experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        }
+      ],
+      "ownIt": {
+        "skill": "PyTorch",
+        "kind": "technical",
+        "question": "Your CV shows Python and scikit-learn projects but not PyTorch; what experience, if any, have you had with PyTorch, and how would you get up to speed if you joined a project using it?",
+        "type": "behavioural",
+        "strongScore": 3,
+        "weakScore": 2,
+        "strong": "I haven’t used PyTorch yet, so I wouldn’t want to overstate my experience with it. My hands-on work has been with Python and scikit-learn. For example, in my Kaggle house-prices project, I used gradient boosting and tuned it with five-fold cross-validation; I also built a sentiment classifier using TF-IDF and logistic regression, and reported precision and recall. Those projects gave me a foundation in preparing data, training models, and evaluating results, but I know PyTorch has its own way of handling tensors, model definitions, training loops, and automatic differentiation.\n\nTo close the gap, I’d start by working through the project’s existing code and conventions, then reproduce a small baseline model in PyTorch using the same data and evaluation approach. I’d focus first on tensors, datasets and data loaders, defining a model with `nn.Module`, and the training and validation loop. I’d ask for feedback on my first implementation and use the team’s tests and code review to make sure I’m following its standards before taking on more complex work.",
+        "weak": "I haven’t used PyTorch yet, but I’d get up to speed by working through its tutorials and applying it to a small project."
+      },
+      "untaggedFull": 0
+    },
+    {
+      "id": "engineering-manager",
+      "fullJudged": [
+        {
+          "question": "Tell me about a difficult disagreement or conversation you handled while leading or mentoring engineers. How did you approach it, and what was the outcome?",
+          "type": "behavioural",
+          "skill": "Conflict management",
+          "verdict": {
+            "reason": "The question directly assesses how the candidate handled a difficult disagreement or conversation, including their approach and its outcome. It asks for a specific example from their own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "You led a nine-month move from a monolith to services on Kubernetes. How did you sequence the migration, manage service boundaries and dependencies, and decide when to shift traffic or roll back?",
+          "type": "technical",
+          "skill": "Kubernetes migration",
+          "verdict": {
+            "reason": "The question assesses planning and executing a Kubernetes migration, including service boundaries, dependencies, traffic shifts, and rollback decisions. It directly asks the candidate about their own experience leading such a migration.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "Your CV describes a sharded event store handling 20k writes per second. How did you choose the partitioning strategy, and how did you handle hot shards, ordering, and failures?",
+          "type": "technical",
+          "skill": "Distributed systems",
+          "verdict": {
+            "reason": "It asks about partitioning, hot shards, ordering, and failure handling in a distributed event store, directly testing distributed-systems depth. It asks the candidate to explain choices and handling in their own CV project.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "You redesigned a system design interview: how would you structure the loop for a platform engineering hire to assess distributed-systems depth consistently, and what signals would you use to make a hiring decision?",
+          "type": "technical",
+          "skill": "Hiring",
+          "verdict": {
+            "reason": "The question directly tests hiring skills by asking how to structure an interview loop and evaluate candidates consistently. It asks what the candidate would do, not about their own past experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "You have a team of seven engineers responsible for platform reliability and a multi-quarter migration. How would you allocate ownership and on-call responsibilities while maintaining delivery capacity and supporting engineers’ growth?",
+          "type": "technical",
+          "skill": "People leadership",
+          "verdict": {
+            "reason": "It asks how the candidate would lead and develop a seven-engineer team, including ownership, on-call duties, delivery, and growth. It tests people leadership, but describes a hypothetical scenario rather than asking about the candidate’s own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        }
+      ],
+      "focusJudged": [
+        {
+          "question": "Tell me about a time you disagreed with a colleague or teammate about how to approach a problem. What did each of you want, and how did you work through the disagreement while maintaining the relationship?",
+          "type": "behavioural",
+          "skill": "Conflict management",
+          "verdict": {
+            "reason": "The question focuses on navigating a disagreement and preserving the relationship, directly testing conflict management. It asks the candidate to describe a past personal experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "Describe a time you had to give someone difficult feedback or raise a concern that might be hard for them to hear. How did you prepare, and what happened afterward?",
+          "type": "behavioural",
+          "skill": "Conflict management",
+          "verdict": {
+            "reason": "The question tests conflict management by asking how the candidate handled a difficult conversation and its outcome. It directly asks for a personal example.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "During your work at Streamline—perhaps on the move from a monolith to services on Kubernetes—did you encounter a disagreement that affected the work? Walk me through how you handled it, including any trade-off you had to make; a small example is fine too.",
+          "type": "behavioural",
+          "skill": "Conflict management",
+          "verdict": {
+            "reason": "It asks how the candidate handled a disagreement and navigated a trade-off, directly assessing conflict management. It explicitly asks about their own work experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        }
+      ],
+      "ownIt": {
+        "skill": "Conflict management",
+        "kind": "behavioural",
+        "question": "Tell me about a time you disagreed with a colleague or teammate about how to approach a problem. What did each of you want, and how did you work through the disagreement while maintaining the relationship?",
+        "type": "behavioural",
+        "strongScore": 4,
+        "weakScore": 1,
+        "strong": "Conflict management isn’t a skill called out explicitly on my CV, but it’s part of leading a team. During our move from a monolith to services on Kubernetes, a teammate and I disagreed about how to split one area of the system. They wanted a larger service boundary to keep the migration straightforward; I was concerned it would bundle together components with different scaling and ownership needs. We both wanted to reduce migration risk, but were weighing different risks.\n\nRather than arguing from preference, I asked them to walk me through the cases they were trying to protect. Then I shared the operational concerns behind my view and suggested we compare the options against concrete requirements: dependencies, scaling, and how the team would deploy and support each piece. We found a narrower split that addressed the main concerns on both sides, and agreed to revisit it if the migration exposed problems. I made sure to credit their input in the design discussion. That kept the conversation collaborative, and we continued working together through the migration.",
+        "weak": "I haven’t had an experience like that to share."
+      },
+      "untaggedFull": 0
+    },
+    {
+      "id": "sre",
+      "fullJudged": [
+        {
+          "question": "You’ve containerised legacy services with Docker and run workloads on Azure; how would you design a production Kubernetes platform on AWS for those services, and what trade-offs would you consider for networking, scaling, and failure recovery?",
+          "type": "technical",
+          "skill": "Kubernetes in AWS",
+          "verdict": {
+            "reason": "It directly tests the candidate’s ability to design a production Kubernetes platform on AWS, including networking, scaling, and failure recovery. It frames the task hypothetically rather than asking about the candidate’s own Kubernetes-on-AWS experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "You automated configuration for 300 VMs with Ansible; how would you use Terraform to manage AWS infrastructure across environments, and how would you handle state, module reuse, and changes that could cause downtime?",
+          "type": "technical",
+          "skill": "Infrastructure as code",
+          "verdict": {
+            "reason": "The question directly tests infrastructure-as-code skills by asking how to use Terraform for AWS infrastructure, including state, reusable modules, and downtime-sensitive changes. It is framed as a hypothetical rather than asking the candidate to describe their own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "You’ve built Prometheus and Grafana dashboards and alerts; how would you extend that setup with distributed tracing and service-level objectives, and how would you choose alerts that prompt action without creating noise?",
+          "type": "technical",
+          "skill": "Observability",
+          "verdict": {
+            "reason": "The question directly assesses observability through tracing, SLOs, and actionable alert design. It assumes the candidate has built dashboards and alerts, but asks how they would extend the setup rather than asking directly about their own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "You’ve been primary on-call one week in four and written 25 postmortems; tell me about an incident where you led the response, how you coordinated investigation and communication, and what changed afterward?",
+          "type": "behavioural",
+          "skill": "Incident response",
+          "verdict": {
+            "reason": "The question asks the candidate to describe leading an incident response, including coordinating investigation and communication and making follow-up changes. It directly asks about their own experience with the skill.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "Thinking of the workloads you ran on Azure, describe how you would establish operational ownership for a newly launched production service, from release readiness through ongoing maintenance, and what evidence would make you confident it was safe to hand over?",
+          "type": "technical",
+          "skill": "Operational ownership",
+          "verdict": {
+            "reason": "It primarily assesses operational ownership by asking about release readiness, ongoing maintenance, and safe handover. It directly anchors the answer in workloads the candidate has run, though it also asks how they would approach the task.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        }
+      ],
+      "focusJudged": [],
+      "ownIt": null,
+      "untaggedFull": 0
+    },
+    {
+      "id": "data-analyst-pdf",
+      "fullJudged": [
+        {
+          "question": "You’ve built 12 Tableau dashboards for e-commerce. How would you design a dashboard for marketing leads that supports both campaign-level decisions and a quick executive overview, and what trade-offs would you make around detail, filters, and refresh frequency?",
+          "type": "technical",
+          "skill": "Tableau dashboards",
+          "verdict": {
+            "reason": "The question asks the candidate to design a Tableau dashboard and explain relevant trade-offs, so it mainly tests Tableau dashboard skills. Its opening refers to past work, but the main question is a hypothetical design task, not a direct request to describe the candidate’s own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "You’ve designed and analyzed checkout A/B tests, including lift and confidence intervals. How would you decide whether a test has enough evidence to act on, and what would you check if the result were statistically significant but the observed lift were small?",
+          "type": "technical",
+          "skill": "A/B testing",
+          "verdict": {
+            "reason": "It directly assesses how the candidate would analyze A/B test evidence, statistical significance, and practical effect size. Although it opens by asserting prior experience, it asks how they would make a decision rather than asking them to describe their own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "You’ve presented monthly insight decks to a marketing director. Tell me about a time you presented an analysis that challenged a marketing assumption; how did you adapt your message, and what happened as a result?",
+          "type": "behavioural",
+          "skill": "Marketing communication",
+          "verdict": {
+            "reason": "The question directly assesses how the candidate communicates analytical insights to marketing leaders, including adapting the message and describing the outcome. It asks for a specific example from the candidate’s own experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "You list Power Query, pivot tables, and VBA macros as advanced Excel skills. Describe a recurring marketing report you automated with these tools, including how you validated the output and kept the workflow maintainable.",
+          "type": "technical",
+          "skill": "Advanced Excel",
+          "verdict": {
+            "reason": "The question directly assesses advanced Excel by asking about Power Query, pivot tables, and VBA, and asks the candidate to describe their own automation experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "Python isn’t shown on your CV, but it’s part of this role. How would you use Python to analyze campaign performance data with missing values and inconsistent campaign labels, and how would you check that your results are reliable?",
+          "type": "technical",
+          "skill": "Python analysis",
+          "verdict": {
+            "reason": "The question directly tests how the candidate would use Python to clean and analyze campaign data and validate results. It does not ask about their own past experience; it asks what they would do.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        }
+      ],
+      "focusJudged": [
+        {
+          "question": "Your CV shows analytics work with Tableau and A/B tests but doesn’t mention Python; what experience, if any, do you have using Python for analysis, and how would you get up to speed if it’s new to you?",
+          "type": "behavioural",
+          "skill": "Python analysis",
+          "verdict": {
+            "reason": "The question directly asks about using Python for analysis and how the candidate would learn it, so it mainly tests the named skill.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": true
+          }
+        },
+        {
+          "question": "Suppose you receive a large marketing campaign dataset with inconsistent date formats, missing values, and duplicate records; how would you use Python to clean and validate it, and what checks would you include before analyzing results?",
+          "type": "technical",
+          "skill": "Python analysis",
+          "verdict": {
+            "reason": "The question directly assesses using Python to clean and validate a dataset before analysis, which matches Python for analysis. It asks how the candidate would approach a hypothetical task, not about their own past experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        },
+        {
+          "question": "How would you use Python to compare campaign performance across segments while avoiding misleading conclusions from small sample sizes or multiple comparisons, and how would you explain your approach to a marketing lead?",
+          "type": "technical",
+          "skill": "Python analysis",
+          "verdict": {
+            "reason": "The question mainly tests Python analysis by asking how to compare campaign performance across segments and account for statistical pitfalls. It asks how the candidate would approach a hypothetical task, not about their own past experience.",
+            "testsSkill": true,
+            "asksAboutOwnExperience": false
+          }
+        }
+      ],
+      "ownIt": {
+        "skill": "Python analysis",
+        "kind": "technical",
+        "question": "Your CV shows analytics work with Tableau and A/B tests but doesn’t mention Python; what experience, if any, do you have using Python for analysis, and how would you get up to speed if it’s new to you?",
+        "type": "behavioural",
+        "strongScore": 4,
+        "weakScore": 2,
+        "strong": "I haven’t used Python for analysis yet, and I wouldn’t want to overstate my experience. My closest relevant work has been at Bright Retail, where I’ve designed and analysed A/B tests on checkout, reporting lift and confidence intervals, and built Tableau dashboards for the e-commerce team. I also use advanced Excel, including Power Query, pivot tables and VBA macros, so I’m comfortable working with data, checking results and communicating insights to stakeholders. To close the gap, I’d start by learning Python fundamentals and the core data-analysis tools, such as pandas and a plotting library. I’d practise by reproducing an existing analysis: importing a dataset, cleaning it, calculating test results and creating clear charts, then checking the outputs against my Excel work. I’d ask for feedback on an early project and build from there, applying Python to a real team analysis once I can validate my results reliably.",
+        "weak": "I haven’t used Python for analysis yet, but I’d get up to speed through hands-on practice with pandas and analysis projects."
+      },
+      "untaggedFull": 0
+    }
+  ]
+}
