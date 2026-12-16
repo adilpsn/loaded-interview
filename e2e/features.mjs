@@ -11,11 +11,13 @@ const errors = [];
 const report = {};
 p.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
 p.on("pageerror", (e) => errors.push(String(e)));
+p.on("response", (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.request().method()} ${new URL(r.url()).pathname}`); });
 await p.goto(base);
 
 await p.getByLabel("Or read it from a link").fill("http://169.254.169.254/latest/meta-data/");
 await p.getByRole("button", { name: "Read the ad" }).click();
 await p.getByText("That address isn't a public website.").waitFor({ timeout: 20000 });
+errors.length = 0;
 await p.getByLabel("Or read it from a link").fill(jobUrl);
 await p.getByRole("button", { name: "Read the ad" }).click();
 await p.waitForFunction(() => (document.querySelector("#jd")?.value ?? "").length > 200, null, { timeout: 30000 });
@@ -26,7 +28,7 @@ await p.getByLabel("Your CV (optional)").fill("Data Engineer, 2021 to now: built
 await p.getByRole("button", { name: /More options/ }).click();
 await p.getByRole("button", { name: "3", exact: true }).click();
 await p.screenshot({ path: out + "/01-setup-url-cv.png", fullPage: true });
-await p.getByRole("button", { name: "Start the interview" }).click();
+await p.getByRole("button", { name: "Skip to the interview" }).click();
 await p.getByLabel(/Your answer:/).waitFor({ timeout: 60000 });
 report.questions = await p.locator(".question-title").first().innerText();
 

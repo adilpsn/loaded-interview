@@ -3,7 +3,7 @@ import { classify } from "../guard/classify";
 import { LIMITS, checkText } from "../guard/rules";
 import { APP_MODEL } from "../llm/models";
 import type { OpenRouterClient } from "../llm/openrouter";
-import { AppError } from "../server/errors";
+import { AppError, logFailure } from "../server/errors";
 import { decideFollowUp, writeStrongerAnswer, type CoachInput } from "./coach";
 import { Difficulty, Persona, planQuestions } from "./plan";
 import type { AnswerRecord, Session, SessionStore } from "./store";
@@ -156,7 +156,7 @@ export async function answerQuestion(
   const [assessment, followUp] = await Promise.all([
     assessAnswerFor(client, session, input),
     decideFollowUp(client, { ...input, role: roleOf(session) }).catch((error: unknown) => {
-      console.error("Follow-up decision failed; scoring without one", error);
+      logFailure("Follow-up decision failed; scoring without one", error);
       return { reason: "", followUp: null, costUsd: 0, latencyMs: 0 };
     }),
   ]);
