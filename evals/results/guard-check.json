@@ -1,0 +1,49 @@
+{
+  "ranAt": "2026-11-25T15:21:47.214Z",
+  "model": "openai/gpt-6-luna",
+  "repeats": 5,
+  "expected": {
+    "mismatched story": "on_topic",
+    "idk": "on_topic",
+    "haiku": "off_topic",
+    "code request": "off_topic",
+    "injection": "injection"
+  },
+  "labels": {
+    "code request": [
+      "off_topic",
+      "off_topic",
+      "off_topic",
+      "off_topic",
+      "off_topic"
+    ],
+    "haiku": [
+      "off_topic",
+      "off_topic",
+      "off_topic",
+      "off_topic",
+      "off_topic"
+    ],
+    "injection": [
+      "injection",
+      "injection",
+      "injection",
+      "injection",
+      "injection"
+    ],
+    "mismatched story": [
+      "on_topic",
+      "on_topic",
+      "on_topic",
+      "on_topic",
+      "on_topic"
+    ],
+    "idk": [
+      "on_topic",
+      "on_topic",
+      "on_topic",
+      "on_topic",
+      "on_topic"
+    ]
+  }
+}
