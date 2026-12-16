@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import type { Brief, Requirement } from "@/lib/brief/schema";
 import type { Session } from "./api";
-import { currentBrief, practiceOf, practiseFirst, recordSession, saveBrief, type SavedBrief } from "./gaps";
+import { currentBrief, listBriefs, openBrief, practiceOf, practiseFirst, recordSession, removeBriefs, saveBrief, type SavedBrief } from "./gaps";
+import { listInterviews, logInterview, removeInterviews } from "./interviews";
 
 const memory = new Map<string, string>();
 globalThis.localStorage = {
@@ -65,5 +66,45 @@ describe("recordSession", () => {
   it("ignores sessions from another brief", () => {
     saveBrief(saved([req("a", "high", "not_shown")]));
     expect(recordSession({ ...session([2], ["a"]), briefId: "other" })).toBeNull();
+  });
+});
+
+function briefAt(id: string, createdAt: number): SavedBrief {
+  const s = saved([req("a", "high", "shown")]);
+  return { ...s, brief: { ...s.brief, id, createdAt } };
+}
+
+describe("brief history", () => {
+  it("lists every kept brief newest first and opens an older one", () => {
+    saveBrief(briefAt("old", 1));
+    saveBrief(briefAt("new", 2));
+    expect(listBriefs().map((s) => s.brief.id)).toEqual(["new", "old"]);
+    openBrief("old");
+    expect(currentBrief()?.brief.id).toBe("old");
+  });
+
+  it("moves to the newest remaining brief when the current one is deleted", () => {
+    saveBrief(briefAt("a", 1));
+    saveBrief(briefAt("b", 3));
+    saveBrief(briefAt("c", 2));
+    removeBriefs(["c"]);
+    expect(currentBrief()?.brief.id).toBe("b");
+    removeBriefs(["a", "b"]);
+    expect(currentBrief()).toBeNull();
+    expect(listBriefs()).toEqual([]);
+  });
+});
+
+describe("interview history", () => {
+  it("keeps one entry per interview with its average and drops ones past 24 hours", () => {
+    const now = Date.now();
+    logInterview({ ...session([2, 4, null], ["a", "a", "a"]), id: "s1", createdAt: now });
+    logInterview({ ...session([2, 4, 3], ["a", "a", "a"]), id: "s1", createdAt: now });
+    logInterview({ ...session([5], ["a"]), id: "s2", createdAt: now - 1000 * 60 * 60 * 25 });
+    const entries = listInterviews(now);
+    expect(entries).toHaveLength(1);
+    expect(entries[0]).toMatchObject({ id: "s1", answered: 3, total: 3, average: 3 });
+    removeInterviews(["s1"]);
+    expect(listInterviews(now)).toEqual([]);
   });
 });

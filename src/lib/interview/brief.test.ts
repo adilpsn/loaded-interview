@@ -54,7 +54,7 @@ function fakeClient(overrides: Partial<Record<string, (request: ChatRequest) => 
 
 function memoryStore(): SessionStore {
   const map = new Map<string, Session>();
-  return { get: async (id) => map.get(id), save: async (session) => void map.set(session.id, session) };
+  return { get: async (id) => map.get(id), save: async (session) => void map.set(session.id, session), delete: async (id) => void map.delete(id) };
 }
 
 const base = { persona: "technical", difficulty: "medium", questionCount: 3 };

@@ -49,7 +49,7 @@ function StarHelp() {
             <br />
             <b>R</b>esult: what changed, with a number if you have one.
           </span>
-          <span style={{ color: "#cfcfcf" }}>
+          <span className="tip-muted">
             Each part is rated missing, weak or strong. Interviewers use it because it separates what you did from what the
             team did.
           </span>
@@ -90,7 +90,7 @@ function RubricHelp() {
             <br />
             <b>Role fit</b>: tied to this role and its seniority.
           </span>
-          <span style={{ color: "#cfcfcf" }}>Each is scored 1 to 5, judged for the seniority of the role.</span>
+          <span className="tip-muted">Each is scored 1 to 5, judged for the seniority of the role.</span>
         </span>
       )}
     </span>

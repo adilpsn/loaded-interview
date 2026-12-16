@@ -52,6 +52,31 @@ export function saveBrief(saved: SavedBrief) {
   write(store);
 }
 
+export function listBriefs(): SavedBrief[] {
+  return Object.values(read().briefs).sort((a, b) => b.brief.createdAt - a.brief.createdAt);
+}
+
+export function openBrief(id: string): SavedBrief | null {
+  const store = read();
+  if (!store.briefs[id]) return null;
+  store.current = id;
+  write(store);
+  return store.briefs[id];
+}
+
+export function removeBriefs(ids: string[]) {
+  const store = read();
+  for (const id of ids) delete store.briefs[id];
+  if (store.current && !store.briefs[store.current]) {
+    const newest = Object.values(store.briefs).sort((a, b) => b.brief.createdAt - a.brief.createdAt)[0];
+    store.current = newest?.brief.id ?? null;
+  }
+  write(store);
+}
+
+export const snapshotBriefs = (): Store => read();
+export const restoreBriefs = (store: Store) => write(store);
+
 export function updateBrief(id: string, change: (saved: SavedBrief) => SavedBrief): SavedBrief | null {
   const store = read();
   const saved = store.briefs[id];

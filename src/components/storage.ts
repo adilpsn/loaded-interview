@@ -29,6 +29,14 @@ export function rememberSession(id: string) {
   put(SESSION_KEY, id);
 }
 
+export function releaseSession() {
+  put(SESSION_KEY, null);
+}
+
+export function dropInterviewUi(id: string) {
+  put(uiKey(id), null);
+}
+
 export function forgetSession() {
   const id = read(SESSION_KEY);
   if (id) put(uiKey(id), null);

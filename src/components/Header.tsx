@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LogoMark, Wordmark } from "./Logo";
 
 export type Step = "setup" | "brief" | "interview" | "scorecard";
+export type View = Step | "history";
 const STEPS: Array<{ id: Step; label: string; short?: string }> = [
   { id: "setup", label: "Setup" },
   { id: "brief", label: "Prep brief", short: "Brief" },
@@ -10,10 +11,10 @@ const STEPS: Array<{ id: Step; label: string; short?: string }> = [
 ];
 
 type NavProps = {
-  step: Step;
+  step: View;
   hasSession: boolean;
   hasBrief: boolean;
-  onNavigate: (step: Step) => void;
+  onNavigate: (view: View) => void;
 };
 
 export function Header({ step, hasSession, hasBrief, onNavigate }: NavProps) {
@@ -25,9 +26,25 @@ export function Header({ step, hasSession, hasBrief, onNavigate }: NavProps) {
           <Wordmark />
         </button>
         <StepsNav step={step} hasSession={hasSession} hasBrief={hasBrief} onNavigate={onNavigate} />
-        <Link href="/about" className="about-link">
-          How it&apos;s built
-        </Link>
+        <div className="header-links">
+          <button
+            type="button"
+            className="history-link"
+            aria-current={step === "history" ? "page" : undefined}
+            aria-label="History"
+            onClick={() => onNavigate("history")}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            <span className="history-label">History</span>
+          </button>
+          <Link href="/about" className="about-link">
+            <span className="step-long">How it&apos;s built</span>
+            <span className="step-short">About</span>
+          </Link>
+        </div>
       </div>
     </header>
   );

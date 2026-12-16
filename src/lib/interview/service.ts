@@ -169,6 +169,14 @@ export async function loadSession(store: SessionStore, id: string) {
   return session;
 }
 
+const SESSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+export async function deleteSession(store: SessionStore, id: string) {
+  if (!SESSION_ID.test(id)) throw new AppError(404, "not_found", "This session has expired. Start a new one.");
+  await store.delete(id);
+  return { deleted: true };
+}
+
 function roleOf(session: Session) {
   return `${session.targetRole.title} (${session.targetRole.seniority})`;
 }

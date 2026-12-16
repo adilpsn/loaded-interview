@@ -67,6 +67,7 @@ export const api = {
       "The model didn't respond while planning your questions. Your setup is still here, so try again in a moment.",
     ),
   get: (id: string) => call<Session>(`/api/sessions/${id}`, undefined, "Couldn't load your interview."),
+  remove: (id: string) => call<{ deleted: boolean }>(`/api/sessions/${id}`, { method: "DELETE", keepalive: true }, "Couldn't delete your interview."),
   answer: (id: string, index: number, answer: string, retry = false) =>
     call<AnswerResponse>(
       `/api/sessions/${id}/answers`,

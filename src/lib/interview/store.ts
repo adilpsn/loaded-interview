@@ -32,6 +32,7 @@ export interface Session {
 export interface SessionStore {
   get(id: string): Promise<Session | undefined>;
   save(session: Session): Promise<void>;
+  delete(id: string): Promise<void>;
 }
 
 const MAX_SESSIONS = 500;
@@ -52,6 +53,10 @@ class MemoryStore implements SessionStore {
       this.sessions.delete(oldest);
     }
   }
+
+  async delete(id: string) {
+    this.sessions.delete(id);
+  }
 }
 
 const SESSION_TTL_SECONDS = 60 * 60 * 24;
@@ -65,6 +70,10 @@ class RedisStore implements SessionStore {
 
   async save(session: Session) {
     await this.client.set(`session:${session.id}`, session, { ex: SESSION_TTL_SECONDS });
+  }
+
+  async delete(id: string) {
+    await this.client.del(`session:${id}`);
   }
 }
 

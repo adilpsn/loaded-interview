@@ -5,6 +5,7 @@ import type { Requirement, Standing } from "@/lib/brief/schema";
 import { usd } from "./api";
 import "./brief.css";
 import { practiceOf, practiseFirst, standingOf, type SavedBrief } from "./gaps";
+import { downloadBrief } from "./transfer";
 
 const CV_LABEL: Record<Standing, string> = { shown: "In your CV", partial: "Partly in your CV", not_shown: "Not in your CV yet" };
 const YOU_LABEL: Record<Standing, string> = { shown: "You: done it", partial: "You: partly", not_shown: "You: not yet" };
@@ -302,10 +303,15 @@ export function PrepBrief({
         </details>
       </div>
 
-      <p className="faint mono" style={{ margin: 0, fontSize: 14 }}>
-        Brief cost {usd(brief.costUsd)} on gpt-6-luna
-        {brief.usedCv ? " · CV quotes are kept in this browser only" : ""}
-      </p>
+      <div className="brief-foot">
+        <p className="faint mono" style={{ margin: 0, fontSize: 14 }}>
+          Brief cost {usd(brief.costUsd)} on gpt-6-luna
+          {brief.usedCv ? " · CV quotes are kept in this browser only" : ""}
+        </p>
+        <button type="button" className="link-btn" onClick={() => downloadBrief(saved)}>
+          Export this brief
+        </button>
+      </div>
     </main>
   );
 }

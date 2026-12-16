@@ -21,7 +21,7 @@
 .flow-note { font-size: 15px; line-height: 1.45; color: var(--muted); }
 .flow-store { margin-top: 6px; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--soft); font-size: 13px; line-height: 1.35; color: var(--ink-2); }
 .flow-store-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #d94a38; }
-.flow-node-dark { align-self: stretch; background: var(--ink); border-color: var(--ink); color: #fff; }
+.flow-node-dark { align-self: stretch; background: var(--header); border-color: var(--header-line); color: #fff; }
 .flow-node-dark .flow-kicker { color: #a9a9a9; }
 .flow-note-dark { color: #cfcfcf; font-size: 14px; margin-top: auto; }
 .flow-calls { margin: 4px 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
@@ -36,7 +36,7 @@
 .reveal { border-radius: 12px; }
 .reveal > summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 10px; border-radius: 999px; background: var(--tint); color: var(--ink-2); font-size: 14px; font-weight: 500; cursor: pointer; user-select: none; transition: background 0.15s ease; }
 .reveal > summary::-webkit-details-marker { display: none; }
-.reveal > summary:hover { background: #e9e3db; }
+.reveal > summary:hover { background: var(--tint-hover); }
 .reveal > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .reveal-chevron { width: 8px; height: 8px; margin: 0 3px 0 2px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s ease; }
 .reveal[open] > summary .reveal-chevron { transform: rotate(45deg) translate(-2px, -1px); }

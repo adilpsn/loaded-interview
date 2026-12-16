@@ -1,24 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 import type { Standing } from "@/lib/brief/schema";
 import { ApiError, api, type BriefStartRequest, type Session, type SetupRequest } from "./api";
-import { currentBrief, recordSession, saveBrief, updateBrief, type SavedBrief } from "./gaps";
-import { Header, type Step } from "./Header";
+import { currentBrief, listBriefs, openBrief, recordSession, removeBriefs, restoreBriefs, saveBrief, snapshotBriefs, updateBrief, type SavedBrief } from "./gaps";
+import { Header, type View } from "./Header";
+import { History, type Forgotten } from "./History";
+import { listInterviews, logInterview, removeInterviews, restoreInterviews, snapshotInterviews } from "./interviews";
 import { Interview } from "./Interview";
 import { PrepBrief } from "./PrepBrief";
 import { Scorecard } from "./Scorecard";
 import { Setup } from "./Setup";
-import { forgetSession, rememberSession, storedSessionId } from "./storage";
+import { dropInterviewUi, forgetSession, releaseSession, rememberSession, storedSessionId } from "./storage";
 
-const STEPS: readonly Step[] = ["setup", "brief", "interview", "scorecard"];
+const VIEWS: readonly View[] = ["setup", "brief", "interview", "scorecard", "history"];
 
-function stepFromUrl(): Step {
+function stepFromUrl(): View {
   const value = new URLSearchParams(window.location.search).get("step");
-  return STEPS.find((s) => s === value) ?? "setup";
+  return VIEWS.find((s) => s === value) ?? "setup";
 }
 
-const urlFor = (step: Step) => (step === "setup" ? window.location.pathname : `?step=${step}`);
+const urlFor = (step: View) => (step === "setup" ? window.location.pathname : `?step=${step}`);
 
 function doneRestoring() {
   delete document.documentElement.dataset.restoring;
@@ -26,14 +28,18 @@ function doneRestoring() {
 
 const failure = (e: unknown) => (e instanceof ApiError ? e.message : "Something went wrong. Please try again.");
 
-function viewFor(step: Step, session: Session | null, saved: SavedBrief | null): Step {
+function viewFor(step: View, session: Session | null, saved: SavedBrief | null): View {
+  if (step === "history") return "history";
   if (step === "brief") return saved ? "brief" : "setup";
   if (step === "interview" || step === "scorecard") return session ? step : "setup";
   return "setup";
 }
 
 export function App() {
-  const [step, setStep] = useState<Step>("setup");
+  const [step, setStep] = useState<View>("setup");
+  const [, refreshHistory] = useReducer((n: number) => n + 1, 0);
+  const [historyBusy, setHistoryBusy] = useState<string | null>(null);
+  const [historyError, setHistoryError] = useState<string | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [saved, setSaved] = useState<SavedBrief | null>(null);
   const [cv, setCv] = useState<string | null>(null);
@@ -53,7 +59,10 @@ export function App() {
     restoring
       .then((restored) => {
         if (restored) setSession(restored);
-        if (restored) recordSession(restored);
+        if (restored) {
+          recordSession(restored);
+          logInterview(restored);
+        }
         const brief = currentBrief();
         setSaved(brief);
         const next = viewFor(stepFromUrl(), restored, brief);
@@ -79,7 +88,8 @@ export function App() {
 
   const view = viewFor(step, session, saved);
 
-  const navigate = (next: Step) => {
+  const navigate = (next: View) => {
+    setHistoryError(null);
     if (next !== view) window.history.pushState(null, "", urlFor(next));
     setStep(next);
   };
@@ -87,6 +97,7 @@ export function App() {
   const begin = (created: Session) => {
     forgetSession();
     rememberSession(created.id);
+    logInterview(created);
     setSession(created);
     navigate("interview");
   };
@@ -137,6 +148,7 @@ export function App() {
 
   const update = (next: Session) => {
     setSession(next);
+    logInterview(next);
     const updated = recordSession(next);
     if (updated && updated.brief.id === saved?.brief.id) setSaved(updated);
   };
@@ -152,6 +164,78 @@ export function App() {
     setSession(null);
     setError(null);
     navigate("setup");
+  };
+
+  const openSavedBrief = (id: string) => {
+    const opened = openBrief(id);
+    if (!opened) return;
+    if (opened.brief.id !== saved?.brief.id) setCv(null);
+    setSaved(opened);
+    setBriefError(null);
+    navigate("brief");
+  };
+
+  const openInterview = async (id: string) => {
+    if (session?.id === id) {
+      navigate("interview");
+      return;
+    }
+    setHistoryBusy(id);
+    setHistoryError(null);
+    try {
+      const opened = await api.get(id);
+      forgetSession();
+      rememberSession(opened.id);
+      setSession(opened);
+      logInterview(opened);
+      navigate("interview");
+    } catch (e) {
+      if (e instanceof ApiError && e.code === "not_found") {
+        removeInterviews([id]);
+        refreshHistory();
+      }
+      setHistoryError(failure(e));
+    } finally {
+      setHistoryBusy(null);
+    }
+  };
+
+  const forget = (ids: { briefs: string[]; interviews: string[] }): Forgotten => {
+    const before = { session, saved, stored: storedSessionId(), briefs: snapshotBriefs(), interviews: snapshotInterviews() };
+    removeBriefs(ids.briefs);
+    removeInterviews(ids.interviews);
+    if (session && ids.interviews.includes(session.id)) {
+      releaseSession();
+      setSession(null);
+    }
+    const next = currentBrief();
+    if (next?.brief.id !== saved?.brief.id) setCv(null);
+    setSaved(next);
+    refreshHistory();
+    return {
+      undo: () => {
+        restoreBriefs(before.briefs);
+        restoreInterviews(before.interviews);
+        if (before.stored) rememberSession(before.stored);
+        setSession(before.session);
+        setSaved(before.saved);
+        refreshHistory();
+      },
+      commit: () => {
+        for (const id of ids.interviews) {
+          dropInterviewUi(id);
+          api.remove(id).catch(() => {});
+        }
+      },
+    };
+  };
+
+  const importBrief = (imported: SavedBrief) => {
+    saveBrief(imported);
+    setSaved(imported);
+    setCv(null);
+    setBriefError(null);
+    navigate("brief");
   };
 
   const linked = session && saved && session.briefId === saved.brief.id ? saved : null;
@@ -194,6 +278,21 @@ export function App() {
             onRestart={restart}
           />
         </div>
+      )}
+      {view === "history" && (
+        <History
+          briefs={listBriefs()}
+          interviews={listInterviews()}
+          currentBriefId={saved?.brief.id ?? null}
+          currentSessionId={session?.id ?? null}
+          busyId={historyBusy}
+          error={historyError}
+          onOpenBrief={openSavedBrief}
+          onOpenInterview={openInterview}
+          onForget={forget}
+          onImport={importBrief}
+          onNew={() => navigate("setup")}
+        />
       )}
       {session && view === "scorecard" && (
         <Scorecard

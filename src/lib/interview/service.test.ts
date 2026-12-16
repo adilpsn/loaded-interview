@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { AnswerFeedback } from "../feedback/schema";
 import type { ChatRequest, OpenRouterClient } from "../llm/openrouter";
 import { AppError } from "../server/errors";
-import { answerFollowUp, answerQuestion, requestStrongerAnswer, startSession } from "./service";
+import { answerFollowUp, answerQuestion, deleteSession, loadSession, requestStrongerAnswer, startSession } from "./service";
 import type { Session, SessionStore } from "./store";
 
 function feedback(score: number): AnswerFeedback {
@@ -47,7 +47,7 @@ function fakeClient(overrides: Partial<Record<string, (request: ChatRequest) => 
 
 function memoryStore(): SessionStore {
   const map = new Map<string, Session>();
-  return { get: async (id) => map.get(id), save: async (session) => void map.set(session.id, session) };
+  return { get: async (id) => map.get(id), save: async (session) => void map.set(session.id, session), delete: async (id) => void map.delete(id) };
 }
 
 async function setup(overrides?: Parameters<typeof fakeClient>[0]) {
@@ -169,5 +169,18 @@ describe("requestStrongerAnswer", () => {
     const retry = calls.filter((c) => c.responseFormat?.type === "json_schema" && c.responseFormat.json_schema.name === "stronger_answer");
     expect(retry).toHaveLength(2);
     expect(retry[1].messages.at(-1)?.content).toContain("5 placeholders");
+  });
+});
+
+describe("deleteSession", () => {
+  it("removes the session so it can no longer be loaded", async () => {
+    const { store, id } = await setup();
+    await expect(deleteSession(store, id)).resolves.toEqual({ deleted: true });
+    await rejects(loadSession(store, id), "not_found");
+  });
+
+  it("refuses ids that are not session ids", async () => {
+    const { store } = await setup();
+    await rejects(deleteSession(store, "../../anything"), "not_found");
   });
 });
