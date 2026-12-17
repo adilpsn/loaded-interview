@@ -88,6 +88,21 @@ const LIMITATIONS = [
   "There are no accounts. Sessions expire after 24 hours.",
 ];
 
+const REVIEW_LESSONS = [
+  {
+    title: "Version every prompt.",
+    body: "Each prompt gets a version that is logged with every call and every eval result, so any score can be traced to the exact prompt that produced it, and a change can be compared or rolled back.",
+  },
+  {
+    title: "Pick the role from a fixed list, never from free text.",
+    body: "The grading persona is hardwired as a senior engineering hiring manager, which fits AI and software jobs but not a cook. The system prompt stays locked except for one slot, “You are a ___”, filled from a list of about a hundred roles that I define. The user’s input only selects from that list, so loaded. can work for any job while no user text ever reaches the system prompt.",
+  },
+  {
+    title: "Build the golden set with a second strong model.",
+    body: "Another frontier model can draft or cross-check the reference scores, and a person settles where the two disagree. That is faster than labelling by hand and shows which labels are uncertain.",
+  },
+];
+
 const STACK = ["Next.js 16", "React 19", "TypeScript", "Zod", "OpenRouter", "Upstash Redis", "Vercel", "Vitest", "Playwright"];
 
 function Reveal({ label, children }: { label: string; children: ReactNode }) {
@@ -655,6 +670,24 @@ export default function About() {
             A job ad link is fetched only from public addresses, with every DNS answer and redirect checked. A CV is used to
             build the prep brief and plan the questions, and is not stored on the server; quotes from it stay in your browser.
           </p>
+        </section>
+
+        <section className="about-section" aria-labelledby="review">
+          <h2 id="review" className="serif about-h2">
+            Review and lessons
+          </h2>
+          <p className="about-lede muted">
+            A senior team lead reviewed loaded. and scored it 97 out of 100: technically very sound, with prompt injection
+            well covered, an intuitive UI, strong prompt evals and an optimal model choice. Three lessons I am taking into
+            the next version:
+          </p>
+          <ol className="lessons">
+            {REVIEW_LESSONS.map((l) => (
+              <li key={l.title}>
+                <strong>{l.title}</strong> {l.body}
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className="about-section about-split" aria-labelledby="limits">

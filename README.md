@@ -71,6 +71,14 @@ Run the evals yourself with `pnpm eval:feedback` (its flags are parsed at the to
 - **Medium:** a job description field (pasted or read from a link) and an optional CV that tailor the questions; six structured JSON outputs; the price of every call shown to the user; security guards.
 - **Hard:** prompt and model performance assessed with a golden set and LLM-as-judge.
 
+## Review and lessons
+
+A senior team lead reviewed loaded. and scored it 97 out of 100: technically very sound, prompt injection well covered, an intuitive UI, strong prompt evals and an optimal model choice. Three lessons for the next version (also on `/about`):
+
+1. **Version every prompt.** Log a prompt version with every call and eval result, so any score traces back to the exact prompt and a change can be compared or rolled back.
+2. **Pick the role from a fixed list, never from free text.** The grading persona is hardwired as a senior engineering hiring manager, which fits AI and software jobs but not a cook. The system prompt stays locked except for one slot, "You are a ___", filled from a list of about a hundred roles defined in code. User input only selects from that list, so the app works for any job and no user text reaches the system prompt.
+3. **Build the golden set with a second strong model.** Another frontier model drafts or cross-checks the reference scores, and a person settles the disagreements.
+
 ## Known problems and next steps
 
 - **Sessions live in Upstash Redis when it is configured** (`KV_REST_API_URL`, `KV_REST_API_TOKEN`), expire after 24 hours, and fall back to server memory for local runs. ADR 0003 and 0005 planned Supabase; the free Supabase project limit was reached, and a key-value store fits sessions that expire anyway. There are no accounts: the prep brief, self-ratings and practice history persist only in the browser that made them. The global spend cap is one Redis counter shared by every server instance.
