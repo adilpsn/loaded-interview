@@ -12,11 +12,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f5f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#111312" },
-  ],
+  colorScheme: "light",
+  themeColor: "#f3f5f4",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -25,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(location.pathname==="/"&&sessionStorage.getItem("loaded.session"))document.documentElement.dataset.restoring=""}catch(e){}`,
+            __html: `try{if(localStorage.getItem("loaded.theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}try{if(location.pathname==="/"&&sessionStorage.getItem("loaded.session"))document.documentElement.dataset.restoring=""}catch(e){}`,
           }}
         />
       </head>

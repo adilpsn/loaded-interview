@@ -14,6 +14,7 @@ p.on("pageerror", (e) => errors.push(String(e)));
 p.on("response", (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.request().method()} ${new URL(r.url()).pathname}`); });
 await p.goto(base);
 
+await p.getByRole("button", { name: "Read the ad from it" }).click();
 await p.getByLabel("Or read it from a link").fill("http://169.254.169.254/latest/meta-data/");
 await p.getByRole("button", { name: "Read the ad" }).click();
 await p.getByText("That address isn't a public website.").waitFor({ timeout: 20000 });
@@ -23,8 +24,8 @@ await p.getByRole("button", { name: "Read the ad" }).click();
 await p.waitForFunction(() => (document.querySelector("#jd")?.value ?? "").length > 200, null, { timeout: 30000 });
 report.jobTextChars = (await p.locator("#jd").inputValue()).length;
 
-await p.getByRole("button", { name: /Add your CV/ }).click();
-await p.getByLabel("Your CV (optional)").fill("Data Engineer, 2021 to now: built Airflow pipelines moving 2 TB a day into Snowflake and cut the nightly batch from 5 hours to 50 minutes. Before that, analyst: SQL, dbt, Looker. Skills: Python, SQL, Airflow, Docker, AWS basics.");
+await p.getByRole("button", { name: "Paste text instead" }).click();
+await p.getByLabel("Your CV text").fill("Data Engineer, 2021 to now: built Airflow pipelines moving 2 TB a day into Snowflake and cut the nightly batch from 5 hours to 50 minutes. Before that, analyst: SQL, dbt, Looker. Skills: Python, SQL, Airflow, Docker, AWS basics.");
 await p.getByRole("button", { name: /More options/ }).click();
 await p.getByRole("button", { name: "3", exact: true }).click();
 await p.screenshot({ path: out + "/01-setup-url-cv.png", fullPage: true });

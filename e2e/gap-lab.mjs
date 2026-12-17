@@ -33,8 +33,8 @@ async function page(viewport = { width: 1440, height: 1000 }) {
   const p = await page();
   await p.goto(base);
   await p.getByRole("button", { name: "Try an example" }).click();
-  await p.getByRole("button", { name: /Add your CV/ }).click();
-  await p.getByLabel("Your CV (optional)").fill(CV);
+  await p.getByRole("button", { name: "Paste text instead" }).click();
+  await p.getByLabel("Your CV text").fill(CV);
   await p.getByRole("button", { name: "Build my prep brief" }).click();
   await p.getByRole("heading", { name: "Practise these first" }).waitFor({ timeout: 60000 });
   report.cvUrl = new URL(p.url()).search;

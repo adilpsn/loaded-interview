@@ -20,11 +20,14 @@ p.on("pageerror", (e) => errors.push(String(e)));
 
 async function shots(name, full = false) {
   for (const scheme of ["light", "dark"]) {
-    await p.emulateMedia({ colorScheme: scheme });
+    await p.evaluate((dark) => {
+      if (dark) document.documentElement.dataset.theme = "dark";
+      else delete document.documentElement.dataset.theme;
+    }, scheme === "dark");
     await p.waitForTimeout(150);
     await p.screenshot({ path: `${out}/${name}-${scheme}.png`, fullPage: full });
   }
-  await p.emulateMedia({ colorScheme: "light" });
+  await p.evaluate(() => delete document.documentElement.dataset.theme);
 }
 
 await p.goto(base);
