@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Session, SetupRequest } from "./api";
 import type { SavedBrief } from "./gaps";
-import { HowItWorks } from "./HowItWorks";
+import { HowToUse } from "./HowItWorks";
 import { EXAMPLE_JOB } from "./exampleJob";
 import { CvField, JobUrlImport } from "./SetupExtras";
 import { TypedRole } from "./TypedRole";
@@ -63,6 +63,7 @@ export function Setup({
   const [more, setMore] = useState(false);
   const [cv, setCv] = useState("");
   const [mode, setMode] = useState<"brief" | "interview">("brief");
+  const [fromLink, setFromLink] = useState(false);
 
   const ready = source === "paste" ? jobDescription.trim().length >= 40 : roleTitle.trim().length >= 2;
 
@@ -75,8 +76,7 @@ export function Setup({
 
   return (
     <main className="wrap setup-grid">
-      <section style={{ display: "flex", flexDirection: "column", gap: 20, minWidth: 0 }}>
-        <HowItWorks />
+      <section className="setup-hero">
         <h1
           className="serif hero-title"
           aria-label="Walk into your next interview loaded."
@@ -91,11 +91,10 @@ export function Setup({
             </span>
           </span>
         </h1>
-        <p className="muted" style={{ margin: 0, maxWidth: "46ch", fontSize: 18 }}>
-          Paste the job ad. loaded shows what the role will test and where your CV stands, then plans the questions an
-          interviewer would ask and scores each answer against proven frameworks like STAR or a technical rubric.
+        <p className="muted hero-sub">
+          Practise the questions this role&apos;s interviewer would ask, see where your CV stands, and get every answer scored.
         </p>
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 8 }}>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <span className="chip">
             <span>
               <span className="mono">2</span> clicks to the first question
@@ -103,11 +102,14 @@ export function Setup({
           </span>
           <span className="chip">Nothing to sign up for</span>
         </div>
+      </section>
+      <section className="setup-more">
+        <HowToUse />
         <WhyLoaded />
       </section>
 
       <form
-        className="card"
+        className="card setup-form"
         onSubmit={submit}
         onKeyDown={(e) => {
           if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) submit(e);
@@ -166,19 +168,27 @@ export function Setup({
                 onChange={(e) => setJobDescription(e.target.value)}
                 placeholder="Paste the whole ad: title, responsibilities, requirements."
               />
-              {jobDescription.trim().length < 40 ? (
-                <span className="faint example-hint">
-                  No ad to hand?
-                  <button type="button" className="link-btn" onClick={() => setJobDescription(EXAMPLE_JOB)}>
-                    Try an example
-                  </button>
-                </span>
-              ) : (
-                <span className="faint" style={{ fontSize: 14 }}>
-                  {jobDescription.length.toLocaleString()} of 12,000 characters
-                </span>
-              )}
-              <JobUrlImport onText={setJobDescription} />
+              <div className="faint link-reveal">
+                {jobDescription.trim().length < 40 ? (
+                  <span className="example-hint">
+                    No ad to hand?
+                    <button type="button" className="link-btn" onClick={() => setJobDescription(EXAMPLE_JOB)}>
+                      Try an example
+                    </button>
+                  </span>
+                ) : (
+                  <span>{jobDescription.length.toLocaleString()} of 12,000 characters</span>
+                )}
+                {!fromLink && (
+                  <span className="example-hint">
+                    Have a link?
+                    <button type="button" className="link-btn" onClick={() => setFromLink(true)}>
+                      Read the ad from it
+                    </button>
+                  </span>
+                )}
+              </div>
+              {fromLink && <JobUrlImport onText={setJobDescription} autoFocus />}
             </div>
           ) : (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 16 }}>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LogoMark, Wordmark } from "@/components/Logo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { buildPrompt } from "@/lib/feedback/prompts";
 import { feedbackJsonSchema } from "@/lib/feedback/schema";
 import { CLASSIFIER_PROMPTS } from "@/lib/guard/classify";
@@ -210,9 +211,12 @@ export default function About() {
             <LogoMark />
             <Wordmark />
           </Link>
-          <Link href="/" className="btn btn-small">
-            Try an interview
-          </Link>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <Link href="/" className="btn btn-small">
+              Try an interview
+            </Link>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 

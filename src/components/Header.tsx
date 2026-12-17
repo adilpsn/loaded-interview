@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoMark, Wordmark } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 
 export type Step = "setup" | "brief" | "interview" | "scorecard";
 export type View = Step | "history";
@@ -44,6 +45,7 @@ export function Header({ step, hasSession, hasBrief, onNavigate }: NavProps) {
             <span className="step-long">How it&apos;s built</span>
             <span className="step-short">About</span>
           </Link>
+          <ThemeToggle />
         </div>
       </div>
     </header>
